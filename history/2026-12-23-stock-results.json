@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-23T13:43:27.630Z",
+  "date": "2026-12-23T18:43:56.764Z",
   "count": 236,
   "economy": {
-    "dollar": 5.6565,
+    "dollar": 5.658796,
     "selic": 13.75,
-    "cdi": 13.65
+    "cdi": null
   },
   "type": "stock",
   "items": [
@@ -28,7 +28,7 @@
       "cresc_5a": 38.9,
       "payout": 59.5715,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 25.67,
         "reference_yield": 7.34,
@@ -105,7 +105,7 @@
       "cresc_5a": 17.64,
       "payout": 25.273799999999998,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 7.39,
         "reference_yield": 7.39,
@@ -182,7 +182,7 @@
       "cresc_5a": 26.98,
       "payout": 35.6448,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 11.28,
         "reference_yield": 11.28,
@@ -257,7 +257,7 @@
       "cresc_5a": 41.26,
       "payout": 57.5463,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 12.27,
         "reference_yield": 12.27,
@@ -331,7 +331,7 @@
       "cresc_5a": 32.98,
       "payout": 59.628800000000005,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 8.47,
         "reference_yield": 8.47,
@@ -407,7 +407,7 @@
       "cresc_5a": 20.19,
       "payout": 50.0484,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 7.16,
         "reference_yield": 7.16,
@@ -483,7 +483,7 @@
       "cresc_5a": 18.12,
       "payout": 47.044000000000004,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 7.88,
         "reference_yield": 7.88,
@@ -558,7 +558,7 @@
       "cresc_5a": 11.68,
       "payout": 6.0306,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 8.55,
         "reference_yield": 8.55,
@@ -633,7 +633,7 @@
       "cresc_5a": 5.54,
       "payout": 47.6922,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 7.87,
         "reference_yield": 7.87,
@@ -707,7 +707,7 @@
       "cresc_5a": 17.58,
       "payout": 30.1356,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 8.38,
         "reference_yield": 4.16,
@@ -781,7 +781,7 @@
       "cresc_5a": 20.42,
       "payout": 26.649,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 8.48,
         "reference_yield": 3.83,
@@ -855,7 +855,7 @@
       "cresc_5a": 8.87,
       "payout": 51.043499999999995,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 9.95,
         "reference_yield": 3.96,
@@ -928,7 +928,7 @@
       "cresc_5a": -1.75,
       "payout": 35.8666,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 11.95,
         "reference_yield": 11.95,
@@ -1003,7 +1003,7 @@
       "cresc_5a": 7.72,
       "payout": 61.8868,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 9.58,
         "reference_yield": 8.56,
@@ -1078,7 +1078,7 @@
       "cresc_5a": 10.33,
       "payout": 19.8616,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 4.68,
         "reference_yield": 2.73,
@@ -1151,7 +1151,7 @@
       "cresc_5a": 6.57,
       "payout": 45.438900000000004,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 10.32,
         "reference_yield": 10.32,
@@ -1225,7 +1225,7 @@
       "cresc_5a": 20.22,
       "payout": 34.131,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 9.3,
         "reference_yield": 2.59,
@@ -1298,7 +1298,7 @@
       "cresc_5a": 5.9,
       "payout": 26.4733,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 6.41,
         "reference_yield": 4.19,
@@ -1370,7 +1370,7 @@
       "cresc_5a": 6.63,
       "payout": 33.1018,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 19.28,
         "reference_yield": 8.38,
@@ -1444,7 +1444,7 @@
       "cresc_5a": 18.61,
       "payout": 38.455999999999996,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 4.18,
         "reference_yield": 4.18,
@@ -1518,7 +1518,7 @@
       "cresc_5a": 16.32,
       "payout": 49.335,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 9.33,
         "reference_yield": 9.33,
@@ -1591,7 +1591,7 @@
       "cresc_5a": 19.43,
       "payout": 56.72700000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 9.19,
         "reference_yield": 9.19,
@@ -1666,7 +1666,7 @@
       "cresc_5a": 21.28,
       "payout": 33.7932,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.78,
         "reference_yield": 2.96,
@@ -1740,7 +1740,7 @@
       "cresc_5a": 7.77,
       "payout": 7.6704,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": null,
       "graham_price": 67.02670950624119,
       "upside": 389.2460547900817,
@@ -1803,7 +1803,7 @@
       "cresc_5a": 9.35,
       "payout": 38.74,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 7.45,
         "reference_yield": 1.3,
@@ -1876,7 +1876,7 @@
       "cresc_5a": 15.12,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 5.02,
         "reference_yield": 4.75,
@@ -1950,7 +1950,7 @@
       "cresc_5a": 6.98,
       "payout": 10.985,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 63.74,
         "reference_yield": 2.31,
@@ -2022,7 +2022,7 @@
       "cresc_5a": 32.29,
       "payout": 42.25599999999999,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 5.56,
         "reference_yield": 5.56,
@@ -2094,7 +2094,7 @@
       "cresc_5a": 4.72,
       "payout": 41.602000000000004,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 6.2,
         "reference_yield": 5.42,
@@ -2162,7 +2162,7 @@
       "cresc_5a": 8.24,
       "payout": 39.614999999999995,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 14.29,
         "reference_yield": 14.29,
@@ -2235,7 +2235,7 @@
       "cresc_5a": 15.84,
       "payout": 25.92,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 4,
         "reference_yield": 4,
@@ -2308,7 +2308,7 @@
       "cresc_5a": 8.25,
       "payout": 24.221999999999998,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 6.6,
         "reference_yield": 4.84,
@@ -2380,7 +2380,7 @@
       "cresc_5a": -2.06,
       "payout": 39.065999999999995,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 7.63,
         "reference_yield": 7.63,
@@ -2455,7 +2455,7 @@
       "cresc_5a": 5.11,
       "payout": 46.6175,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 7.9,
         "reference_yield": 7.52,
@@ -2527,7 +2527,7 @@
       "cresc_5a": 8.74,
       "payout": 31.4469,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 9.11,
         "reference_yield": 9.11,
@@ -2604,7 +2604,7 @@
       "cresc_5a": 13.06,
       "payout": 60.624500000000005,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 11.33,
         "reference_yield": 10.58,
@@ -2681,7 +2681,7 @@
       "cresc_5a": 4.52,
       "payout": 65.53059999999999,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 11.66,
         "reference_yield": 8.26,
@@ -2758,7 +2758,7 @@
       "cresc_5a": 10,
       "payout": 60.9472,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 8.56,
         "reference_yield": 7.39,
@@ -2834,7 +2834,7 @@
       "cresc_5a": 13.02,
       "payout": 61.776,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 8.81,
         "reference_yield": 6.18,
@@ -2909,7 +2909,7 @@
       "cresc_5a": 1.93,
       "payout": 60.81240000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 8.13,
         "reference_yield": 8.13,
@@ -2983,7 +2983,7 @@
       "cresc_5a": 3.39,
       "payout": 40.9092,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 4.79,
         "reference_yield": 4.79,
@@ -3053,7 +3053,7 @@
       "cresc_5a": 25.03,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -3126,7 +3126,7 @@
       "cresc_5a": 11.91,
       "payout": 51.793,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 7.46,
         "reference_yield": 3.51,
@@ -3198,7 +3198,7 @@
       "cresc_5a": 4.99,
       "payout": 20.4498,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.78,
         "reference_yield": 3.78,
@@ -3266,7 +3266,7 @@
       "cresc_5a": 18.03,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": null,
       "graham_price": 52.91912980379944,
       "upside": 175.33366183038214,
@@ -3328,7 +3328,7 @@
       "cresc_5a": 24.86,
       "payout": 25.886699999999998,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.96,
         "reference_yield": 1.96,
@@ -3401,7 +3401,7 @@
       "cresc_5a": 16.32,
       "payout": 28.0539,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 2.13,
         "reference_yield": 1.94,
@@ -3475,7 +3475,7 @@
       "cresc_5a": 34.1,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -3549,7 +3549,7 @@
       "cresc_5a": -0.24,
       "payout": 19.4394,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.56,
         "reference_yield": 3.56,
@@ -3624,7 +3624,7 @@
       "cresc_5a": 10.97,
       "payout": 12.214799999999999,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3,
         "reference_yield": 3,
@@ -3696,7 +3696,7 @@
       "cresc_5a": 5.05,
       "payout": 81.6,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 17,
         "reference_yield": 17,
@@ -3769,7 +3769,7 @@
       "cresc_5a": -0.03,
       "payout": 74.528,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 13.66,
         "reference_yield": 13.66,
@@ -3840,7 +3840,7 @@
       "cresc_5a": 0.72,
       "payout": 66.6159,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 5.89,
         "reference_yield": 5.89,
@@ -3906,7 +3906,7 @@
       "cresc_5a": 32.13,
       "payout": 18.965600000000002,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.93,
         "reference_yield": 2.11,
@@ -3976,7 +3976,7 @@
       "cresc_5a": 18.61,
       "payout": 69.18270000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 5.27,
         "reference_yield": 2.64,
@@ -4045,7 +4045,7 @@
       "cresc_5a": 4.26,
       "payout": 18.177,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 2.19,
         "reference_yield": 2.19,
@@ -4113,7 +4113,7 @@
       "cresc_5a": 5.27,
       "payout": 33.753499999999995,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 4.24,
         "reference_yield": 4.24,
@@ -4179,7 +4179,7 @@
       "cresc_5a": 22.75,
       "payout": 43,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 7.5,
         "reference_yield": 3.59,
@@ -4250,7 +4250,7 @@
       "cresc_5a": 7.7,
       "payout": 31.647599999999997,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 2.98,
         "reference_yield": 2.98,
@@ -4316,7 +4316,7 @@
       "cresc_5a": 32.29,
       "payout": 42.2592,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": null,
       "graham_price": 45.85578544692473,
       "upside": 61.46403326381946,
@@ -4373,7 +4373,7 @@
       "cresc_5a": 8.38,
       "payout": 26.343400000000003,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 2.16,
         "reference_yield": 2.16,
@@ -4439,7 +4439,7 @@
       "cresc_5a": 22.75,
       "payout": 47.2619,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 6.89,
         "reference_yield": 3.64,
@@ -4510,7 +4510,7 @@
       "cresc_5a": 10.78,
       "payout": 17.282200000000003,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 2.87,
         "reference_yield": 2.87,
@@ -4578,7 +4578,7 @@
       "cresc_5a": 41.45,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -4648,7 +4648,7 @@
       "cresc_5a": 2.94,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -4716,7 +4716,7 @@
       "cresc_5a": 2.65,
       "payout": 20.791999999999998,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 4.6,
         "reference_yield": 4.6,
@@ -4784,7 +4784,7 @@
       "cresc_5a": -32.45,
       "payout": 35.7209,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 5.23,
         "reference_yield": 5.23,
@@ -4852,7 +4852,7 @@
       "cresc_5a": 7.7,
       "payout": 31.713,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.1,
         "reference_yield": 3.1,
@@ -4918,7 +4918,7 @@
       "cresc_5a": 8.69,
       "payout": 40.2682,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 11.74,
         "reference_yield": 10.17,
@@ -4990,7 +4990,7 @@
       "cresc_5a": 12.17,
       "payout": 43.4812,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 4.12,
         "reference_yield": 3.92,
@@ -5056,7 +5056,7 @@
       "cresc_5a": 3.8,
       "payout": 72.861,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 8.94,
         "reference_yield": 0,
@@ -5124,7 +5124,7 @@
       "cresc_5a": 6.07,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -5193,7 +5193,7 @@
       "cresc_5a": 3.76,
       "payout": 13.6836,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.89,
         "reference_yield": 1.89,
@@ -5259,7 +5259,7 @@
       "cresc_5a": 22,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -5327,7 +5327,7 @@
       "cresc_5a": 4.31,
       "payout": 15.2622,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 2.78,
         "reference_yield": 2.78,
@@ -5396,7 +5396,7 @@
       "cresc_5a": 19.33,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -5464,7 +5464,7 @@
       "cresc_5a": 2.48,
       "payout": 18.951999999999998,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 4.6,
         "reference_yield": 4.19,
@@ -5532,7 +5532,7 @@
       "cresc_5a": 15.21,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 11.65,
         "reference_yield": 2.75,
@@ -5601,7 +5601,7 @@
       "cresc_5a": 8.26,
       "payout": 33.2136,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.68,
         "reference_yield": 1.68,
@@ -5667,7 +5667,7 @@
       "cresc_5a": 8.26,
       "payout": 32.688,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.6,
         "reference_yield": 1.6,
@@ -5733,7 +5733,7 @@
       "cresc_5a": -15.63,
       "payout": 23.5339,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 5.59,
         "reference_yield": 5.59,
@@ -5803,7 +5803,7 @@
       "cresc_5a": -4.24,
       "payout": 53.631600000000006,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 9.56,
         "reference_yield": 9.56,
@@ -5874,7 +5874,7 @@
       "cresc_5a": 4.27,
       "payout": 10.507200000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.32,
         "reference_yield": 1.32,
@@ -5942,7 +5942,7 @@
       "cresc_5a": 1.11,
       "payout": 18.898,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 6.39,
         "reference_yield": 4.74,
@@ -6010,7 +6010,7 @@
       "cresc_5a": 2.78,
       "payout": 2.6524,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0.38,
         "reference_yield": 0,
@@ -6076,7 +6076,7 @@
       "cresc_5a": -34.11,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -6146,7 +6146,7 @@
       "cresc_5a": 34.82,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 11.44,
         "reference_yield": 8.06,
@@ -6214,7 +6214,7 @@
       "cresc_5a": 8.26,
       "payout": 30.2741,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.31,
         "reference_yield": 1.31,
@@ -6280,7 +6280,7 @@
       "cresc_5a": 17.64,
       "payout": 25.2676,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 6.98,
         "reference_yield": 6.98,
@@ -6355,7 +6355,7 @@
       "cresc_5a": -1.75,
       "payout": 35.955000000000005,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 10.54,
         "reference_yield": 10.54,
@@ -6427,7 +6427,7 @@
       "cresc_5a": 6.57,
       "payout": 45.386199999999995,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 7.37,
         "reference_yield": 7.37,
@@ -6499,7 +6499,7 @@
       "cresc_5a": 13.06,
       "payout": 66.5718,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 11.47,
         "reference_yield": 10.72,
@@ -6573,7 +6573,7 @@
       "cresc_5a": 10,
       "payout": 55.458,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 7.8,
         "reference_yield": 6.73,
@@ -6643,7 +6643,7 @@
       "cresc_5a": 10,
       "payout": 58.20150000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 8.05,
         "reference_yield": 6.95,
@@ -6716,7 +6716,7 @@
       "cresc_5a": 18.03,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -6787,7 +6787,7 @@
       "cresc_5a": 10.97,
       "payout": 12.173,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.19,
         "reference_yield": 3.19,
@@ -6857,7 +6857,7 @@
       "cresc_5a": 3.37,
       "payout": 52.4112,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.57,
         "reference_yield": 3.57,
@@ -6923,7 +6923,7 @@
       "cresc_5a": 19.51,
       "payout": 50.348,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.28,
         "reference_yield": 3.28,
@@ -6991,7 +6991,7 @@
       "cresc_5a": 42.48,
       "payout": 88.49059999999999,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 5.51,
         "reference_yield": 5.21,
@@ -7059,7 +7059,7 @@
       "cresc_5a": 9.18,
       "payout": 44.616,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.37,
         "reference_yield": 3.37,
@@ -7125,7 +7125,7 @@
       "cresc_5a": 13.05,
       "payout": 52.48440000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 2.39,
         "reference_yield": 2.39,
@@ -7191,7 +7191,7 @@
       "cresc_5a": 10.25,
       "payout": 20.7372,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.49,
         "reference_yield": 2.75,
@@ -7259,7 +7259,7 @@
       "cresc_5a": 13.58,
       "payout": 65.4481,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 8.09,
         "reference_yield": 8.09,
@@ -7325,7 +7325,7 @@
       "cresc_5a": 13.58,
       "payout": 65.366,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 8.05,
         "reference_yield": 8.05,
@@ -7391,7 +7391,7 @@
       "cresc_5a": 13.58,
       "payout": 65.4456,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 8.04,
         "reference_yield": 8.04,
@@ -7457,7 +7457,7 @@
       "cresc_5a": 19.29,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -7523,7 +7523,7 @@
       "cresc_5a": 3.59,
       "payout": 21.892400000000002,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 2.39,
         "reference_yield": 2.39,
@@ -7592,7 +7592,7 @@
       "cresc_5a": 3.59,
       "payout": 21.917699999999996,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 2.13,
         "reference_yield": 2.13,
@@ -7661,7 +7661,7 @@
       "cresc_5a": 4.4,
       "payout": 18.921,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.71,
         "reference_yield": 1.71,
@@ -7730,7 +7730,7 @@
       "cresc_5a": 2.3,
       "payout": 26.160199999999996,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 5.06,
         "reference_yield": 2.69,
@@ -7796,7 +7796,7 @@
       "cresc_5a": 5.49,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -7862,7 +7862,7 @@
       "cresc_5a": 5.49,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": null,
       "graham_price": 82.63027249929027,
       "upside": 66.76139757677149,
@@ -7917,7 +7917,7 @@
       "cresc_5a": 33.28,
       "payout": 15.440000000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.6,
         "reference_yield": 1.6,
@@ -7985,7 +7985,7 @@
       "cresc_5a": 11.12,
       "payout": 11.844,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 4.59,
         "reference_yield": 1.08,
@@ -8053,7 +8053,7 @@
       "cresc_5a": 0.86,
       "payout": 20.782799999999998,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 2.76,
         "reference_yield": 2.76,
@@ -8119,7 +8119,7 @@
       "cresc_5a": 0.86,
       "payout": 20.8128,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 2.71,
         "reference_yield": 2.71,
@@ -8185,7 +8185,7 @@
       "cresc_5a": 14.29,
       "payout": 51.6285,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 12.94,
         "reference_yield": 12.94,
@@ -8259,7 +8259,7 @@
       "cresc_5a": -1.82,
       "payout": 40.3104,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 5.95,
         "reference_yield": 5.95,
@@ -8329,7 +8329,7 @@
       "cresc_5a": 9.09,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -8395,7 +8395,7 @@
       "cresc_5a": 64.88,
       "payout": 70.6237,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.9,
         "reference_yield": 3.9,
@@ -8463,7 +8463,7 @@
       "cresc_5a": 4.4,
       "payout": 18.895500000000002,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.72,
         "reference_yield": 1.72,
@@ -8532,7 +8532,7 @@
       "cresc_5a": 4.4,
       "payout": 18.976,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.6,
         "reference_yield": 1.6,
@@ -8601,7 +8601,7 @@
       "cresc_5a": -1.03,
       "payout": 12.222900000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 2.43,
         "reference_yield": 0,
@@ -8671,7 +8671,7 @@
       "cresc_5a": -4.3,
       "payout": 54.745599999999996,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.63,
         "reference_yield": 3.07,
@@ -8739,7 +8739,7 @@
       "cresc_5a": -4.3,
       "payout": 62.291999999999994,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.46,
         "reference_yield": 3.19,
@@ -8807,7 +8807,7 @@
       "cresc_5a": -16.25,
       "payout": 25.8464,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.7,
         "reference_yield": 3.7,
@@ -8879,7 +8879,7 @@
       "cresc_5a": 9.54,
       "payout": 32.9966,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 2.42,
         "reference_yield": 2.42,
@@ -8945,7 +8945,7 @@
       "cresc_5a": 17.45,
       "payout": 24.512,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 2.68,
         "reference_yield": 2.68,
@@ -9014,7 +9014,7 @@
       "cresc_5a": -4.3,
       "payout": 54.7136,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 4.12,
         "reference_yield": 3.47,
@@ -9082,7 +9082,7 @@
       "cresc_5a": -4.3,
       "payout": 62.26650000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 4.09,
         "reference_yield": 3.77,
@@ -9150,7 +9150,7 @@
       "cresc_5a": 27.1,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -9218,7 +9218,7 @@
       "cresc_5a": -6.46,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -9288,7 +9288,7 @@
       "cresc_5a": -6.46,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -9358,7 +9358,7 @@
       "cresc_5a": -0.24,
       "payout": 40.095,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 4.95,
         "reference_yield": 4.95,
@@ -9428,7 +9428,7 @@
       "cresc_5a": 1.64,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -9496,7 +9496,7 @@
       "cresc_5a": 21.81,
       "payout": 40.27250000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 4.45,
         "reference_yield": 4.45,
@@ -9564,7 +9564,7 @@
       "cresc_5a": 18.19,
       "payout": 12.4599,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0.41,
         "reference_yield": 0.41,
@@ -9630,7 +9630,7 @@
       "cresc_5a": 5.91,
       "payout": 99.98509999999999,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 22.57,
         "reference_yield": 20.43,
@@ -9699,7 +9699,7 @@
       "cresc_5a": 0,
       "payout": 98.3343,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 12.81,
         "reference_yield": 11.9,
@@ -9768,7 +9768,7 @@
       "cresc_5a": -1.18,
       "payout": 92.1332,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 15.94,
         "reference_yield": 11.04,
@@ -9838,7 +9838,7 @@
       "cresc_5a": 15.24,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": null,
       "graham_price": 3.5137120938274276,
       "upside": 42.83382495233445,
@@ -9893,7 +9893,7 @@
       "cresc_5a": 12.85,
       "payout": 16.1253,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0.69,
         "reference_yield": 0.69,
@@ -9959,7 +9959,7 @@
       "cresc_5a": 13.34,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -10025,7 +10025,7 @@
       "cresc_5a": 9.24,
       "payout": 13.9582,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.01,
         "reference_yield": 1.01,
@@ -10091,7 +10091,7 @@
       "cresc_5a": 1.77,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -10157,7 +10157,7 @@
       "cresc_5a": 0,
       "payout": 11.921000000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": null,
       "graham_price": 4.665020897107604,
       "upside": -0.5326034731854112,
@@ -10212,7 +10212,7 @@
       "cresc_5a": -0.95,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -10280,7 +10280,7 @@
       "cresc_5a": -7.35,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -10350,7 +10350,7 @@
       "cresc_5a": -4.54,
       "payout": 67.6695,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": null,
       "graham_price": 19.643611656368982,
       "upside": -8.16450838537175,
@@ -10407,7 +10407,7 @@
       "cresc_5a": -4.45,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -10475,7 +10475,7 @@
       "cresc_5a": 18.04,
       "payout": 36.680800000000005,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.04,
         "reference_yield": 1.04,
@@ -10541,7 +10541,7 @@
       "cresc_5a": 22.63,
       "payout": 18.344800000000003,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0.46,
         "reference_yield": 0.46,
@@ -10609,7 +10609,7 @@
       "cresc_5a": 18.04,
       "payout": 13.821000000000002,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.21,
         "reference_yield": 0,
@@ -10675,7 +10675,7 @@
       "cresc_5a": 17.78,
       "payout": 6.668000000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0.2,
         "reference_yield": 0,
@@ -10741,7 +10741,7 @@
       "cresc_5a": 0,
       "payout": 90.895,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 7.42,
         "reference_yield": 6.78,
@@ -10810,7 +10810,7 @@
       "cresc_5a": -12.25,
       "payout": 55.61039999999999,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.88,
         "reference_yield": 1.88,
@@ -10878,7 +10878,7 @@
       "cresc_5a": 34.08,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -10944,7 +10944,7 @@
       "cresc_5a": 13.43,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11010,7 +11010,7 @@
       "cresc_5a": 34.74,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11076,7 +11076,7 @@
       "cresc_5a": -5.86,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11144,7 +11144,7 @@
       "cresc_5a": -7.97,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11212,7 +11212,7 @@
       "cresc_5a": -7.97,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11280,7 +11280,7 @@
       "cresc_5a": 9.04,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11346,7 +11346,7 @@
       "cresc_5a": 2.43,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11412,7 +11412,7 @@
       "cresc_5a": 2.43,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11478,7 +11478,7 @@
       "cresc_5a": 2.43,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11544,7 +11544,7 @@
       "cresc_5a": 38.39,
       "payout": 319.67519999999996,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 34.44,
         "reference_yield": 0,
@@ -11616,7 +11616,7 @@
       "cresc_5a": 1.14,
       "payout": 218.87220000000002,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 38.67,
         "reference_yield": 17.48,
@@ -11688,7 +11688,7 @@
       "cresc_5a": 20.01,
       "payout": 104.208,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 9.09,
         "reference_yield": 3.99,
@@ -11759,7 +11759,7 @@
       "cresc_5a": 10.37,
       "payout": 121.77480000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 6.54,
         "reference_yield": 6.54,
@@ -11827,7 +11827,7 @@
       "cresc_5a": 8.52,
       "payout": 138.2848,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 9.59,
         "reference_yield": 2.31,
@@ -11895,7 +11895,7 @@
       "cresc_5a": 25.04,
       "payout": 147.3267,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 14.07,
         "reference_yield": 6.28,
@@ -11963,7 +11963,7 @@
       "cresc_5a": 5.49,
       "payout": 117.63,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 9,
         "reference_yield": 2.56,
@@ -12031,7 +12031,7 @@
       "cresc_5a": 5.26,
       "payout": 117.2556,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 13.11,
         "reference_yield": 5.69,
@@ -12099,7 +12099,7 @@
       "cresc_5a": 20.34,
       "payout": 100.8254,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.14,
         "reference_yield": 2.53,
@@ -12167,7 +12167,7 @@
       "cresc_5a": 6.7,
       "payout": 117.7338,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 6.34,
         "reference_yield": 0.27,
@@ -12235,7 +12235,7 @@
       "cresc_5a": -30.09,
       "payout": 109.81920000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 20.1,
         "reference_yield": 13.44,
@@ -12309,7 +12309,7 @@
       "cresc_5a": 7.47,
       "payout": 110.8576,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 6.86,
         "reference_yield": 5.26,
@@ -12377,7 +12377,7 @@
       "cresc_5a": 25.16,
       "payout": 218.25119999999998,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 6.92,
         "reference_yield": 6.92,
@@ -12445,7 +12445,7 @@
       "cresc_5a": -1.26,
       "payout": 394.6038,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.7,
         "reference_yield": 3.7,
@@ -12516,7 +12516,7 @@
       "cresc_5a": 5.78,
       "payout": 391.0556,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 4.56,
         "reference_yield": 4.56,
@@ -12586,7 +12586,7 @@
       "cresc_5a": -5.64,
       "payout": 132.6816,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 5.34,
         "reference_yield": 5.34,
@@ -12655,7 +12655,7 @@
       "cresc_5a": 3.47,
       "payout": 197.6128,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 7.82,
         "reference_yield": 5.58,
@@ -12723,7 +12723,7 @@
       "cresc_5a": 5.24,
       "payout": 351.12,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.82,
         "reference_yield": 1.82,
@@ -12791,7 +12791,7 @@
       "cresc_5a": 60.07,
       "payout": 29.963,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 7.18,
         "reference_yield": 5.37,
@@ -12861,7 +12861,7 @@
       "cresc_5a": 68.08,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 1.13,
         "reference_yield": 1.13,
@@ -12933,7 +12933,7 @@
       "cresc_5a": 17.5,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13005,7 +13005,7 @@
       "cresc_5a": -10.22,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0.53,
         "reference_yield": 0.32,
@@ -13079,7 +13079,7 @@
       "cresc_5a": 18.61,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 30.55,
         "reference_yield": 0,
@@ -13153,7 +13153,7 @@
       "cresc_5a": 2.08,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13225,7 +13225,7 @@
       "cresc_5a": 9.58,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13295,7 +13295,7 @@
       "cresc_5a": 7.63,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13365,7 +13365,7 @@
       "cresc_5a": 15.85,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13440,7 +13440,7 @@
       "cresc_5a": 9.22,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": null,
       "graham_price": 0,
       "upside": 0,
@@ -13500,7 +13500,7 @@
       "cresc_5a": 16.68,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13572,7 +13572,7 @@
       "cresc_5a": 5.67,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13644,7 +13644,7 @@
       "cresc_5a": 5.66,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13714,7 +13714,7 @@
       "cresc_5a": 1.71,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0.94,
         "reference_yield": 0.94,
@@ -13786,7 +13786,7 @@
       "cresc_5a": 5.67,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13858,7 +13858,7 @@
       "cresc_5a": 15.4,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 31.34,
         "reference_yield": 6.89,
@@ -13933,7 +13933,7 @@
       "cresc_5a": 7.43,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14003,7 +14003,7 @@
       "cresc_5a": 7.91,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14073,7 +14073,7 @@
       "cresc_5a": 0.86,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14145,7 +14145,7 @@
       "cresc_5a": 19.39,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0.83,
         "reference_yield": 0.83,
@@ -14218,7 +14218,7 @@
       "cresc_5a": 0,
       "payout": 97.3833,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 5.53,
         "reference_yield": 5.53,
@@ -14286,7 +14286,7 @@
       "cresc_5a": 0,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": null,
       "graham_price": 0,
       "upside": 0,
@@ -14346,7 +14346,7 @@
       "cresc_5a": -7.28,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14420,7 +14420,7 @@
       "cresc_5a": 14.64,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": null,
       "graham_price": 0,
       "upside": 0,
@@ -14479,7 +14479,7 @@
       "cresc_5a": 3.12,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14551,7 +14551,7 @@
       "cresc_5a": -6.64,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14625,7 +14625,7 @@
       "cresc_5a": 31.37,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14697,7 +14697,7 @@
       "cresc_5a": -32.2,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14769,7 +14769,7 @@
       "cresc_5a": 0,
       "payout": 107.0858,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 5.69,
         "reference_yield": 5.69,
@@ -14839,7 +14839,7 @@
       "cresc_5a": -13.55,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0.07,
         "reference_yield": 0.07,
@@ -14911,7 +14911,7 @@
       "cresc_5a": 4.34,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0.4,
         "reference_yield": 0.4,
@@ -14981,7 +14981,7 @@
       "cresc_5a": -17.27,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15053,7 +15053,7 @@
       "cresc_5a": -13.55,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0.07,
         "reference_yield": 0.07,
@@ -15125,7 +15125,7 @@
       "cresc_5a": -9.3,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15197,7 +15197,7 @@
       "cresc_5a": -12.18,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15269,7 +15269,7 @@
       "cresc_5a": 7.28,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15341,7 +15341,7 @@
       "cresc_5a": 0.29,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15413,7 +15413,7 @@
       "cresc_5a": -1.42,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15487,7 +15487,7 @@
       "cresc_5a": 4.36,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15559,7 +15559,7 @@
       "cresc_5a": -10.15,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15633,7 +15633,7 @@
       "cresc_5a": -31.46,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": null,
       "graham_price": 0,
       "upside": 0,
@@ -15696,7 +15696,7 @@
       "cresc_5a": 7.91,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15766,7 +15766,7 @@
       "cresc_5a": -79.35,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15838,7 +15838,7 @@
       "cresc_5a": 11.84,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15908,7 +15908,7 @@
       "cresc_5a": -80.92,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 2.66,
         "reference_yield": 0,
@@ -15983,7 +15983,7 @@
       "cresc_5a": -1.33,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": null,
       "graham_price": 0,
       "upside": 0,
@@ -16045,7 +16045,7 @@
       "cresc_5a": -12.32,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 3.33,
         "reference_yield": 1.4,
@@ -16118,7 +16118,7 @@
       "cresc_5a": -7.06,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -16191,7 +16191,7 @@
       "cresc_5a": -2.62,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -16264,7 +16264,7 @@
       "cresc_5a": -25.18,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -16337,7 +16337,7 @@
       "cresc_5a": -33.35,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -16410,7 +16410,7 @@
       "cresc_5a": -46.88,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-23T13:41:19.032Z",
+      "collected_at": "2026-12-23T18:42:37.107Z",
       "income_evidence": {
         "yield_12m": 6.79,
         "reference_yield": 6.79,
