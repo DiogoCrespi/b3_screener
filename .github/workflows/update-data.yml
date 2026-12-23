@@ -47,8 +47,10 @@ jobs:
           exit 1
 
       - name: Validate generated data
+        id: validate-b3
+        if: steps.b3.outcome == 'success'
         continue-on-error: true
-        run: npm run validate:data
+        run: npm run validate:data && npm run audit:data
 
       - name: Generate US data (TradingView -> Nasdaq reprice -> last good)
         id: us
@@ -62,21 +64,39 @@ jobs:
           exit 1
 
       - name: Build historical dashboard data
+        id: history-b3
+        if: steps.validate-b3.outcome == 'success'
         continue-on-error: true
         run: npm run build:history
 
-      # Only tickers new to the tracked universe hit Yahoo; the rest comes from the cache.
+      # Reuse cached history and fetch the new sessions for the tracked universe.
       - name: Build US historical dashboard data
+        id: history-us
+        if: steps.us.outcome == 'success'
         continue-on-error: true
         run: npm run build:history:us
 
       - name: Commit and push market data
+        env:
+          B3_VALIDATION: ${{ steps.validate-b3.outcome }}
+          B3_HISTORY: ${{ steps.history-b3.outcome }}
+          US_EXPORT: ${{ steps.us.outcome }}
+          US_HISTORY: ${{ steps.history-us.outcome }}
         run: |
           git config user.name 'GitHub Actions Bot'
           git config user.email 'actions@github.com'
-          git add data.js history-data.js history/*.json 2>/dev/null || true
-          # Separate add so a failed US export (no matching files) never blocks B3 data.
-          git add data-us.js us-history-data.js history-us/*.json 2>/dev/null || true
+          if [ "$B3_VALIDATION" = success ]; then
+            git add -- data.js 'history/*-results.json'
+          fi
+          if [ "$B3_HISTORY" = success ]; then
+            git add -- history-data.js history/cache-yahoo-prices.json
+          fi
+          if [ "$US_EXPORT" = success ]; then
+            git add -- data-us.js 'history-us/*-results.json'
+          fi
+          if [ "$US_HISTORY" = success ]; then
+            git add -- us-history-data.js history-us/cache-yahoo-prices.json
+          fi
           if git diff --staged --quiet; then
             echo "Nenhuma mudança nos dados para commitar."
             exit 0
@@ -84,7 +104,7 @@ jobs:
           git commit -m "chore(data): update market data and history [skip ci]"
           # Retry instead of force-pushing, so commits made meanwhile are never overwritten.
           for attempt in 1 2 3 4 5; do
-            git pull --rebase origin master && git push origin master && exit 0
+            git pull --rebase --autostash origin master && git push origin master && exit 0
             echo "::warning::Push attempt $attempt failed, retrying..."
             sleep $((attempt * 10))
           done
@@ -92,4 +112,12 @@ jobs:
           exit 1
 
       - name: Check data freshness
-        run: node scripts/check-freshness.js
+        env:
+          B3_HISTORY: ${{ steps.history-b3.outcome }}
+          US_HISTORY: ${{ steps.history-us.outcome }}
+        run: |
+          node scripts/check-freshness.js
+          if [ "$B3_HISTORY" != success ] || [ "$US_HISTORY" != success ]; then
+            echo "::error::At least one market failed to rebuild its historical dashboard."
+            exit 1
+          fi

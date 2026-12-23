@@ -30,4 +30,23 @@ describe('fund analysis', () => {
         assert.notStrictEqual(result.signal, 'TOP_PICK');
         assert.strictEqual(result.data_quality, 'PARTIAL');
     });
+
+    test('missing P/VP gets zero valuation and stays insufficient even with an unusual yield', () => {
+        const data = { price: 100, p_vp: null, dy: 40, liquidity: 5000000, market_cap: 2500000000 };
+        const result = analyzeFund(data, credit, 14.25);
+        assert.strictEqual(result.signal, 'INSUFFICIENT_DATA');
+        assert.strictEqual(result.data_quality, 'INSUFFICIENT');
+        assert.strictEqual(result.risk_level, 'HIGH');
+        assert.strictEqual(result.pillars.valuation, 0);
+    });
+
+    test('requires an actual vacancy rate before rewarding full occupancy', () => {
+        const fund = { price: 100, p_vp: 0.95, dy: 10, liquidity: 5000000, market_cap: 1000000000 };
+        const occupied = analyzeFund({ ...fund, vacancy: 0 }, physical, 14.25);
+        for (const vacancy of [undefined, null, 'n/a', -1, 101]) {
+            const unknown = analyzeFund({ ...fund, vacancy }, physical, 14.25);
+            assert.strictEqual(unknown.pillars.safety, occupied.pillars.safety - 1);
+            assert.strictEqual(unknown.data_quality, 'PARTIAL');
+        }
+    });
 });

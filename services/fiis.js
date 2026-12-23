@@ -2,13 +2,9 @@ const cheerio = require('cheerio');
 const { getSelicRate } = require('./economy');
 const { classifyFund } = require('./logic/fund-classification');
 const { analyzeFund } = require('./logic/fund-analysis');
+const { parseBrazilianNumber } = require('./parse-br-number');
 
 const FII_URL = 'https://www.fundamentus.com.br/fii_resultado.php';
-
-function parseNumber(text) {
-    if (!text) return 0;
-    return parseFloat(String(text).replace(/\./g, '').replace(',', '.').replace('%', '')) || 0;
-}
 
 async function fetchFundamentusFunds() {
     const response = await fetch(FII_URL, {
@@ -17,34 +13,40 @@ async function fetchFundamentusFunds() {
     });
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
-    const $ = cheerio.load(await response.text());
+    const $ = cheerio.loadBuffer(Buffer.from(await response.arrayBuffer()), {
+        encoding: { transportLayerEncodingLabel: response.headers.get('content-type')?.match(/charset=([^;]+)/i)?.[1] }
+    });
     const funds = [];
     const collectedAt = new Date().toISOString();
     $('#tabelaResultado tbody tr').each((index, element) => {
         const cells = $(element).find('td');
+        const ticker = $(cells[0]).text().trim().toUpperCase();
+        if (cells.length < 13 || !/^[A-Z0-9]{4}11$/.test(ticker)) return;
+        const number = position => parseBrazilianNumber($(cells[position]).text());
         funds.push({
-            ticker: $(cells[0]).text().trim(),
+            ticker,
             segment: $(cells[1]).text().trim(),
-            price: parseNumber($(cells[2]).text()),
-            ffo_yield: parseNumber($(cells[3]).text()),
-            dy: parseNumber($(cells[4]).text()),
-            p_vp: parseNumber($(cells[5]).text()),
-            market_cap: parseNumber($(cells[6]).text()),
-            liquidity: parseNumber($(cells[7]).text()),
-            num_properties: parseNumber($(cells[8]).text()),
-            cap_rate: parseNumber($(cells[11]).text()),
-            vacancy: parseNumber($(cells[12]).text()),
+            price: number(2),
+            ffo_yield: number(3),
+            dy: number(4),
+            p_vp: number(5),
+            market_cap: number(6),
+            liquidity: number(7),
+            num_properties: number(8),
+            cap_rate: number(11),
+            vacancy: number(12),
             data_source: 'fundamentus',
             collected_at: collectedAt
         });
     });
+    if (!funds.some(fund => fund.price > 0 && fund.liquidity > 0)) {
+        throw new Error('Fundamentus did not return any valid FII rows');
+    }
     return funds;
 }
 
 async function fetchBrapiFunds() {
-    const token = process.env.MARKET_DATA_TOKEN || process.env.BRAPI_TOKEN;
-    const tokenQuery = token ? `?token=${encodeURIComponent(token)}` : '';
-    const response = await fetch(`https://brapi.dev/api/quote/list${tokenQuery}`, {
+    const response = await fetch('https://brapi.dev/api/quote/list?type=fund', {
         signal: AbortSignal.timeout(15000)
     });
     if (!response.ok) throw new Error(`Brapi API error: ${response.status}`);
@@ -62,15 +64,15 @@ async function fetchBrapiFunds() {
     return fiiFunds.map(item => ({
         ticker: item.stock,
         segment: item.sector || 'Outros',
-        price: item.close || 0,
-        ffo_yield: 0,
-        dy: 0,
-        p_vp: 1.0,
-        market_cap: item.market_cap || 0,
-        liquidity: (item.volume && item.close) ? (item.volume * item.close) : 0,
-        num_properties: 0,
-        cap_rate: 0,
-        vacancy: 0,
+        price: Number.isFinite(item.close) ? item.close : null,
+        ffo_yield: null,
+        dy: null,
+        p_vp: null,
+        market_cap: Number.isFinite(item.market_cap) ? item.market_cap : null,
+        liquidity: Number.isFinite(item.volume) && item.close > 0 ? item.volume * item.close : null,
+        num_properties: null,
+        cap_rate: null,
+        vacancy: null,
         data_source: 'brapi_fallback',
         collected_at: collectedAt
     }));
@@ -80,7 +82,7 @@ function enrichFund(fund, metadata) {
     return {
         ...fund,
         vacancy: metadata.vacancy ?? fund.vacancy,
-        dy: metadata.dy > 0 ? metadata.dy : fund.dy,
+        dy: metadata.dy ?? fund.dy,
         p_vp: metadata.p_vp > 0 ? metadata.p_vp : fund.p_vp,
         price: metadata.price > 0 ? metadata.price : fund.price,
         liquidity: metadata.liquidity > 0 ? metadata.liquidity : fund.liquidity,
@@ -94,7 +96,7 @@ function processFund(fund, metadata, selic) {
     const decision = analyzeFund(enriched, classification, selic);
     const strategies = [];
 
-    if (classification.exposure === 'REAL_ESTATE_PHYSICAL' && enriched.p_vp < 0.90) {
+    if (classification.exposure === 'REAL_ESTATE_PHYSICAL' && enriched.p_vp > 0 && enriched.p_vp < 0.90) {
         strategies.push('PHYSICAL_VALUE');
     }
     if (classification.exposure.includes('CREDIT') && enriched.dy > 11 && enriched.p_vp >= 0.90) {
@@ -117,15 +119,15 @@ function processFund(fund, metadata, selic) {
         selic,
         magicNumber,
         magicCost: magicNumber ? magicNumber * enriched.price : null,
-        last_dividend: metadata.last_dividend || null,
+        last_dividend: metadata.last_dividend ?? fund.last_dividend ?? null,
         external_segment: metadata.segment || null,
         data_com: metadata.data_com || null,
         data_pagamento: metadata.data_pagamento || null,
-        data_sources: metadata.ticker ? ['fundamentus', 'investidor10'] : ['fundamentus']
+        data_sources: [...new Set([fund.data_source ?? 'fundamentus', metadata.data_source ?? (metadata.ticker ? 'investidor10' : null)].filter(Boolean))]
     };
 }
 
-async function getBestFIIs(externalMetadata = {}, baseList = null, selicParam = null) {
+async function getBestFIIs(externalMetadata = {}, baseList = null, selicParam = null, { includeIncomplete = false } = {}) {
     try {
         let funds;
         if (Array.isArray(baseList)) {
@@ -150,7 +152,7 @@ async function getBestFIIs(externalMetadata = {}, baseList = null, selicParam = 
         return funds
             .map(fund => processFund(fund, externalMetadata[fund.ticker] || {}, selic))
             .filter(fund => fund.liquidity > 200000)
-            .filter(fund => fund.eligibility !== 'INSUFFICIENT_DATA')
+            .filter(fund => includeIncomplete || fund.eligibility !== 'INSUFFICIENT_DATA')
             .sort((a, b) => b.overall_score - a.overall_score || b.dy - a.dy);
     } catch (error) {
         console.error('Error fetching/parsing FIIs:', error.message);
@@ -158,4 +160,4 @@ async function getBestFIIs(externalMetadata = {}, baseList = null, selicParam = 
     }
 }
 
-module.exports = { getBestFIIs, processFund, enrichFund, parseNumber };
+module.exports = { getBestFIIs, processFund, enrichFund, parseNumber: parseBrazilianNumber };

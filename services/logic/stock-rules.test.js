@@ -304,7 +304,7 @@ describe('stock-rules logic', () => {
             assert.strictEqual(result.peg_ratio, 10 / 10);
 
             const noGrowthStock = { ...defaultStock, cresc_5a: 0 };
-            assert.strictEqual(analyzeStock(noGrowthStock, defaultSelic).peg_ratio, 999);
+            assert.strictEqual(analyzeStock(noGrowthStock, defaultSelic).peg_ratio, null);
         });
 
         describe('Detailed Strategy Rules', () => {
@@ -548,6 +548,55 @@ describe('stock-rules logic', () => {
 });
 
 describe('stock decision regressions', () => {
+    test('gives no valuation points and no implied upside for invalid multiples', () => {
+        for (const multiple of [undefined, null, 0, -1]) {
+            const result = analyzeStock({
+                cotacao: 20, pl: multiple, p_vp: multiple, ev_ebit: multiple, psr: multiple,
+                dividend_yield: null, div_br_patrim: null, cresc_5a: null, payout: null
+            }, 14);
+
+            assert.strictEqual(result.pillars.valuation, 0);
+            assert.strictEqual(result.pillars.safety, 0);
+            assert.strictEqual(result.score_income, 0);
+            assert.strictEqual(result.score_value, 0);
+            assert.strictEqual(result.yield_threshold, 7);
+        }
+    });
+
+    test('accepts net cash on B3 stocks with positive equity but rejects negative US gross leverage', () => {
+        const stock = { cotacao: 20, pl: 8, p_vp: 1, div_br_patrim: -0.5 };
+        const b3 = analyzeStock(stock, 14);
+        assert.strictEqual(b3.pillars.quality, 1);
+        assert.strictEqual(b3.pillars.safety, 2);
+        assert.ok(!b3.warnings.includes('NEGATIVE_OR_UNRELIABLE_DEBT_RATIO'));
+
+        const us = analyzeStock(stock, 4, { market: 'US' });
+        assert.strictEqual(us.pillars.quality, 0);
+        assert.ok(us.warnings.includes('NEGATIVE_OR_UNRELIABLE_DEBT_RATIO'));
+    });
+
+    test('keeps growth scores increasing at the first revenue growth and ROE thresholds', () => {
+        const baseline = analyzeStock({ cresc_5a: 4.9, roe: 9.9 }, 10);
+        const atThresholds = analyzeStock({ cresc_5a: 5, roe: 10 }, 10);
+        assert.ok(atThresholds.score_growth > baseline.score_growth);
+    });
+
+    test('reports the unadjusted price-to-earnings versus revenue growth proxy for US stocks', () => {
+        const result = analyzeStock({ pl: 20, cresc_5a: 10 }, 4, { market: 'US' });
+        assert.strictEqual(result.peg_ratio, 2);
+    });
+
+    test('does not treat an unknown payout as proof of dividend sustainability', () => {
+        const stock = { cotacao: 20, pl: 8, p_vp: 1, div_br_patrim: 0.4, mrg_liq: 18, roe: 20,
+            dividend_yield: 8, liq_2meses: 2000000, cresc_5a: 8 };
+        const known = analyzeStock({ ...stock, payout: 64 }, 12);
+        const unknown = analyzeStock({ ...stock, payout: null }, 12);
+        assert.ok(known.strategies.includes('DIVIDEND'));
+        assert.ok(!unknown.strategies.includes('DIVIDEND'));
+        assert.strictEqual(unknown.pillars.safety, known.pillars.safety - 2);
+        assert.strictEqual(unknown.data_quality, 'PARTIAL');
+    });
+
     test('never promotes a company with negative equity and ROE to STAR', () => {
         const result = analyzeStock({
             ticker: 'AZUL3', cotacao: 23.5, pl: 1.93, p_vp: -2.29,

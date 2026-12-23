@@ -104,7 +104,7 @@ class Screener {
                 // 1. First pass: Get FIIs from Fundamentus
                 console.log('📊 Fetching basic FII data from Fundamentus and FI-Infra discovery...');
                 const [standardList, infraList] = await Promise.all([
-                    getBestFIIs({}, null, selic),
+                    getBestFIIs({}, null, selic, { includeIncomplete: true }),
                     getFIInfra(selic)
                 ]);
                 const initialList = [...standardList, ...infraList];

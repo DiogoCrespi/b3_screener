@@ -49,9 +49,8 @@ async function getFIInfra(selicParam = null) {
         console.log(`✅ Found ${tickers.length} FI-Infra tickers.`);
     } catch (err) {
         console.error('❌ Error discovering FI-Infra tickers:', err.message);
-        // Minimal fallback list if scraping fails completely
-        tickers = KNOWN_INFRAS;
     }
+    if (tickers.length === 0) tickers = KNOWN_INFRAS;
 
     // Fetch details for each ticker
     console.log(`📡 Fetching detailed data for ${tickers.length} FI-Infra assets...`);
@@ -83,17 +82,17 @@ async function getFIInfra(selicParam = null) {
         // Scoring logic for Infra
         let score = 5;
         if (f.dy > selic) score += 2;
-        if (f.p_vp < 1.0) score += 2;
-        if (f.p_vp < 0.95) score += 1;
+        if (f.p_vp > 0 && f.p_vp < 1.0) score += 2;
+        if (f.p_vp > 0 && f.p_vp < 0.95) score += 1;
         if (f.dy > 15) score += 1;
-        if (f.dy < 8) score -= 2;
+        if (f.dy !== null && f.dy < 8) score -= 2;
 
         const strategies = [];
-        if (f.dy > (selic - 1) && f.p_vp < 1.05) strategies.push('INFRA_INCOME');
+        if (f.dy > (selic - 1) && f.p_vp > 0 && f.p_vp < 1.05) strategies.push('INFRA_INCOME');
         if (f.dy > 12) strategies.push('DIVIDEND');
 
-        const magicNumber = f.dy > 0 ? Math.ceil(1200 / f.dy) : 9999;
-        const magicCost = magicNumber * f.price;
+        const magicNumber = f.dy > 0 ? Math.ceil(1200 / f.dy) : null;
+        const magicCost = magicNumber === null ? null : magicNumber * f.price;
 
         return {
             ...f,
@@ -105,9 +104,7 @@ async function getFIInfra(selicParam = null) {
             magicCost,
             selic,
             num_properties: 0,
-            vacancy: 0,
-            liquidity: f.liquidity || 0,
-            market_cap: f.market_cap || 0,
+            vacancy: null,
             data_quality: (f.liquidity && f.market_cap) ? 'complete' : 'incomplete'
         };
     });

@@ -2,6 +2,7 @@ const axios = require('axios');
 
 const DOLLAR_RATE_API_URL = 'https://economia.awesomeapi.com.br/last/USD-BRL';
 const DOLLAR_RATE_FALLBACK_URL = 'https://open.er-api.com/v6/latest/USD';
+const CDI_RATE_API_URL = 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json';
 const SELIC_RATE_API_URL = 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json';
 
 const wait = (milliseconds) => new Promise(resolve => setTimeout(resolve, milliseconds));
@@ -51,9 +52,21 @@ async function getSelicRate() {
     }
 }
 
+async function getCdiRate() {
+    try {
+        const response = await getWithRetry(CDI_RATE_API_URL);
+        const rate = parseFloat(response.data?.[0]?.valor);
+        return Number.isFinite(rate) && rate >= 0 ? rate : null;
+    } catch (error) {
+        console.error('Error fetching CDI rate:', error.message);
+        return null;
+    }
+}
+
 module.exports = {
     getDollarRate,
     getSelicRate,
+    getCdiRate,
     DOLLAR_RATE_API_URL,
     DOLLAR_RATE_FALLBACK_URL,
     SELIC_RATE_API_URL

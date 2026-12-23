@@ -4,7 +4,8 @@
 // as history-data.js so the shared dashboard script can read both markets.
 const fs = require('fs');
 const path = require('path');
-const { FIELD_DEFINITIONS, getActualTradingDate, getTrailingYield } = require('./build-history-data');
+const { FIELD_DEFINITIONS, getActualTradingDate, getTrailingYield, positiveOrNull } = require('./build-history-data');
+const { PRICE_BASIS, updateYahooHistory, dividendHistory, alignHistoryDates } = require('./yahoo-history');
 
 const ROOT = path.resolve(__dirname, '..');
 const SNAPSHOT_FILE = /^(\d{4}-\d{2}-\d{2})-us-results\.json$/;
@@ -79,9 +80,9 @@ const ETF_CATEGORY_LABELS = Object.freeze({
 
 function stockPoint(s) {
   return [
-    finiteOrNull(s.cotacao), finiteOrNull(s.dividend_yield), finiteOrNull(s.overall_score), finiteOrNull(s.p_vp),
+    positiveOrNull(s.cotacao), finiteOrNull(s.dividend_yield), finiteOrNull(s.overall_score), finiteOrNull(s.p_vp),
     textOrNull(s.signal), textOrNull(s.category), finiteOrNull(s.roe), finiteOrNull(s.roic), finiteOrNull(s.liq_2meses),
-    finiteOrNull(s.graham_price), finiteOrNull(s.bazin_price), finiteOrNull(s.payout), finiteOrNull(s.cresc_5a)
+    positiveOrNull(s.graham_price), positiveOrNull(s.bazin_price), finiteOrNull(s.payout), finiteOrNull(s.cresc_5a)
   ];
 }
 
@@ -90,7 +91,7 @@ function stockPoint(s) {
 function reitPoint(r) {
   const fcfYield = r.p_fcf > 0 ? 100 / r.p_fcf : null;
   return [
-    finiteOrNull(r.price), finiteOrNull(r.dy), finiteOrNull(r.overall_score), finiteOrNull(r.p_vp),
+    positiveOrNull(r.price), finiteOrNull(r.dy), finiteOrNull(r.overall_score), finiteOrNull(r.p_vp),
     textOrNull(r.signal), 'REIT', finiteOrNull(r.liquidity), finiteOrNull(r.market_cap),
     null, finiteOrNull(fcfYield), null, 'REIT', textOrNull(r.sector), null
   ];
@@ -98,7 +99,7 @@ function reitPoint(r) {
 
 function etfPoint(e) {
   return [
-    finiteOrNull(e.price), finiteOrNull(e.dy), finiteOrNull(e.overall_score), null,
+    positiveOrNull(e.price), finiteOrNull(e.dy), finiteOrNull(e.overall_score), null,
     textOrNull(e.signal), ETF_CATEGORY_LABELS[e.category] || textOrNull(e.category), finiteOrNull(e.liquidity), finiteOrNull(e.aum),
     null, null, null, 'ETF', ETF_CATEGORY_LABELS[e.category] || null, finiteOrNull(e.expense_ratio)
   ];
@@ -114,30 +115,6 @@ function trimPoint(point) {
 
 const toYahoo = ticker => ticker.replace(/\./g, '-');
 
-// Prices start at `from`; the request reaches one year earlier so the trailing
-// 12-month dividend yield is already complete on the first backfilled day.
-const DIVIDEND_LOOKBACK_DAYS = 366;
-
-async function fetchYahoo(ticker, from, to, { fetchImpl = fetch, withDividends = true } = {}) {
-  const p1 = Math.floor(new Date(`${from}T00:00:00Z`).getTime() / 1000) - DIVIDEND_LOOKBACK_DAYS * 86400;
-  const p2 = Math.floor(new Date(`${to}T00:00:00Z`).getTime() / 1000);
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(toYahoo(ticker))}?period1=${p1}&period2=${p2}&interval=1d${withDividends ? '&events=div' : ''}`;
-  const response = await fetchImpl(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(20000) });
-  if (!response.ok) throw new Error(`Yahoo HTTP ${response.status}`);
-  const result = (await response.json()).chart?.result?.[0];
-  if (!result?.timestamp) throw new Error('no chart data');
-  const closes = result.indicators?.adjclose?.[0]?.adjclose || result.indicators?.quote?.[0]?.close || [];
-  const prices = {};
-  result.timestamp.forEach((ts, i) => {
-    const date = new Date(ts * 1000).toISOString().split('T')[0];
-    if (date >= from && Number.isFinite(closes[i])) prices[date] = Math.round(closes[i] * 100) / 100;
-  });
-  const dividends = Object.values(result.events?.dividends || {})
-    .filter(d => Number.isFinite(d.amount))
-    .map(d => ({ date: new Date(d.date * 1000).toISOString().split('T')[0], amount: d.amount }));
-  return { prices, dividends };
-}
-
 async function fetchFedFundsHistory(from, { fetchImpl = fetch } = {}) {
   const response = await fetchImpl(FRED_DFF_URL + from, { signal: AbortSignal.timeout(30000) });
   if (!response.ok) throw new Error(`FRED HTTP ${response.status}`);
@@ -150,45 +127,38 @@ async function fetchFedFundsHistory(from, { fetchImpl = fetch } = {}) {
   return map;
 }
 
-/**
- * Fills the backfill cache for tickers that are not in it yet. Only missing
- * entries are fetched, so a daily run costs a handful of requests.
- */
-async function updateBackfillCache(cache, tickers, backfillEnd, { fetchImpl = fetch, delayMs = 150, log = console.log } = {}) {
+async function updateBackfillCache(cache, tickers, through, { fetchImpl = fetch, delayMs = 100, log = console.log } = {}) {
   let updated = false;
-  if (!cache._fedfunds) {
+  const latestRate = Object.keys(cache._fedfunds || {}).sort().at(-1);
+  if (!latestRate || latestRate < through) {
     try {
-      cache._fedfunds = await fetchFedFundsHistory(BACKFILL_START, { fetchImpl });
-      updated = true;
+      const rates = await fetchFedFundsHistory(latestRate || BACKFILL_START, { fetchImpl });
+      if (Object.keys(rates).length) {
+        cache._fedfunds = { ...cache._fedfunds, ...rates };
+        updated = true;
+      }
     } catch (error) {
       log(`⚠️  Fed Funds history unavailable: ${error.message}`);
     }
   }
-  const missing = ['BRL=X', ...tickers].filter(ticker => !cache[ticker]);
-  if (missing.length) log(`📡 Backfilling ${missing.length} US tickers from Yahoo (${BACKFILL_START} → ${backfillEnd})...`);
-  for (const ticker of missing) {
-    try {
-      cache[ticker] = await fetchYahoo(ticker, BACKFILL_START, backfillEnd, { fetchImpl, withDividends: ticker !== 'BRL=X' });
-      updated = true;
-    } catch (error) {
-      // Recorded as empty so a delisted ticker is not retried every day.
-      cache[ticker] = { prices: {}, dividends: [], error: error.message };
-      updated = true;
-    }
-    if (delayMs) await new Promise(resolve => setTimeout(resolve, delayMs));
-  }
-  return updated;
+  const pricesUpdated = await updateYahooHistory(cache, ['BRL=X', ...new Set([...BENCHMARKS, ...tickers])], {
+    start: BACKFILL_START, through, symbol: toYahoo, fetchImpl, delayMs, log
+  });
+  return updated || pricesUpdated;
 }
 
 function buildArtifact({ snapshots, rejected, cache }) {
   if (!snapshots.length) throw new Error('No valid US history snapshots were found.');
   const tracked = selectUniverse(snapshots);
   const firstLocal = snapshots[0].date;
+  const through = snapshots.at(-1).date;
 
   const dateSet = new Set(snapshots.map(s => s.date));
   for (const type of ['stock', 'fund']) {
     for (const ticker of tracked[type]) {
-      Object.keys(cache[ticker]?.prices || {}).filter(date => date < firstLocal).forEach(date => dateSet.add(date));
+      const entry = cache[ticker];
+      if (entry?.priceBasis !== PRICE_BASIS) continue;
+      Object.keys(entry.prices).filter(date => date <= through).forEach(date => dateSet.add(date));
     }
   }
   const dates = [...dateSet].sort();
@@ -196,15 +166,23 @@ function buildArtifact({ snapshots, rejected, cache }) {
   const series = { stock: new Map(), fund: new Map() };
   const put = (type, ticker, date, point) => {
     if (!series[type].has(ticker)) series[type].set(ticker, new Map());
-    series[type].get(ticker).set(dateIndex.get(date), trimPoint(point));
+    const index = dateIndex.get(date);
+    const entry = cache[ticker];
+    if (entry?.priceBasis === PRICE_BASIS && entry.prices[date] !== undefined) {
+      point[0] = entry.prices[date];
+      point[1] ??= series[type].get(ticker).get(index)?.[1] ?? null;
+    }
+    series[type].get(ticker).set(index, trimPoint(point));
   };
 
-  // Backfill: price and trailing dividend yield only, before the first local snapshot.
+  // Price and trailing yield use Yahoo's split-adjusted basis whenever available.
   for (const type of ['stock', 'fund']) {
     for (const ticker of tracked[type]) {
-      const { prices = {}, dividends = [] } = cache[ticker] || {};
+      const entry = cache[ticker];
+      if (entry?.priceBasis !== PRICE_BASIS) continue;
+      const { prices, dividends } = entry;
       for (const [date, price] of Object.entries(prices)) {
-        if (date >= firstLocal || !dateIndex.has(date)) continue;
+        if (!dateIndex.has(date)) continue;
         const point = new Array(FIELDS[type].length).fill(null);
         point[0] = price;
         point[1] = getTrailingYield(date, price, dividends);
@@ -214,17 +192,16 @@ function buildArtifact({ snapshots, rejected, cache }) {
   }
 
   const sectors = {};
-  const names = {};
   const economyByDate = new Map();
   for (const date of dates) {
-    if (date >= firstLocal) continue;
     const fed = cache._fedfunds?.[date];
     const dollar = cache['BRL=X']?.prices?.[date];
     if (Number.isFinite(fed) || Number.isFinite(dollar)) economyByDate.set(date, [finiteOrNull(fed), finiteOrNull(dollar)]);
   }
 
   for (const { date, payload, items } of snapshots) {
-    economyByDate.set(date, [finiteOrNull(payload.economy?.fedFunds), finiteOrNull(payload.economy?.dollar)]);
+    const [fed, dollar] = economyByDate.get(date) || [null, null];
+    economyByDate.set(date, [finiteOrNull(payload.economy?.fedFunds) ?? fed, finiteOrNull(payload.economy?.dollar) ?? dollar]);
     for (const s of items.stocks) {
       if (!tracked.stock.has(s.ticker)) continue;
       put('stock', s.ticker, date, stockPoint(s));
@@ -246,7 +223,8 @@ function buildArtifact({ snapshots, rejected, cache }) {
   for (const type of ['stock', 'fund']) {
     for (const ticker of [...series[type].keys()].sort()) {
       const entries = [...series[type].get(ticker).entries()].sort((a, b) => a[0] - b[0]);
-      out[type][ticker] = { d: entries.map(([i]) => i), v: entries.map(([, v]) => v) };
+      const dividends = dividendHistory(cache[ticker], through);
+      out[type][ticker] = { d: entries.map(([i]) => i), v: entries.map(([, v]) => v), ...(dividends ? { dividends } : {}) };
     }
   }
 
@@ -293,7 +271,7 @@ function validateArtifact(data) {
 
 const serialize = data => `window.US_HISTORY_DATA = ${JSON.stringify(data)};\n`;
 
-async function buildUsHistoryData({ root = ROOT, fetchImpl = fetch, offline = false, log = console.log } = {}) {
+async function buildUsHistoryData({ root = ROOT, fetchImpl = fetch, offline = false, delayMs, log = console.log } = {}) {
   const { snapshots, rejected } = readSnapshots(path.join(root, 'history-us'));
   const cachePath = path.join(root, 'history-us', 'cache-yahoo-prices.json');
   let cache = {};
@@ -301,10 +279,10 @@ async function buildUsHistoryData({ root = ROOT, fetchImpl = fetch, offline = fa
 
   if (!offline && snapshots.length) {
     const tracked = selectUniverse(snapshots);
-    const updated = await updateBackfillCache(cache, [...tracked.stock, ...tracked.fund], snapshots[0].date, { fetchImpl, log });
+    const updated = await updateBackfillCache(cache, [...tracked.stock, ...tracked.fund], snapshots.at(-1).date, { fetchImpl, delayMs, log });
     if (updated) fs.writeFileSync(cachePath, JSON.stringify(cache));
   }
-  const data = buildArtifact({ snapshots, rejected, cache });
+  const data = buildArtifact({ snapshots: alignHistoryDates(snapshots, cache.SPY), rejected, cache });
   validateArtifact(data);
   return data;
 }

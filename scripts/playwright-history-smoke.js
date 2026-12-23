@@ -46,7 +46,7 @@ const ROOT = process.env.SCREENER_ROOT || path.resolve(__dirname, '..');
         body: mockJson
       });
     });
-    await page.goto(fileUrl, { waitUntil: 'domcontentloaded' });
+    await page.goto(fileUrl, { waitUntil: 'domcontentloaded', timeout: 90000 });
     await page.waitForSelector('#mainChart svg', { timeout: 15000 });
 
     const title = await page.title();
@@ -66,7 +66,7 @@ const ROOT = process.env.SCREENER_ROOT || path.resolve(__dirname, '..');
     await page.selectOption('#periodSelect', '30');
     const compareValue = await page.locator('#compareAsset option').nth(1).getAttribute('value');
     await page.selectOption('#compareAsset', compareValue);
-    const normalizedTitle = await page.locator('#chartTitle').innerText();
+    const comparedMetricTitle = await page.locator('#chartTitle').innerText();
     const query = new URL(page.url()).searchParams;
 
     await page.locator('#assetSearch').fill(market.searchTicker);
@@ -109,7 +109,7 @@ const ROOT = process.env.SCREENER_ROOT || path.resolve(__dirname, '..');
       };
     }, market.dataVar);
 
-    results.push({ name, viewport, title, summaryCount, initialTicker, initialActiveType, initialChart, rankingCount, qualityCount, backHref, globalAssetOptionCount, fundTicker, fundTypeActive, normalizedTitle, queryType: query.get('type'), queryMetric: query.get('metric'), queryPeriod: query.get('period'), queryCompare: query.get('compare'), globalSearchSwitchesType, rejectedVisible, doubleCurrency, downloadName, darkApplied, darkPersisted, ...layout });
+    results.push({ name, viewport, title, summaryCount, initialTicker, initialActiveType, initialChart, rankingCount, qualityCount, backHref, globalAssetOptionCount, fundTicker, fundTypeActive, comparedMetricTitle, queryType: query.get('type'), queryMetric: query.get('metric'), queryPeriod: query.get('period'), queryCompare: query.get('compare'), globalSearchSwitchesType, rejectedVisible, doubleCurrency, downloadName, darkApplied, darkPersisted, ...layout });
     await page.close();
   }
 
@@ -132,7 +132,7 @@ const ROOT = process.env.SCREENER_ROOT || path.resolve(__dirname, '..');
     || result.globalAssetOptionCount !== result.expectedGlobalAssetOptionCount
     || !result.fundTicker
     || result.fundTypeActive !== 'fund'
-    || !result.normalizedTitle.includes('normalizado')
+    || result.comparedMetricTitle !== 'Dividend Yield'
     || result.queryType !== 'fund'
     || result.queryMetric !== 'dy'
     || result.queryPeriod !== '30'

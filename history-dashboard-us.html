@@ -179,19 +179,19 @@
         <section class="sim-exec-bar card" id="simExecBar">
           <div class="sim-exec-item">
             <span class="muted">Janela do Pregão:</span>
-            <strong id="simExecPeriodLabel">13/03/2026 a 24/07/2026 (133d / 96 pregões)</strong>
+            <strong id="simExecPeriodLabel">—</strong>
           </div>
           <div class="sim-exec-item">
             <span class="muted">Capital Aportado:</span>
-            <strong id="simExecCapitalLabel">US$ 1.000,00</strong>
+            <strong id="simExecCapitalLabel">—</strong>
           </div>
           <div class="sim-exec-item">
             <span class="muted">Patrimônio Líquido Final:</span>
-            <strong id="simExecFinalValLabel" style="color: var(--accent);">US$ 1.175,63</strong>
+            <strong id="simExecFinalValLabel" style="color: var(--accent);">—</strong>
           </div>
           <div class="sim-exec-item">
             <span class="muted">Retorno Líquido / TWR:</span>
-            <strong id="simExecReturnLabel" style="color: var(--positive);">+17,56% (TWR)</strong>
+            <strong id="simExecReturnLabel" style="color: var(--positive);">—</strong>
           </div>
         </section>
 
@@ -209,8 +209,8 @@
             <label for="simDcaFreq">Frequência DCA</label>
             <select id="simDcaFreq" class="control">
               <option value="none" selected>Apenas Inicial</option>
-              <option value="monthly">Mensal (Dia 5)</option>
-              <option value="quarterly">Trimestral (Dia 5)</option>
+              <option value="monthly">Mensal (a partir do dia 5)</option>
+              <option value="quarterly">Trimestral (a partir do dia 5)</option>
             </select>
           </div>
           <div class="sim-field">
@@ -234,16 +234,16 @@
             <label for="simRebalanceStrategy">Estratégia de Rebalanceamento</label>
             <select id="simRebalanceStrategy" class="control">
               <option value="none" selected>Nenhum (Buy & Hold)</option>
-              <option value="monthly">Mensal</option>
-              <option value="quarterly">Trimestral</option>
-              <option value="annual">Anual</option>
+              <option value="monthly">A cada 21 sessões</option>
+              <option value="quarterly">A cada 63 sessões</option>
+              <option value="annual">A cada 252 sessões</option>
               <option value="deviation">Por Desvio (> 5 p.p.)</option>
             </select>
           </div>
           <div class="sim-field">
             <label for="simTaxMode">Regime de Custos & Impostos</label>
             <select id="simTaxMode" class="control">
-              <option value="net" selected>Líquido Estimado (IR 30% s/ dividendos + Slippage 0,10%)</option>
+              <option value="net" selected>Custos de rebalanceamento + desconto simulado nos proventos</option>
               <option value="gross">Bruto Teórico (Sem Custos)</option>
             </select>
           </div>
@@ -260,7 +260,7 @@
             <label class="toggle-switch" for="simSmartAllocToggle">
               <input type="checkbox" id="simSmartAllocToggle">
               <span class="toggle-slider"></span>
-              <span class="toggle-label">Alocação Inteligente Quant</span>
+              <span class="toggle-label">Pesos pelos fundamentos no início</span>
             </label>
           </div>
           <div class="sim-field sim-toggle-field">
@@ -345,12 +345,12 @@
             <div class="sim-chart-controls">
               <div class="sim-scale-mode-toggles">
                 <button type="button" class="button ghost compact active" id="simScaleNominalBtn">US$ Nominal</button>
-                <button type="button" class="button ghost compact" id="simScaleNormBtn">Base 100 (%)</button>
+                <button type="button" class="button ghost compact" id="simScaleNormBtn">Retorno sobre aportes</button>
               </div>
               <div class="sim-benchmark-toggles" style="margin-top:6px;">
-                <label><input type="checkbox" id="simBmCdi" checked> <span class="bm-tag cdi">T-Bill</span></label>
-                <label><input type="checkbox" id="simBmIbov" checked> <span class="bm-tag ibov">S&amp;P 500</span></label>
-                <label><input type="checkbox" id="simBmIfix" checked> <span class="bm-tag ifix">REITs (VNQ)</span></label>
+                <label><input type="checkbox" id="simBmCdi" checked> <span class="bm-tag cdi">Fed Funds estimada</span></label>
+                <label><input type="checkbox" id="simBmIbov" checked> <span class="bm-tag ibov">SPY · preço</span></label>
+                <label><input type="checkbox" id="simBmIfix" checked> <span class="bm-tag ifix">VNQ · preço</span></label>
                 <label><input type="checkbox" id="simBmDivs" checked> <span class="bm-tag divs">Proventos US$</span></label>
               </div>
               <div class="legend" id="simChartLegend"></div>
@@ -403,15 +403,15 @@
         fundShort: 'REIT/ETF',
         fundPlural: 'REITs e ETFs',
         rateLabel: 'Fed Funds',
-        cashLabel: 'T-Bill',
+        cashLabel: 'Fed Funds estimada',
         yahooSuffix: '',
         newsLocale: 'hl=en-US&gl=US&ceid=US:en',
         newsQuery: ticker => `${ticker} stock`,
         dividendTax: 0.30, // retenção na fonte dos EUA para residentes no Brasil (sem tratado)
         tradingCost: 0.0010, // corretagem zero; slippage estimado
         benchmarks: {
-          stock: { label: 'S&P 500', tickers: [{ type: 'fund', ticker: 'SPY' }] },
-          fund: { label: 'REITs (VNQ)', tickers: [{ type: 'fund', ticker: 'VNQ' }] }
+          stock: { label: 'SPY · preço', tickers: [{ type: 'fund', ticker: 'SPY' }] },
+          fund: { label: 'VNQ · preço', tickers: [{ type: 'fund', ticker: 'VNQ' }] }
         },
         metricCatalog: {
           stock: {
@@ -429,6 +429,6 @@
       };
     })();
   </script>
-  <script src="./assets/history-dashboard.js?v=1.1.0"></script>
+  <script src="./assets/history-dashboard.js?v=1.2.0"></script>
 </body>
 </html>

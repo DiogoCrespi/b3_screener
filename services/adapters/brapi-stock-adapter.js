@@ -1,11 +1,21 @@
-
-// adapters/brapi-stock-adapter.js
 const { parseB3Ticker } = require('../logic/analysis-utils');
 
-/**
- * Adapter for Brapi.dev API
- * Fetches stock data from the Brapi.dev Brazilian stocks API
- */
+const BATCH_SIZE = 10;
+const SAMPLE_TICKERS = ['PETR4', 'MGLU3', 'VALE3', 'ITUB4'];
+const numberOrNull = value => Number.isFinite(value) ? value : null;
+const percent = value => Number.isFinite(value) ? Math.round(value * 10000) / 100 : null;
+
+function getAverageDailyTurnover(history) {
+    const trades = (history ?? []).filter(row =>
+        Number.isFinite(row.date) && row.close > 0 && Number.isFinite(row.volume) && row.volume >= 0
+    );
+    if (trades.length === 0) return null;
+
+    const end = Math.max(...trades.map(row => row.date));
+    const recent = trades.filter(row => row.date >= end - 60 * 86400);
+    return recent.reduce((sum, row) => sum + row.close * row.volume, 0) / recent.length;
+}
+
 class BrapiStockAdapter {
     constructor() {
         this.baseUrl = 'https://brapi.dev/api';
@@ -13,105 +23,68 @@ class BrapiStockAdapter {
     }
 
     async getStocks() {
-        try {
-            // Brapi.dev provides a list endpoint for all stocks
-            // We'll fetch the list first, then get details for each
-            const tokenQuery = this.token ? `?token=${encodeURIComponent(this.token)}` : '';
-            const listResponse = await fetch(`${this.baseUrl}/quote/list${tokenQuery}`, {
-                signal: AbortSignal.timeout(15000)
-            });
+        const listResponse = await fetch(`${this.baseUrl}/quote/list?type=stock`, {
+            signal: AbortSignal.timeout(15000)
+        });
+        if (!listResponse.ok) throw new Error(`Brapi list error: ${listResponse.status}`);
 
-            if (!listResponse.ok) {
-                throw new Error(`Brapi API error: ${listResponse.status}`);
-            }
+        const listData = await listResponse.json();
+        const symbols = new Set((listData.stocks ?? [])
+            .filter(item => item.type == null || item.type === 'stock')
+            .map(item => item.stock?.trim().toUpperCase())
+            .filter(symbol => /^[A-Z]{4}\d{1,2}$/.test(symbol ?? '')));
+        const tickers = this.token ? [...symbols] : SAMPLE_TICKERS.filter(symbol => symbols.has(symbol));
+        const headers = this.token ? { Authorization: `Bearer ${this.token}` } : {};
+        const batchSize = this.token ? BATCH_SIZE : 1;
+        const stocks = [];
+        for (let index = 0; index < tickers.length; index += batchSize) {
+            const batch = tickers.slice(index, index + batchSize);
+            const url = `${this.baseUrl}/quote/${batch.join(',')}?modules=defaultKeyStatistics,financialData&range=3mo&interval=1d`;
+            const response = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
+            if (!response.ok) throw new Error(`Brapi quote error for ${batch.join(', ')}: ${response.status}`);
 
-            const listData = await listResponse.json();
-            const tickers = listData.stocks || [];
-
-            // Fetch detailed fundamentals for all stocks
-            // Brapi allows batch requests with comma-separated tickers
-            const results = [];
-            const BATCH_SIZE = 75; // Limit to avoid URL length issues
-
-            for (let i = 0; i < tickers.length; i += BATCH_SIZE) {
-                const batch = tickers.slice(i, i + BATCH_SIZE);
-                const tickerString = batch.join(',');
-
-                try {
-                    const tokenParam = this.token ? `&token=${encodeURIComponent(this.token)}` : '';
-                    const detailsResponse = await fetch(`${this.baseUrl}/quote/${tickerString}?fundamental=true${tokenParam}`, {
-                        signal: AbortSignal.timeout(15000)
-                    });
-
-                    if (!detailsResponse.ok) {
-                        console.warn(`Brapi details error for batch starting with ${batch[0]}: ${detailsResponse.status}`);
-                        continue;
-                    }
-
-                    const detailsData = await detailsResponse.json();
-                    if (detailsData.results) {
-                        results.push(...detailsData.results);
-                    }
-                } catch (batchError) {
-                    console.error(`Error fetching batch starting with ${batch[0]}:`, batchError.message);
-                    // Continue with next batch
-                }
-            }
-
-            // Transform Brapi format to our internal format
-            const transformedStocks = [];
-            for (const stock of results) {
-                const transformed = this.transformStock(stock);
-                if (transformed !== null) {
-                    transformedStocks.push(transformed);
-                }
-            }
-            return transformedStocks;
-
-        } catch (error) {
-            console.error('Error in BrapiStockAdapter:', error.message);
-            throw error;
+            const data = await response.json();
+            const results = (data.results ?? []).map(quote => this.transformStock(quote)).filter(Boolean);
+            stocks.push(...results);
         }
+        if (stocks.length === 0) throw new Error('Brapi did not return any valid stock quotes');
+        return stocks;
     }
 
-    transformStock(brapiStock) {
-        try {
-            const fundamentals = brapiStock.summaryProfile || {};
-            const price = brapiStock.regularMarketPrice || 0;
-            const averageVolume = brapiStock.averageDailyVolume10Day || 0;
-            const rawDebtToEquity = fundamentals.debtToEquity || 0;
+    transformStock(quote) {
+        if (!quote?.symbol) return null;
 
-            // Brapi uses different field names, we need to map them
-            const dividend_yield = Math.round((fundamentals.dividendYield || 0) * 100 * 100) / 100; // Brapi returns as decimal
-            const pl = fundamentals.trailingPE || 0;
-
-            return {
-                ...parseB3Ticker(brapiStock.symbol),
-                ticker: brapiStock.symbol || '',
-                cotacao: price,
-                pl,
-                p_vp: fundamentals.priceToBook || 0,
-                psr: fundamentals.priceToSalesTrailing12Months || 0,
-                dividend_yield,
-                // Brapi exposes EV/EBITDA here, which is not interchangeable with EV/EBIT.
-                ev_ebit: 0,
-                mrg_ebit: Math.round((fundamentals.ebitdaMargins || 0) * 100 * 100) / 100,
-                mrg_liq: Math.round((fundamentals.profitMargins || 0) * 100 * 100) / 100,
-                // ROA and quarterly growth must not be scored as ROIC and five-year CAGR.
-                roic: 0,
-                roe: Math.round((fundamentals.returnOnEquity || 0) * 100 * 100) / 100,
-                liq_2meses: averageVolume * price,
-                div_br_patrim: rawDebtToEquity > 10 ? rawDebtToEquity / 100 : rawDebtToEquity,
-                cresc_5a: 0,
-                payout: (pl > 0 && dividend_yield > 0) ? (dividend_yield * pl) : 0,
-                data_source: 'brapi',
-                collected_at: new Date().toISOString(),
-                unavailable_metrics: ['ev_ebit', 'roic', 'cresc_5a']
-            };
-        } catch (e) {
-            console.warn(`Failed to transform stock ${brapiStock?.symbol || 'unknown'}:`, e.message);
-            return null;
-        }
+        const stats = quote.defaultKeyStatistics ?? {};
+        const financial = quote.financialData ?? {};
+        const pl = numberOrNull(quote.priceEarnings ?? stats.trailingPE);
+        const dividendYield = percent(stats.dividendYield);
+        const marketCap = numberOrNull(quote.marketCap);
+        const liquidity = getAverageDailyTurnover(quote.historicalDataPrice);
+        const metrics = {
+            cotacao: numberOrNull(quote.regularMarketPrice),
+            pl,
+            p_vp: numberOrNull(stats.priceToBook),
+            psr: marketCap > 0 && financial.totalRevenue > 0 ? marketCap / financial.totalRevenue : null,
+            dividend_yield: dividendYield,
+            ev_ebit: numberOrNull(stats.enterpriseToEbit),
+            mrg_ebit: percent(financial.operatingMargins),
+            mrg_liq: percent(financial.profitMargins ?? stats.profitMargins),
+            roic: percent(financial.returnOnInvestedCapital),
+            roe: percent(financial.returnOnEquity),
+            liq_2meses: liquidity,
+            div_br_patrim: numberOrNull(financial.netDebtToEquity),
+            divida_ebitda: numberOrNull(financial.netDebtToEbitda),
+            cresc_5a: null,
+            payout: pl > 0 && dividendYield !== null ? dividendYield * pl : null
+        };
+        return {
+            ...parseB3Ticker(quote.symbol),
+            ticker: quote.symbol,
+            ...metrics,
+            data_source: 'brapi',
+            collected_at: new Date().toISOString(),
+            unavailable_metrics: Object.keys(metrics).filter(field => metrics[field] === null)
+        };
     }
 }
 

@@ -31,11 +31,23 @@ function validate(data) {
     const errors = [];
 
     for (const [key, { min, label }] of Object.entries(THRESHOLDS)) {
-        const arr = data[key];
+        const arr = data?.[key];
         if (!Array.isArray(arr)) {
             errors.push(`"${key}" is missing or not an array.`);
-        } else if (arr.length < min) {
+            continue;
+        }
+        if (arr.length < min) {
             errors.push(`Only ${arr.length} ${label} found (minimum required: ${min}).`);
+        }
+        const tickers = new Set();
+        for (const item of arr) {
+            const price = key === 'stocks' ? item?.cotacao : item?.price;
+            if (typeof item?.ticker !== 'string' || !item.ticker.trim() || !Number.isFinite(price) || price <= 0) {
+                errors.push(`Invalid ticker or price in ${label}: ${item?.ticker ?? 'missing'}.`);
+            } else if (tickers.has(item.ticker)) {
+                errors.push(`Duplicate ticker in ${label}: ${item.ticker}.`);
+            }
+            tickers.add(item?.ticker);
         }
     }
 
@@ -56,7 +68,7 @@ function validate(data) {
     return errors;
 }
 
-(function main() {
+function main() {
     console.log('Validating generated data.js...');
     let data;
     try {
@@ -79,4 +91,7 @@ function validate(data) {
     const d = data.economy.dollar.toFixed(4);
     const sl = data.economy.selic.toFixed(2);
     console.log('data.js is valid: ' + s + ' stocks, ' + f + ' FIIs, ' + e + ' ETFs | dollar=' + d + ', selic=' + sl + '% | updatedAt=' + data.updatedAt);
-})();
+}
+
+if (require.main === module) main();
+module.exports = { validate };

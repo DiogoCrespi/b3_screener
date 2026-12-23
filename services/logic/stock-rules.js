@@ -2,20 +2,25 @@
 // logic/stock-rules.js
 const { clamp, finiteNumber } = require('./analysis-utils');
 
-function buildStockDecision(s, yieldThreshold) {
+function isUsableDebt(debt, pvp, isNetDebt) {
+    return Number.isFinite(debt) && (debt >= 0 || (isNetDebt && pvp > 0));
+}
+
+function buildStockDecision(s, yieldThreshold, { isNetDebt = true } = {}) {
     const price = finiteNumber(s.cotacao);
     const pl = finiteNumber(s.pl);
     const pvp = finiteNumber(s.p_vp);
     const roe = finiteNumber(s.roe);
     const roic = finiteNumber(s.roic);
     const margin = finiteNumber(s.mrg_liq);
-    const growth = finiteNumber(s.cresc_5a);
-    const debt = finiteNumber(s.div_br_patrim);
-    const dy = finiteNumber(s.dividend_yield);
-    const payout = finiteNumber(s.payout);
+    const growth = finiteNumber(s.cresc_5a, NaN);
+    const debt = finiteNumber(s.div_br_patrim, NaN);
+    const dy = finiteNumber(s.dividend_yield, NaN);
+    const payout = finiteNumber(s.payout, NaN);
     const liquidity = finiteNumber(s.liq_2meses);
     const evEbit = finiteNumber(s.ev_ebit);
     const psr = finiteNumber(s.psr);
+    const validDebt = isUsableDebt(debt, pvp, isNetDebt);
     const warnings = [];
     const blockers = [];
 
@@ -26,13 +31,15 @@ function buildStockDecision(s, yieldThreshold) {
     if (margin <= 0) blockers.push('NON_POSITIVE_MARGIN');
     if (dy > 25) warnings.push('EXTREME_TRAILING_YIELD');
     if (payout > 100) warnings.push('UNSUSTAINABLE_OR_NON_RECURRING_PAYOUT');
-    if (debt < 0) warnings.push('NEGATIVE_OR_UNRELIABLE_DEBT_RATIO');
+    if (debt < 0 && !validDebt) warnings.push('NEGATIVE_OR_UNRELIABLE_DEBT_RATIO');
     if (growth < 0) warnings.push('NEGATIVE_FIVE_YEAR_GROWTH');
     if (liquidity <= 0) warnings.push('MISSING_LIQUIDITY');
 
-    const required = [price, pl, pvp, roe, margin, liquidity];
-    const missingCount = required.filter(value => !Number.isFinite(value) || value === 0).length;
-    const dataQuality = missingCount >= 3 ? 'INSUFFICIENT' : missingCount > 0 ? 'PARTIAL' : 'COMPLETE';
+    const missingMultiples = [price, pl, pvp, liquidity].filter(value => value === 0).length;
+    const missingProfitability = [s.roe, s.mrg_liq].filter(value => !Number.isFinite(finiteNumber(value, NaN))).length;
+    const missingCount = missingMultiples + missingProfitability;
+    const incompleteScoringInputs = ![dy, debt, growth].every(Number.isFinite) || (dy > 0 && !(payout > 0));
+    const dataQuality = missingCount >= 3 ? 'INSUFFICIENT' : missingCount || incompleteScoringInputs ? 'PARTIAL' : 'COMPLETE';
 
     let eligibility = 'ELIGIBLE';
     if (dataQuality === 'INSUFFICIENT') eligibility = 'INSUFFICIENT_DATA';
@@ -44,13 +51,21 @@ function buildStockDecision(s, yieldThreshold) {
     if (roic >= 15) quality += 2; else if (roic >= 8) quality += 1;
     if (margin >= 15) quality += 2; else if (margin >= 8) quality += 1;
     if (growth >= 10) quality += 2; else if (growth >= 3) quality += 1;
-    if (debt >= 0 && debt <= 1.5) quality += 1;
+    if (validDebt && debt <= 1.5) quality += 1;
 
     let valuation = 0;
-    if (pl > 0 && pl <= 8) valuation += 3; else if (pl <= 12) valuation += 2; else if (pl <= 18) valuation += 1;
-    if (pvp > 0 && pvp <= 1) valuation += 3; else if (pvp <= 1.8) valuation += 2; else if (pvp <= 3) valuation += 1;
-    if (evEbit > 0 && evEbit <= 8) valuation += 2; else if (evEbit <= 12) valuation += 1;
-    if (psr > 0 && psr <= 1.5) valuation += 2; else if (psr <= 3) valuation += 1;
+    if (pl > 0) {
+        if (pl <= 8) valuation += 3; else if (pl <= 12) valuation += 2; else if (pl <= 18) valuation += 1;
+    }
+    if (pvp > 0) {
+        if (pvp <= 1) valuation += 3; else if (pvp <= 1.8) valuation += 2; else if (pvp <= 3) valuation += 1;
+    }
+    if (evEbit > 0) {
+        if (evEbit <= 8) valuation += 2; else if (evEbit <= 12) valuation += 1;
+    }
+    if (psr > 0) {
+        if (psr <= 1.5) valuation += 2; else if (psr <= 3) valuation += 1;
+    }
 
     let income = 0;
     if (dy >= yieldThreshold && dy <= 16) income += 4; else if (dy >= 4 && dy <= 20) income += 2;
@@ -61,8 +76,8 @@ function buildStockDecision(s, yieldThreshold) {
 
     let safety = 0;
     if (liquidity >= 1000000) safety += 3; else if (liquidity >= 200000) safety += 2;
-    if (debt >= 0 && debt <= 1) safety += 3; else if (debt <= 2) safety += 1;
-    if (payout === 0 || payout <= 80) safety += 2;
+    if (validDebt && debt <= 1) safety += 3; else if (debt > 1 && debt <= 2) safety += 1;
+    if (payout >= 0 && payout <= 80 && (payout > 0 || dy === 0)) safety += 2;
     if (growth >= 0) safety += 1;
     if (pvp > 0 && roe > 0) safety += 1;
     if (warnings.length > 0) safety -= warnings.length;
@@ -89,7 +104,7 @@ function buildStockDecision(s, yieldThreshold) {
         eligibility,
         signal,
         risk_level: signal === 'DISTRESSED' ? 'CRITICAL'
-            : eligibility === 'REVIEW' ? 'HIGH'
+            : eligibility !== 'ELIGIBLE' ? 'HIGH'
                 : pillars.safety >= 7 ? 'LOW'
                     : pillars.safety >= 5 ? 'MEDIUM' : 'HIGH',
         data_quality: dataQuality,
@@ -116,7 +131,8 @@ function normalizeForProfile(raw, profile) {
     if (profile.id === 'B3') return raw;
     const scaled = { ...raw };
     for (const key of ['pl', 'p_vp', 'ev_ebit', 'psr', 'dividend_yield']) {
-        if (typeof raw[key] === 'number') scaled[key] = raw[key] / profile[key];
+        const value = finiteNumber(raw[key], null);
+        if (value !== null) scaled[key] = value / profile[key];
     }
     return scaled;
 }
@@ -133,29 +149,33 @@ function analyzeStock(raw, selic, options = {}) {
     const s = normalizeForProfile(raw, profile);
 
     // Robustness: Default selic if missing
-    const safeSelic = (selic !== null && selic !== undefined && !isNaN(selic)) ? selic : 11.75;
+    const safeSelic = finiteNumber(selic, 11.75);
     const YIELD_THRESHOLD = Math.max(6, safeSelic * 0.5);
 
     // Robustness: Ensure numeric values for calculations
-    const cotacao = s.cotacao || 0;
-    const pl = s.pl || 0;
-    const p_vp = s.p_vp || 0;
-    const dividend_yield = s.dividend_yield || 0;
-    const rawPl = raw.pl || 0;
-    const rawPvp = raw.p_vp || 0;
+    const cotacao = finiteNumber(s.cotacao);
+    const pl = finiteNumber(s.pl);
+    const p_vp = finiteNumber(s.p_vp);
+    const dividend_yield = finiteNumber(s.dividend_yield);
+    const rawPl = finiteNumber(raw.pl);
+    const rawPvp = finiteNumber(raw.p_vp);
+    const rawDy = finiteNumber(raw.dividend_yield);
+    const debt = finiteNumber(s.div_br_patrim, NaN);
+    const growth = finiteNumber(s.cresc_5a, NaN);
+    const isNetDebt = profile.id === 'B3';
+    const validDebt = isUsableDebt(debt, p_vp, isNetDebt);
 
     // Graham Fair Value
     let graham_fair_price = 0;
-    if (rawPl > 0 && rawPvp > 0) {
-        graham_fair_price = cotacao * Math.sqrt(22.5 / (rawPl * rawPvp));
+    if (cotacao > 0 && rawPl > 0 && rawPvp > 0) {
+        graham_fair_price = finiteNumber(cotacao * Math.sqrt(22.5 / (rawPl * rawPvp)));
     }
-    const upside = (graham_fair_price > 0 && cotacao > 0) ? ((graham_fair_price - cotacao) / cotacao) * 100 : 0;
+    const upside = graham_fair_price > 0 ? finiteNumber((graham_fair_price / cotacao - 1) * 100) : 0;
 
     // Bazin Price (Ceiling Price @ YIELD_THRESHOLD, expressed in the market's own yield scale)
-    const dps = ((raw.dividend_yield || 0) / 100) * cotacao;
     const marketYieldThreshold = YIELD_THRESHOLD * profile.dividend_yield;
-    const bazin_price = marketYieldThreshold > 0 ? dps / (marketYieldThreshold / 100) : 0;
-    const bazin_upside = (bazin_price > 0 && cotacao > 0) ? ((bazin_price - cotacao) / cotacao) * 100 : 0;
+    const bazin_price = cotacao > 0 && rawDy > 0 ? finiteNumber(cotacao * (rawDy / marketYieldThreshold)) : 0;
+    const bazin_upside = bazin_price > 0 ? finiteNumber((bazin_price / cotacao - 1) * 100) : 0;
 
     // --- STRATEGY CLASSIFICATION ---
     const strategies = [];
@@ -164,7 +184,7 @@ function analyzeStock(raw, selic, options = {}) {
     // IMPROVED: Flexible ROIC logic to capture more quality companies
     // Option 1: ROE > 15 AND ROIC > 10 (capital-intensive companies like utilities)
     // Option 2: ROE > 12 AND ROIC > 15 (high efficiency companies)
-    if (s.mrg_liq > 10 && s.div_br_patrim < 1 && s.cresc_5a > 5) {
+    if (s.mrg_liq > 10 && validDebt && debt < 1 && growth > 5) {
         if ((s.roe > 15 && s.roic > 10) || (s.roe > 12 && s.roic > 15)) {
             strategies.push('QUALITY');
         }
@@ -178,7 +198,7 @@ function analyzeStock(raw, selic, options = {}) {
     const maxPayout = isLikelyPerenne ? 100 : 90;
 
     if (s.dividend_yield > YIELD_THRESHOLD && s.mrg_liq > 10 && s.cresc_5a > 0) {
-        if (!s.payout || s.payout <= maxPayout) {
+        if (s.payout > 0 && s.payout <= maxPayout) {
             strategies.push('DIVIDEND');
         }
     }
@@ -199,7 +219,7 @@ function analyzeStock(raw, selic, options = {}) {
     }
 
     // 🐢 Bazin Safe (Legacy + New)
-    if (s.dividend_yield > 6 && s.div_br_patrim < 1 && s.liq_2meses > 100000 && s.cresc_5a > -5) {
+    if (s.dividend_yield > 6 && validDebt && debt < 1 && s.liq_2meses > 100000 && growth > -5) {
         strategies.push('BAZIN');
     }
 
@@ -220,10 +240,11 @@ function analyzeStock(raw, selic, options = {}) {
     if (s.roic > 15) score++;
     if (s.mrg_liq > 10) score++;
 
-    // Growth & PEG (Peter Lynch)
-    const peg_ratio = (s.pl > 0 && s.cresc_5a > 0) ? (s.pl / s.cresc_5a) : 999;
-    if (peg_ratio < 0.5) score += 2; // Super bargain (Peter Lynch "dream stock")
-    else if (peg_ratio < 1) score++; // Fair value growth
+    // Revenue-growth proxy. Use the market-adjusted multiple only for scoring.
+    const peg_ratio = rawPl > 0 && growth > 0 ? finiteNumber(rawPl / growth, null) : null;
+    const adjustedGrowthMultiple = pl > 0 && growth > 0 ? finiteNumber(pl / growth, Infinity) : Infinity;
+    if (adjustedGrowthMultiple < 0.5) score += 2;
+    else if (adjustedGrowthMultiple < 1) score++;
 
     // Dividends (Capped at 16%)
     let effectiveDy = s.dividend_yield;
@@ -240,7 +261,7 @@ function analyzeStock(raw, selic, options = {}) {
     }
 
     // Health
-    if (s.div_br_patrim < 1) score++;
+    if (validDebt && debt < 1) score++;
     if (s.liq_2meses > 1000000) score++; // Liquidity Bonus
 
     // Upside Potential
@@ -282,7 +303,7 @@ function analyzeStock(raw, selic, options = {}) {
         if (!category) category = 'OPPORTUNITY';
     }
 
-    const decision = buildStockDecision(s, YIELD_THRESHOLD);
+    const decision = buildStockDecision(s, YIELD_THRESHOLD, { isNetDebt });
 
     // Compute new Star categories
     const isStarIncome =
@@ -292,7 +313,7 @@ function analyzeStock(raw, selic, options = {}) {
         decision.pillars.safety >= 5 &&
         dividend_yield >= YIELD_THRESHOLD &&
         s.payout > 0 && s.payout <= 100 &&
-        s.div_br_patrim >= 0 && s.div_br_patrim <= 1.5;
+        validDebt && debt <= 1.5;
 
     const isStarGrowth =
         decision.eligibility === 'ELIGIBLE' &&
@@ -309,7 +330,7 @@ function analyzeStock(raw, selic, options = {}) {
         pl > 0 && pl <= 12 &&
         p_vp > 0 && p_vp <= 1.5 &&
         upside > 0 &&
-        s.div_br_patrim >= 0 && s.div_br_patrim <= 1.5;
+        validDebt && debt <= 1.5;
 
     // --- SPECIALIZED SCORE FORMULAS ---
 
@@ -319,53 +340,57 @@ function analyzeStock(raw, selic, options = {}) {
     if (dividend_yield >= 12) score_dy = 10;
     else if (dividend_yield >= 8) score_dy = 8 + (dividend_yield - 8) * 0.5;
     else if (dividend_yield >= 6) score_dy = 6 + (dividend_yield - 6) * 1.0;
-    else score_dy = dividend_yield * 1.0;
+    else score_dy = Math.max(0, dividend_yield);
 
     let score_bazin_margin = 0;
-    if (bazin_upside >= 50) score_bazin_margin = 10;
-    else if (bazin_upside >= 0) score_bazin_margin = 7 + (bazin_upside / 50) * 3;
-    else if (bazin_upside >= -20) score_bazin_margin = 5 + (bazin_upside + 20) / 20 * 2;
-    else score_bazin_margin = 0;
+    if (bazin_price > 0) {
+        if (bazin_upside >= 50) score_bazin_margin = 10;
+        else if (bazin_upside >= 0) score_bazin_margin = 7 + (bazin_upside / 50) * 3;
+        else if (bazin_upside >= -20) score_bazin_margin = 5 + (bazin_upside + 20) / 20 * 2;
+    }
 
     let score_pvp_income = 0;
-    if (p_vp <= 1.0) score_pvp_income = 10;
-    else if (p_vp <= 1.5) score_pvp_income = 7 + (1.5 - p_vp) / 0.5 * 3;
-    else if (p_vp <= 2.0) score_pvp_income = 4 + (2.0 - p_vp) / 0.5 * 3;
-    else score_pvp_income = 0;
+    if (p_vp > 0) {
+        if (p_vp <= 1.0) score_pvp_income = 10;
+        else if (p_vp <= 1.5) score_pvp_income = 7 + (1.5 - p_vp) / 0.5 * 3;
+        else if (p_vp <= 2.0) score_pvp_income = 4 + (2.0 - p_vp) / 0.5 * 3;
+    }
 
     const score_income = Math.round((0.5 * score_dy + 0.3 * score_bazin_margin + 0.2 * score_pvp_income) * 100) / 100;
 
     // 2. Growth Score
-    // Weight: 50% CAGR cresc_5a, 50% ROE. ROE >= 15% for max score.
-    const cresc5a = s.cresc_5a || 0;
+    // Weight: 50% revenue CAGR, 50% ROE.
+    const cresc5a = finiteNumber(s.cresc_5a);
     let score_cagr = 0;
     if (cresc5a >= 20) score_cagr = 10;
     else if (cresc5a >= 10) score_cagr = 7 + (cresc5a - 10) * 0.3;
     else if (cresc5a >= 5) score_cagr = 4 + (cresc5a - 5) * 0.6;
-    else score_cagr = Math.max(0, cresc5a);
+    else score_cagr = Math.max(0, cresc5a) * 0.8;
 
-    const roeVal = s.roe || 0;
+    const roeVal = finiteNumber(s.roe);
     let score_roe_growth = 0;
     if (roeVal >= 20) score_roe_growth = 10;
     else if (roeVal >= 15) score_roe_growth = 8 + (roeVal - 15) * 0.4;
     else if (roeVal >= 10) score_roe_growth = 5 + (roeVal - 10) * 0.6;
-    else score_roe_growth = Math.max(0, roeVal);
+    else score_roe_growth = Math.max(0, roeVal) * 0.5;
 
     const score_growth = Math.round((0.5 * score_cagr + 0.5 * score_roe_growth) * 100) / 100;
 
     // 3. Value Score
     // Weight: 50% P/VP, 50% Graham Upside.
     let score_pvp_value = 0;
-    if (p_vp <= 0.5) score_pvp_value = 10;
-    else if (p_vp <= 1.0) score_pvp_value = 7 + (1.0 - p_vp) / 0.5 * 3;
-    else if (p_vp <= 1.5) score_pvp_value = 4 + (1.5 - p_vp) / 0.5 * 3;
-    else score_pvp_value = 0;
+    if (p_vp > 0) {
+        if (p_vp <= 0.5) score_pvp_value = 10;
+        else if (p_vp <= 1.0) score_pvp_value = 7 + (1.0 - p_vp) / 0.5 * 3;
+        else if (p_vp <= 1.5) score_pvp_value = 4 + (1.5 - p_vp) / 0.5 * 3;
+    }
 
     let score_graham_value = 0;
-    if (upside >= 100) score_graham_value = 10;
-    else if (upside >= 50) score_graham_value = 8 + (upside - 50) * 0.04;
-    else if (upside >= 0) score_graham_value = 5 + upside * 0.06;
-    else score_graham_value = 0;
+    if (graham_fair_price > 0) {
+        if (upside >= 100) score_graham_value = 10;
+        else if (upside >= 50) score_graham_value = 8 + (upside - 50) * 0.04;
+        else if (upside >= 0) score_graham_value = 5 + upside * 0.06;
+    }
 
     let base_value_score = 0.5 * score_pvp_value + 0.5 * score_graham_value;
 
@@ -395,7 +420,6 @@ function analyzeStock(raw, selic, options = {}) {
 
     const marketFields = profile.id === 'B3' ? {} : {
         market: profile.id,
-        yield_threshold: marketYieldThreshold,
         payout_is_estimated: !profile.payoutReported
     };
 
@@ -405,6 +429,7 @@ function analyzeStock(raw, selic, options = {}) {
         upside,
         bazin_price,
         bazin_upside,
+        yield_threshold: marketYieldThreshold,
         selic,
         score,
         strategies,

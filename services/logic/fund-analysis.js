@@ -6,8 +6,11 @@ function analyzeFund(fund, classification, selic) {
     const dy = finiteNumber(fund.dy);
     const liquidity = finiteNumber(fund.liquidity);
     const marketCap = finiteNumber(fund.market_cap);
-    const vacancy = fund.vacancy === null || fund.vacancy === undefined ? null : finiteNumber(fund.vacancy);
+    const reportedVacancy = finiteNumber(fund.vacancy, NaN);
+    const vacancy = reportedVacancy >= 0 && reportedVacancy <= 100 ? reportedVacancy : null;
     const exposure = classification.exposure;
+    const isPhysical = exposure === 'REAL_ESTATE_PHYSICAL';
+    const isCredit = ['REAL_ESTATE_CREDIT', 'AGRO_CREDIT', 'INFRA_CREDIT'].includes(exposure);
     const blockers = [];
     const warnings = [];
 
@@ -17,34 +20,36 @@ function analyzeFund(fund, classification, selic) {
     if (exposure === 'UNKNOWN') warnings.push('UNKNOWN_EXPOSURE');
     if (marketCap <= 0) warnings.push('MISSING_MARKET_CAP');
     if (dy > 25) warnings.push('EXTREME_TRAILING_YIELD');
-    if (['REAL_ESTATE_CREDIT', 'AGRO_CREDIT', 'INFRA_CREDIT'].includes(exposure) && pvp > 0 && pvp < 0.75) {
+    if (isCredit && pvp > 0 && pvp < 0.75) {
         warnings.push('DEEP_CREDIT_DISCOUNT');
     }
-    if (exposure === 'REAL_ESTATE_PHYSICAL' && pvp > 0 && pvp < 0.60) {
+    if (isPhysical && pvp > 0 && pvp < 0.60) {
         warnings.push('DEEP_PHYSICAL_DISCOUNT');
     }
-    if (exposure === 'REAL_ESTATE_PHYSICAL' && vacancy !== null && vacancy > 20) {
+    if (isPhysical && vacancy !== null && vacancy > 20) {
         warnings.push('HIGH_VACANCY');
     }
 
-    let eligibility = blockers.length ? 'INSUFFICIENT_DATA' : 'ELIGIBLE';
-    if (warnings.includes('EXTREME_TRAILING_YIELD') || warnings.includes('DEEP_CREDIT_DISCOUNT') || warnings.includes('DEEP_PHYSICAL_DISCOUNT')) eligibility = 'REVIEW';
+    const requiresReview = warnings.includes('EXTREME_TRAILING_YIELD') || warnings.includes('DEEP_CREDIT_DISCOUNT') || warnings.includes('DEEP_PHYSICAL_DISCOUNT');
+    const eligibility = blockers.length ? 'INSUFFICIENT_DATA' : requiresReview ? 'REVIEW' : 'ELIGIBLE';
 
     let valuation = 0;
-    if (exposure === 'REAL_ESTATE_PHYSICAL') {
+    if (pvp <= 0) {
+        valuation = 0;
+    } else if (isPhysical) {
         if (pvp >= 0.75 && pvp <= 0.95) valuation = 9;
         else if (pvp > 0.95 && pvp <= 1.05) valuation = 7;
         else if (pvp >= 0.65 && pvp < 0.75) valuation = 5;
-        else if (pvp > 0 && pvp < 0.65) valuation = 2;
+        else if (pvp < 0.65) valuation = 2;
         else valuation = 4;
-    } else if (['REAL_ESTATE_CREDIT', 'AGRO_CREDIT', 'INFRA_CREDIT'].includes(exposure)) {
+    } else if (isCredit) {
         if (pvp >= 0.90 && pvp <= 1.03) valuation = 9;
         else if (pvp >= 0.82 && pvp < 0.90) valuation = 6;
-        else if (pvp > 0 && pvp < 0.82) valuation = 2;
+        else if (pvp < 0.82) valuation = 2;
         else valuation = 5;
     } else {
         if (pvp >= 0.80 && pvp <= 1.0) valuation = 8;
-        else if (pvp > 0 && pvp < 0.80) valuation = 5;
+        else if (pvp < 0.80) valuation = 5;
         else valuation = 4;
     }
 
@@ -70,7 +75,7 @@ function analyzeFund(fund, classification, selic) {
     else if (marketCap > 0 && marketCap < 400000000) safety -= 2;
     if (classification.classification_confidence === 'HIGH') safety += 1;
     else if (classification.classification_confidence === 'LOW') safety -= 2;
-    if (exposure === 'REAL_ESTATE_PHYSICAL' && vacancy !== null) {
+    if (isPhysical && vacancy !== null) {
         if (vacancy <= 5) safety += 1;
         else if (vacancy > 15) safety -= 3;
     }
@@ -96,10 +101,11 @@ function analyzeFund(fund, classification, selic) {
     return {
         eligibility,
         signal,
-        risk_level: signal === 'REVIEW' ? 'HIGH'
+        risk_level: eligibility !== 'ELIGIBLE' ? 'HIGH'
             : pillars.safety >= 7 ? 'LOW'
                 : pillars.safety >= 5 ? 'MEDIUM' : 'HIGH',
-        data_quality: blockers.length ? 'INSUFFICIENT' : warnings.includes('MISSING_MARKET_CAP') ? 'PARTIAL' : 'COMPLETE',
+        data_quality: blockers.length ? 'INSUFFICIENT'
+            : marketCap <= 0 || (isPhysical && vacancy === null) ? 'PARTIAL' : 'COMPLETE',
         pillars,
         overall_score: Number(overall.toFixed(2)),
         blockers,

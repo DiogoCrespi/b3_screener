@@ -201,7 +201,7 @@
             <div class="metric-card"><div class="metric-label">Fed Funds</div><div class="metric-value" id="fedVal">---</div></div>
             <div class="metric-card"><div class="metric-label">Treasury 10 anos</div><div class="metric-value" id="t10Val">---</div></div>
             <div class="metric-card"><div class="metric-label">Dólar (USD/BRL)</div><div class="metric-value" id="dollarVal">---</div></div>
-            <div class="metric-card"><div class="metric-label">Corte DY ações</div><div class="metric-value" id="dyVal">---</div></div>
+            <div class="metric-card"><div class="metric-label">DY de referência Bazin</div><div class="metric-value" id="dyVal">---</div></div>
         </section>
 
         <a class="history-link" href="history-dashboard-us.html">📊 Abrir Análise Histórica & Comparador de Ativos</a>
@@ -275,8 +275,8 @@
                     ['Setor', escapeHTML(s.sector)], ['Indústria', escapeHTML(s.industry)], ['Valor de mercado', fmtMoneyBig(s.market_cap)],
                     ['Volume médio/dia', fmtMoneyBig(s.liq_2meses)], ['ROIC', fmtPct(s.roic)], ['EV/EBIT', fmtNum(s.ev_ebit)],
                     ['P/Receita', fmtNum(s.psr)], ['Cresc. receita 5a (a.a.)', fmtPct(s.cresc_5a)], ['Payout', fmtPct(s.payout)],
-                    ['Preço justo Graham', `${fmtMoney(s.graham_price)} (${fmtSigned(s.upside)})`],
-                    ['Preço teto Bazin', `${fmtMoney(s.bazin_price)} (${fmtSigned(s.bazin_upside)})`],
+                    ['Preço justo Graham', fmtValuation(s.graham_price, s.upside)],
+                    ['Preço teto Bazin', fmtValuation(s.bazin_price, s.bazin_upside)],
                     ['Variação 12m', fmtSigned(s.variation_12m)]
                 ]
             },
@@ -363,15 +363,19 @@
             return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
         }
         const isNum = v => typeof v === 'number' && Number.isFinite(v);
-        const fx = () => (state.currency === 'BRL' && isNum(DATA.economy.dollar) ? DATA.economy.dollar : 1);
-        const symbol = () => (state.currency === 'BRL' ? 'R$' : 'US$');
+        const hasDollarRate = () => isNum(DATA.economy.dollar) && DATA.economy.dollar > 0;
+        const usesReais = () => state.currency === 'BRL' && hasDollarRate();
+        const fx = () => (usesReais() ? DATA.economy.dollar : 1);
+        const symbol = () => (usesReais() ? 'R$' : 'US$');
         const fmtNum = (v, d = 2) => (isNum(v) && v !== 0 ? v.toLocaleString('pt-BR', { maximumFractionDigits: d }) : '—');
         const fmtPct = (v, d = 1) => (isNum(v) ? `${v.toLocaleString('pt-BR', { maximumFractionDigits: d })}%` : '—');
         const fmtSigned = (v, suffix = '%') => (isNum(v) ? `<span class="${v >= 0 ? 'pos' : 'neg'}">${v >= 0 ? '+' : ''}${v.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}${suffix}</span>` : '—');
         const fmtMoney = v => (isNum(v) && v > 0 ? `${symbol()} ${(v * fx()).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '—');
+        const fmtValuation = (price, upside) => (isNum(price) && price > 0
+            ? `${fmtMoney(price)}${isNum(upside) ? ` (${fmtSigned(upside)})` : ''}` : '—');
         // Share price in the selected currency plus the other one, since the price bands are in reais.
         function fmtSharePrice(v) {
-            if (!isNum(v) || v <= 0 || !isNum(DATA.economy.dollar)) return fmtMoney(v);
+            if (!isNum(v) || v <= 0 || !hasDollarRate()) return fmtMoney(v);
             const brl = `R$ ${(v * DATA.economy.dollar).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}`;
             const usd = `US$ ${v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
             return state.currency === 'BRL' ? `${brl} (${usd})` : `${usd} (${brl})`;
@@ -407,11 +411,12 @@
             }).filter(Boolean);
         }
 
-        const priceInReais = item => TABS[state.tab].price(item) * (isNum(DATA.economy.dollar) ? DATA.economy.dollar : 5);
         function inPriceBucket(item, bucketId = state.price) {
             const bucket = PRICE_BUCKETS.find(b => b.id === bucketId);
             if (!bucket || bucket.id === 'ALL' || !PRICE_FILTER_TABS.has(state.tab)) return true;
-            const value = priceInReais(item);
+            const price = TABS[state.tab].price(item);
+            if (!hasDollarRate() || !isNum(price) || price <= 0) return false;
+            const value = price * DATA.economy.dollar;
             return (bucket.min === undefined || value >= bucket.min) && (bucket.max === undefined || value < bucket.max);
         }
 
@@ -641,16 +646,16 @@
 
         function renderPriceFilter() {
             const box = document.getElementById('priceFilter');
-            const enabled = PRICE_FILTER_TABS.has(state.tab);
+            const enabled = PRICE_FILTER_TABS.has(state.tab) && hasDollarRate();
             box.hidden = !enabled;
             document.getElementById('priceNote').hidden = !enabled;
             if (!enabled) return;
             // Counts follow the other active filters, so each chip says what it would show.
             const base = filteredItems({ ignorePrice: true });
-            const fx = isNum(DATA.economy.dollar) ? DATA.economy.dollar : 5;
+            const dollarRate = DATA.economy.dollar;
             box.innerHTML = '<span class="price-filter-label">💵 Preço da cota:</span>' + PRICE_BUCKETS.map(bucket => {
                 const count = base.filter(item => inPriceBucket(item, bucket.id)).length;
-                const usd = bucket.max ? ` (~US$ ${Math.round(bucket.max / fx)})` : bucket.min ? ` (~US$ ${Math.round(bucket.min / fx)}+)` : '';
+                const usd = bucket.max ? ` (~US$ ${Math.round(bucket.max / dollarRate)})` : bucket.min ? ` (~US$ ${Math.round(bucket.min / dollarRate)}+)` : '';
                 const title = bucket.id === 'ALL' ? 'Todas as faixas de preço' : `${bucket.label}${usd} por cota`;
                 return `<button class="btn chip${state.price === bucket.id ? ' active' : ''}" data-price="${bucket.id}" title="${escapeHTML(title)}" aria-pressed="${state.price === bucket.id}">${escapeHTML(bucket.label)} (${count})</button>`;
             }).join('');
@@ -737,8 +742,9 @@
             }
             document.getElementById('fedVal').textContent = isNum(e.fedFunds) ? `${e.fedFunds.toFixed(2)}%` : '---';
             document.getElementById('t10Val').textContent = isNum(e.treasury10y) ? `${e.treasury10y.toFixed(2)}%` : '---';
-            document.getElementById('dollarVal').textContent = isNum(e.dollar) ? `R$ ${e.dollar.toFixed(2)}` : '---';
-            document.getElementById('dyVal').textContent = isNum(dyCut) ? `>${dyCut.toFixed(1)}%` : '---';
+            document.getElementById('dollarVal').textContent = hasDollarRate() ? `R$ ${e.dollar.toFixed(2)}` : '---';
+            document.getElementById('dyVal').textContent = isNum(dyCut) ? fmtPct(dyCut, 2) : '---';
+            document.querySelector('#currencySelect option[value="BRL"]').disabled = !hasDollarRate();
 
             document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
             document.getElementById('priceFilter').addEventListener('click', ev => {

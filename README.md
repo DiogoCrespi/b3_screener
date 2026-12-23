@@ -65,7 +65,7 @@ Cada seção só é aceita de uma fonte ao vivo se atingir o volume mínimo (1.0
 npm run build:history:us
 ```
 
-Gera `us-history-data.js` para `history-dashboard-us.html`, a partir dos snapshots de `history-us/` e de 3 anos de preços e dividendos do Yahoo Finance (cache em `history-us/cache-yahoo-prices.json`; só tickers novos são buscados). Para caber numa página estática, acompanha um universo limitado: as 250 maiores ações, TOP_PICKs acima de US$ 10 bi, os 60 maiores REITs e os 200 maiores ETFs não alavancados, além de SPY, QQQ, VNQ, SCHD e BND. O simulador usa S&P 500 (SPY) e REITs (VNQ) como benchmarks, T-Bill (Fed Funds) como caixa e 30% de imposto retido sobre dividendos.
+Gera `us-history-data.js` para `history-dashboard-us.html` a partir dos snapshots de `history-us/` e do histórico de fechamentos e proventos do Yahoo Finance. Para caber numa página estática, acompanha um universo limitado: as 250 maiores ações, TOP_PICKs acima de US$ 10 bi, os 60 maiores REITs e os 200 maiores ETFs não alavancados, além de SPY, QQQ, VNQ, SCHD e BND. O simulador usa as cotações de SPY e VNQ para comparação e estima o rendimento do caixa com Fed Funds.
 
 O dashboard (`assets/history-dashboard.js`) é o mesmo para os dois mercados; `history-dashboard-us.html` define `window.HISTORY_MARKET` com moeda, rótulos e benchmarks dos EUA.
 
@@ -78,6 +78,8 @@ npm run build:history
 ```
 
 Depois abra `history-dashboard.html`. A página funciona localmente e no GitHub Pages, sem backend. Ela oferece gráficos de preço, DY, score, P/VP e métricas específicas, comparação normalizada entre ativos, rankings por período, mudanças de sinal, contexto de Selic/dólar, qualidade dos snapshots e exportação CSV.
+
+O simulador usa o intervalo comum de cotações e aplica os aportes da carteira às séries de comparação nas mesmas datas. TWR, volatilidade e drawdown usam retornos ajustados por aportes, e XIRR é anualizado. Proventos registrados são creditados na data ex. O painel sinaliza cobertura incompleta e exibe N/D para benchmarks indisponíveis. O caixa da B3 usa a meta Selic como estimativa. Em renda fixa, as referências de CDB e LCI/LCA pós-fixados usam o CDI divulgado pelo Banco Central (SGS 4389).
 
 Valide o artefato e a interface com:
 

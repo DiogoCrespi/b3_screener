@@ -17,8 +17,11 @@ function checkFreshness({ root = ROOT, now = new Date() } = {}) {
     const warnings = [];
     const today = now.toISOString().split('T')[0];
 
-    const b3History = path.join(root, 'history', `${today}-stock-results.json`);
-    if (!fs.existsSync(b3History)) errors.push(`B3: no snapshot for ${today} (history/${today}-stock-results.json missing).`);
+    for (const type of ['stock', 'fii']) {
+        const filename = `${today}-${type}-results.json`;
+        const b3History = path.join(root, 'history', filename);
+        if (!fs.existsSync(b3History)) errors.push(`B3: no ${type} snapshot for ${today} (history/${filename} missing).`);
+    }
 
     const usFile = path.join(root, 'data-us.js');
     if (!fs.existsSync(usFile)) {
@@ -27,7 +30,7 @@ function checkFreshness({ root = ROOT, now = new Date() } = {}) {
         try {
             const us = readJsAssignment(usFile);
             const ageHours = (now - new Date(us.source?.collectedAt)) / 36e5;
-            if (!(ageHours <= MAX_US_AGE_HOURS)) errors.push(`US: data-us.js is ${Number.isFinite(ageHours) ? ageHours.toFixed(1) + 'h' : 'of unknown age'} old.`);
+            if (!(ageHours >= 0 && ageHours <= MAX_US_AGE_HOURS)) errors.push(`US: data-us.js is ${Number.isFinite(ageHours) ? ageHours.toFixed(1) + 'h' : 'of unknown age'} old.`);
             for (const [key, section] of Object.entries(us.source?.sections || {})) {
                 if (section.stale) errors.push(`US: ${key} is stale (all sources failed, data from ${section.since}).`);
                 else if (section.provider !== 'tradingview') warnings.push(`US: ${key} served by fallback "${section.provider}".`);

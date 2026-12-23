@@ -41,9 +41,13 @@ const fakeFetch = async (url) => {
     ok: true,
     json: async () => ({
       chart: { result: [{
-        timestamp: [Date.parse('2026-09-30T14:30:00Z') / 1000, Date.parse('2026-10-01T14:30:00Z') / 1000],
-        indicators: { adjclose: [{ adjclose: [10, 11] }] },
-        events: { dividends: { a: { date: Date.parse('2026-06-01T14:30:00Z') / 1000, amount: 0.5 } } }
+        timestamp: ['2026-09-30', '2026-10-01', '2026-10-08'].map(date => Date.parse(`${date}T14:30:00Z`) / 1000),
+        indicators: { quote: [{ close: [10, 11, 12] }], adjclose: [{ adjclose: [8, 9, 12] }] },
+        events: { dividends: {
+          a: { date: Date.parse('2026-06-01T14:30:00Z') / 1000, amount: 0.5 },
+          b: { date: Date.parse('2026-10-01T14:30:00Z') / 1000, amount: 0.4 },
+          c: { date: Date.parse('2026-10-08T14:30:00Z') / 1000, amount: 0.2 }
+        } }
       }] }
     })
   };
@@ -84,7 +88,7 @@ describe('US history builder', () => {
 
   test('builds a valid artifact merging backfill and snapshots', async () => {
     const root = fixture(['2026-10-09', '2026-10-10']);
-    const data = await buildUsHistoryData({ root, fetchImpl: fakeFetch, log: () => {} });
+    const data = await buildUsHistoryData({ root, fetchImpl: fakeFetch, delayMs: 0, log: () => {} });
     assert.equal(validateArtifact(data), true);
     assert.equal(data.meta.market, 'US');
     assert.deepEqual(data.dates, ['2026-09-30', '2026-10-01', '2026-10-08', '2026-10-09']);
@@ -92,8 +96,9 @@ describe('US history builder', () => {
     assert.deepEqual(s0.d, [0, 1, 2, 3]);
     assert.equal(s0.v[0][0], 10);
     assert.ok(s0.v[0][1] > 0, 'backfill carries a trailing dividend yield');
-    assert.equal(s0.v[2][0], 100);
+    assert.equal(s0.v[2][0], 12);
     assert.equal(s0.v[2][FIELDS.stock.indexOf('signal')], 'TOP_PICK');
+    assert.deepEqual(s0.dividends, { from: '2026-09-30', to: '2026-10-08', events: [['2026-10-01', 0.4], ['2026-10-08', 0.2]] });
     const reit = data.series.fund.R0.v.at(-1);
     assert.equal(reit[FIELDS.fund.indexOf('fundType')], 'REIT');
     assert.ok(Math.abs(reit[FIELDS.fund.indexOf('ffoYield')] - 100 / 14) < 1e-9);
@@ -105,7 +110,7 @@ describe('US history builder', () => {
 
   test('offline builds reuse the cache without network access', async () => {
     const root = fixture(['2026-10-09']);
-    await buildUsHistoryData({ root, fetchImpl: fakeFetch, log: () => {} });
+    await buildUsHistoryData({ root, fetchImpl: fakeFetch, delayMs: 0, log: () => {} });
     const failingFetch = async () => { throw new Error('network disabled'); };
     const data = await buildUsHistoryData({ root, fetchImpl: failingFetch, offline: true, log: () => {} });
     assert.equal(data.series.stock.S0.v[0][0], 10);

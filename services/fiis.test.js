@@ -40,18 +40,16 @@ describe('getBestFIIs service with Brapi failover', () => {
     test('should fetch FIIs from Fundamentus when successful', async () => {
         global.fetch = async (url) => {
             if (url.includes('fii_resultado.php')) {
-                return {
-                    ok: true,
-                    text: async () => `
+                return new Response(`
                         <table id="tabelaResultado">
                             <tbody>
                                 <tr>
                                     <td><a href="detalhes.php?papel=MXRF11">MXRF11</a></td>
                                     <td>Híbrido</td>
-                                    <td>10.50</td>
-                                    <td>12.0</td>
-                                    <td>12.0</td>
-                                    <td>1.02</td>
+                                    <td>10,50</td>
+                                    <td>12,0%</td>
+                                    <td>12,0%</td>
+                                    <td>1,02</td>
                                     <td>1200000000</td>
                                     <td>5000000</td>
                                     <td>0</td>
@@ -62,8 +60,7 @@ describe('getBestFIIs service with Brapi failover', () => {
                                 </tr>
                             </tbody>
                         </table>
-                    `
-                };
+                    `);
             }
             return { ok: false, status: 404 };
         };
@@ -72,6 +69,8 @@ describe('getBestFIIs service with Brapi failover', () => {
         assert.ok(result.length > 0);
         assert.strictEqual(result[0].ticker, 'MXRF11');
         assert.strictEqual(result[0].data_source, 'fundamentus');
+        assert.strictEqual(result[0].price, 10.5);
+        assert.strictEqual(result[0].p_vp, 1.02);
     });
 
     test('should fallback to Brapi when Fundamentus fails', async () => {
@@ -100,10 +99,17 @@ describe('getBestFIIs service with Brapi failover', () => {
             return { ok: false, status: 404 };
         };
 
-        const result = await getBestFIIs({}, null, 10.75);
+        const result = await getBestFIIs({}, null, 10.75, { includeIncomplete: true });
         assert.ok(result.length > 0);
         assert.strictEqual(result[0].ticker, 'HGLG11');
         assert.strictEqual(result[0].data_source, 'brapi_fallback');
+        assert.deepStrictEqual(result[0].data_sources, ['brapi_fallback']);
+        assert.strictEqual(result[0].p_vp, null);
+        assert.strictEqual(result[0].vacancy, null);
+        assert.strictEqual(result[0].signal, 'INSUFFICIENT_DATA');
+        const enriched = await getBestFIIs({ HGLG11: { p_vp: 0.88, dy: 9.22, data_source: 'investidor10' } }, result, 10.75);
+        assert.strictEqual(enriched[0].p_vp, 0.88);
+        assert.deepStrictEqual(enriched[0].data_sources, ['brapi_fallback', 'investidor10']);
     });
 
     test('should handle failures gracefully when both fail', async () => {

@@ -1,6 +1,10 @@
 const fs = require('fs');
 const path = require('path');
+const { PRICE_BASIS, updateYahooHistory, dividendHistory, alignHistoryDates } = require('./yahoo-history');
+const { parseBrazilianNumber } = require('../services/parse-br-number');
 
+const IBOV = '^BVSP';
+const B3_INDEX_DAILY_URL = 'https://sistemaswebb3-listados.b3.com.br/indexStatisticsProxy/IndexCall/GetPortfolioDay/';
 const HISTORY_FILE = /^(\d{4}-\d{2}-\d{2})-(stock|fii)-results\.json$/;
 const CONFIG = Object.freeze({ stock: { minItems: 100 }, fund: { minItems: 50 } });
 const FIELD_DEFINITIONS = Object.freeze({
@@ -10,6 +14,10 @@ const FIELD_DEFINITIONS = Object.freeze({
 
 function finiteOrNull(value) {
   return typeof value === 'number' && Number.isFinite(value) ? value : null;
+}
+
+function positiveOrNull(value) {
+  return Number.isFinite(value) && value > 0 ? value : null;
 }
 
 function textOrNull(value) {
@@ -31,15 +39,15 @@ function getActualTradingDate(dateStr) {
 function normalizePoint(item, type) {
   if (type === 'stock') {
     return [
-      finiteOrNull(item.cotacao), finiteOrNull(item.dividend_yield),
+      positiveOrNull(item.cotacao), finiteOrNull(item.dividend_yield),
       finiteOrNull(item.overall_score ?? item.score), finiteOrNull(item.p_vp),
       textOrNull(item.signal), textOrNull(item.category), finiteOrNull(item.roe),
-      finiteOrNull(item.roic), finiteOrNull(item.liq_2meses), finiteOrNull(item.graham_price),
-      finiteOrNull(item.bazin_price), finiteOrNull(item.payout), finiteOrNull(item.cresc_5a)
+      finiteOrNull(item.roic), finiteOrNull(item.liq_2meses), positiveOrNull(item.graham_price),
+      positiveOrNull(item.bazin_price), finiteOrNull(item.payout), finiteOrNull(item.cresc_5a)
     ];
   }
   return [
-    finiteOrNull(item.price), finiteOrNull(item.dy),
+    positiveOrNull(item.price), finiteOrNull(item.dy),
     finiteOrNull(item.overall_score ?? item.score), finiteOrNull(item.p_vp),
     textOrNull(item.signal), textOrNull(item.category), finiteOrNull(item.liquidity),
     finiteOrNull(item.market_cap), finiteOrNull(item.vacancy), finiteOrNull(item.ffo_yield),
@@ -78,16 +86,17 @@ function readSnapshots(historyDir) {
 }
 
 function getTrailingYield(dateStr, price, dividends) {
-  if (!price || price <= 0 || !dividends || dividends.length === 0) return 0;
+  if (!(Number.isFinite(price) && price > 0) || !Array.isArray(dividends)) return null;
   
   const currentDate = new Date(dateStr + 'T12:00:00Z');
   const oneYearAgo = new Date(currentDate);
-  oneYearAgo.setUTCDate(oneYearAgo.getUTCDate() - 365);
+  oneYearAgo.setUTCFullYear(oneYearAgo.getUTCFullYear() - 1);
+  if (oneYearAgo.getUTCMonth() !== currentDate.getUTCMonth()) oneYearAgo.setUTCDate(0);
+  const cutoff = oneYearAgo.toISOString().slice(0, 10);
   
   let sum = 0;
   for (const div of dividends) {
-    const divDate = new Date(div.date + 'T12:00:00Z');
-    if (divDate >= oneYearAgo && divDate <= currentDate) {
+    if (div.date > cutoff && div.date <= dateStr && Number.isFinite(div.amount) && div.amount > 0) {
       sum += div.amount;
     }
   }
@@ -95,133 +104,86 @@ function getTrailingYield(dateStr, price, dividends) {
   return Math.round((sum / price) * 100 * 100) / 100;
 }
 
-async function fetchYahooFinancePrices(tickers, isTest = false) {
-  const cachePath = path.resolve(__dirname, '../history/cache-yahoo-prices.json');
+function parseIfixYear(year, rows) {
+  const prices = {};
+  for (const row of rows) {
+    if (!Number.isInteger(row.day) || row.day < 1 || row.day > 31) continue;
+    for (let month = 1; month <= 12; month++) {
+      const raw = row[`rateValue${month}`];
+      const price = typeof raw === 'number' ? raw : parseBrazilianNumber(raw);
+      if (!Number.isFinite(price) || price <= 0) continue;
+      const date = new Date(Date.UTC(year, month - 1, row.day));
+      if (date.getUTCMonth() === month - 1) prices[date.toISOString().slice(0, 10)] = price;
+    }
+  }
+  return prices;
+}
+
+async function updateIfixHistory(cache, through, { fetchImpl, log }) {
+  const years = cache._ifix || {};
+  const finalYear = Number(through.slice(0, 4));
+  let updated = false;
+  for (let year = 2018; year <= finalYear; year++) {
+    const finalDate = year < finalYear ? `${year}-12-31` : through;
+    if (years[year]?.through >= finalDate) continue;
+    try {
+      const params = Buffer.from(JSON.stringify({ index: 'IFIX', language: 'pt-br', year: String(year) })).toString('base64');
+      const response = await fetchImpl(B3_INDEX_DAILY_URL + encodeURIComponent(params), { signal: AbortSignal.timeout(12000) });
+      if (!response.ok) throw new Error(`B3 HTTP ${response.status}`);
+      const { results } = await response.json();
+      const prices = parseIfixYear(year, results);
+      if (!Object.keys(prices).length) throw new Error('no index observations');
+      years[year] = { through: finalDate, prices };
+      updated = true;
+    } catch (error) {
+      log(`IFIX ${year}: ${error.message}`);
+    }
+  }
+  if (updated) cache._ifix = years;
+  return updated;
+}
+
+async function loadHistoryCache(tickers, through, { cachePath, offline, fetchImpl, delayMs, log }) {
   let cache = {};
   if (fs.existsSync(cachePath)) {
     try {
-      const raw = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
-      for (const [ticker, val] of Object.entries(raw)) {
-        if (val && typeof val === 'object' && (val.prices || ticker === '_selic')) {
-          cache[ticker] = val;
-        }
-      }
+      cache = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
     } catch (e) {
-      console.warn('Could not parse cache-yahoo-prices.json, starting fresh:', e.message);
+      log(`Could not parse Yahoo cache: ${e.message}`);
     }
   }
 
-  if (isTest) {
-    return cache;
-  }
-
+  if (offline) return cache;
+  const start = '2018-01-01';
+  const latestSelic = Object.keys(cache._selic || {}).sort().at(-1);
   let updated = false;
-  // Fetch from 2018-01-01 (All-time limit for B3 coverage) up to 2026-03-15 (local start)
-  const p1 = Math.floor(new Date('2018-01-01').getTime() / 1000);
-  const p2 = Math.floor(new Date('2026-03-15').getTime() / 1000);
-
-  // Handle Selic fetching
-  if (!cache["_selic"]) {
-    console.log('📡 Fetching historical Selic Meta from Banco Central...');
+  if (!latestSelic || latestSelic < through) {
     try {
-      const url = `https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json&dataInicial=01%2F01%2F2018&dataFinal=15%2F03%2F2026`;
-      const response = await fetch(url, {
-        headers: { 'User-Agent': 'Mozilla/5.0' }
+      const dateToBcb = date => date.split('-').reverse().join('/');
+      const params = new URLSearchParams({ formato: 'json', dataInicial: dateToBcb(latestSelic || start), dataFinal: dateToBcb(through) });
+      const url = `https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?${params}`;
+      const response = await fetchImpl(url, { signal: AbortSignal.timeout(12000) });
+      if (!response.ok) throw new Error(`Banco Central HTTP ${response.status}`);
+      const records = await response.json();
+      const observations = records.flatMap(({ data, valor }) => {
+        const value = Number.parseFloat(valor);
+        return typeof data === 'string' && Number.isFinite(value)
+          ? [[data.split('/').reverse().join('-'), value]] : [];
       });
-      if (response.ok) {
-        const data = await response.json();
-        const selicMap = {};
-        for (const record of data) {
-          if (record.data && record.valor) {
-            const parts = record.data.split('/');
-            const ymd = `${parts[2]}-${parts[1]}-${parts[0]}`;
-            const val = parseFloat(record.valor);
-            if (!isNaN(val)) {
-              selicMap[ymd] = val;
-            }
-          }
-        }
-        cache["_selic"] = selicMap;
+      if (observations.length) {
+        cache._selic = { ...cache._selic, ...Object.fromEntries(observations) };
         updated = true;
-      } else {
-        console.warn(`⚠️ Failed to fetch Selic: ${response.status}`);
       }
-    } catch (err) {
-      console.error('❌ Error fetching Selic:', err.message);
+    } catch (error) {
+      log(`Selic history unavailable: ${error.message}`);
     }
   }
-
-  for (const ticker of tickers) {
-    if (cache[ticker]) continue; // Cached
-
-    const yahooTicker = ticker + '.SA';
-    const isMacro = ticker === 'BRL=X';
-    const finalTicker = isMacro ? ticker : yahooTicker;
-
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${finalTicker}?period1=${p1}&period2=${p2}&interval=1d${isMacro ? '' : '&events=div,splits'}`;
-    console.log(`📡 Fetching historical cotações for ${ticker} from Yahoo Finance...`);
-    
-    try {
-      const response = await fetch(url, {
-        headers: { 'User-Agent': 'Mozilla/5.0' }
-      });
-      
-      if (!response.ok) {
-        console.warn(`⚠️ Failed to fetch Yahoo data for ${ticker}: ${response.status} ${response.statusText}`);
-        continue;
-      }
-
-      const data = await response.json();
-      const chartResult = data.chart?.result?.[0];
-      if (chartResult && chartResult.timestamp) {
-        const timestamps = chartResult.timestamp;
-        const quotes = chartResult.indicators.quote?.[0] || {};
-        const adjclose = chartResult.indicators.adjclose?.[0]?.adjclose || [];
-        
-        const prices = {};
-        for (let i = 0; i < timestamps.length; i++) {
-          const dateStr = new Date(timestamps[i] * 1000).toISOString().split('T')[0];
-          const close = quotes.close?.[i];
-          const adj = adjclose[i] ?? close;
-          
-          if (adj !== null && adj !== undefined && !isNaN(adj)) {
-            prices[dateStr] = Math.round(adj * 100) / 100;
-          }
-        }
-
-        // Parse dividends
-        const dividends = [];
-        if (!isMacro && chartResult.events?.dividends) {
-          for (const d of Object.values(chartResult.events.dividends)) {
-            const dateStr = new Date(d.date * 1000).toISOString().split('T')[0];
-            if (d.amount !== null && d.amount !== undefined && !isNaN(d.amount)) {
-              dividends.push({ date: dateStr, amount: d.amount });
-            }
-          }
-        }
-        
-        cache[ticker] = { prices, dividends };
-        updated = true;
-        
-        // Politeness delay
-        await new Promise(resolve => setTimeout(resolve, 100));
-      } else {
-        console.warn(`⚠️ No chart data returned for ${ticker}`);
-      }
-    } catch (err) {
-      console.error(`❌ Error fetching Yahoo data for ${ticker}:`, err.message);
-    }
-  }
-
-  if (updated) {
-    try {
-      fs.writeFileSync(cachePath, JSON.stringify(cache, null, 2));
-      console.log('✅ cache-yahoo-prices.json updated successfully.');
-    } catch (e) {
-      console.error('Failed to write cache-yahoo-prices.json:', e.message);
-    }
-  }
-
+  const ifixUpdated = await updateIfixHistory(cache, through, { fetchImpl, log });
+  const pricesUpdated = await updateYahooHistory(cache, tickers, {
+    start, through, symbol: ticker => ticker === 'BRL=X' || ticker.startsWith('^') ? ticker : `${ticker}.SA`,
+    fetchImpl, delayMs, log
+  });
+  if (updated || ifixUpdated || pricesUpdated) fs.writeFileSync(cachePath, JSON.stringify(cache));
   return cache;
 }
 
@@ -243,25 +205,31 @@ async function buildHistoryData(options = {}) {
     }
   }
 
-  // Add Dollar ticker to Yahoo fetch list
-  const fetchTickers = [...tickers];
-  if (!fetchTickers.includes('BRL=X')) {
-    fetchTickers.push('BRL=X');
-  }
-
-  // 2. Fetch Yahoo Finance historical prices & dividends & Selic
-  const isTest = process.env.NODE_ENV === 'test' || options.isTest || false;
-  const yahooCache = await fetchYahooFinancePrices(fetchTickers, isTest);
-
-  // 3. Collect all dates
   const localDates = snapshots.map(snapshot => snapshot.date);
-  const yahooDates = [];
-  for (const ticker of tickers) {
-    if (yahooCache[ticker] && yahooCache[ticker].prices) {
-      yahooDates.push(...Object.keys(yahooCache[ticker].prices));
-    }
+  const through = localDates.at(-1);
+  const yahooCache = await loadHistoryCache(['BRL=X', IBOV, ...tickers], through, {
+    cachePath: path.join(historyDir, 'cache-yahoo-prices.json'),
+    offline: process.env.NODE_ENV === 'test' || options.isTest || options.offline,
+    fetchImpl: options.fetchImpl || fetch,
+    delayMs: options.delayMs,
+    log: options.log || console.log
+  });
+
+  const alignedSnapshots = alignHistoryDates(snapshots, yahooCache[IBOV]);
+  const benchmarkPrices = {
+    [IBOV]: yahooCache[IBOV]?.priceBasis === PRICE_BASIS ? yahooCache[IBOV].prices : {},
+    IFIX: Object.assign({}, ...Object.values(yahooCache._ifix || {}).map(year => year.prices))
+  };
+  const dates = new Set(alignedSnapshots.map(snapshot => snapshot.date));
+  for (const prices of Object.values(benchmarkPrices)) {
+    for (const date of Object.keys(prices)) if (date <= through) dates.add(date);
   }
-  const allDates = [...new Set([...yahooDates, ...localDates])].sort();
+  for (const ticker of tickers) {
+    const entry = yahooCache[ticker];
+    if (entry?.priceBasis !== PRICE_BASIS) continue;
+    for (const date of Object.keys(entry.prices)) if (date <= through) dates.add(date);
+  }
+  const allDates = [...dates].sort();
   const dateIndex = new Map(allDates.map((date, index) => [date, index]));
 
   const seriesMaps = { stock: new Map(), fund: new Map() };
@@ -283,12 +251,12 @@ async function buildHistoryData(options = {}) {
     });
   }
 
-  // 4. Populate Yahoo Finance prices & dividends (pre-local snapshots)
+  // Populate close and trailing yield before layering on the saved fundamentals.
   for (const ticker of tickers) {
     const type = tickerTypes[ticker];
-    const dataEntry = yahooCache[ticker] || {};
-    const prices = dataEntry.prices || {};
-    const dividends = dataEntry.dividends || [];
+    const dataEntry = yahooCache[ticker];
+    if (dataEntry?.priceBasis !== PRICE_BASIS) continue;
+    const { prices, dividends } = dataEntry;
     
     for (const [dateStr, price] of Object.entries(prices)) {
       const index = dateIndex.get(dateStr);
@@ -311,8 +279,8 @@ async function buildHistoryData(options = {}) {
     }
   }
 
-  // 5. Populate local snapshots (overwrites Yahoo Finance on overlap)
-  for (const snapshot of snapshots) {
+  // Keep Yahoo's closing price on overlap so the series uses the same split adjustment.
+  for (const snapshot of alignedSnapshots) {
     acceptedByType[snapshot.type]++;
     const economy = snapshot.payload.economy || {};
     const currentEconomy = economyByDate.get(snapshot.date) || { selic: null, dollar: null };
@@ -327,7 +295,13 @@ async function buildHistoryData(options = {}) {
       if (!seriesMaps[snapshot.type].has(ticker)) {
         seriesMaps[snapshot.type].set(ticker, new Map());
       }
-      seriesMaps[snapshot.type].get(ticker).set(index, normalizePoint(item, snapshot.type));
+      const point = normalizePoint(item, snapshot.type);
+      const previous = seriesMaps[snapshot.type].get(ticker).get(index);
+      if (previous) {
+        point[0] = previous[0];
+        point[1] ??= previous[1];
+      }
+      seriesMaps[snapshot.type].get(ticker).set(index, point);
     }
   }
 
@@ -335,9 +309,11 @@ async function buildHistoryData(options = {}) {
   for (const type of ['stock', 'fund']) {
     for (const ticker of [...seriesMaps[type].keys()].sort()) {
       const entries = [...seriesMaps[type].get(ticker).entries()].sort((a, b) => a[0] - b[0]);
+      const dividends = dividendHistory(yahooCache[ticker], through);
       series[type][ticker] = {
         d: entries.map(([index]) => index),
-        v: entries.map(([, values]) => values)
+        v: entries.map(([, values]) => values),
+        ...(dividends ? { dividends } : {})
       };
     }
   }
@@ -352,6 +328,12 @@ async function buildHistoryData(options = {}) {
     .filter(value => typeof value === 'string')
     .sort().at(-1) || `${allDates.at(-1)}T00:00:00.000Z`;
 
+  const benchmarks = Object.fromEntries(Object.entries(benchmarkPrices).flatMap(([ticker, prices]) => {
+    const points = Object.entries(prices).filter(([date]) => dateIndex.has(date))
+      .sort(([a], [b]) => a.localeCompare(b)).map(([date, price]) => [dateIndex.get(date), price]);
+    return points.length ? [[ticker, points]] : [];
+  }));
+
   const result = {
     meta: {
       version: 1,
@@ -365,6 +347,7 @@ async function buildHistoryData(options = {}) {
     fields: FIELD_DEFINITIONS,
     dates: allDates,
     economy,
+    benchmarks,
     series
   };
   validateArtifact(result);
@@ -395,7 +378,7 @@ function serialize(data) {
 
 async function main() {
   const outputPath = path.resolve('history-data.js');
-  const data = await buildHistoryData();
+  const data = await buildHistoryData({ offline: process.argv.includes('--offline') || process.argv.includes('--check') });
   const content = serialize(data);
   if (process.argv.includes('--check')) {
     if (!fs.existsSync(outputPath) || fs.readFileSync(outputPath, 'utf8') !== content) {
@@ -412,4 +395,4 @@ if (require.main === module) {
   main().catch((error) => { console.error(error.message); process.exitCode = 1; });
 }
 
-module.exports = { buildHistoryData, validateArtifact, normalizePoint, finiteOrNull, serialize, CONFIG, FIELD_DEFINITIONS, getActualTradingDate, getTrailingYield };
+module.exports = { buildHistoryData, validateArtifact, normalizePoint, finiteOrNull, positiveOrNull, serialize, CONFIG, FIELD_DEFINITIONS, getActualTradingDate, getTrailingYield, parseIfixYear };

@@ -21,6 +21,7 @@ function hasAny(text, terms) {
 }
 
 function finiteNumber(value, fallback = 0) {
+    if (typeof value !== 'number' && (typeof value !== 'string' || !value.trim())) return fallback;
     const number = Number(value);
     return Number.isFinite(number) ? number : fallback;
 }

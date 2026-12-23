@@ -2,13 +2,14 @@
 // adapters/fundamentus-stock-adapter.js
 const cheerio = require('cheerio');
 const { parseB3Ticker } = require('../logic/analysis-utils');
+const { parseBrazilianNumber } = require('../parse-br-number');
 
 const FUNDAMENTUS_URL = 'https://www.fundamentus.com.br/resultado.php';
 
-// Safe parse helper
-const parseNumber = (text) => {
-    if (!text) return 0;
-    return parseFloat(text.replace(/\./g, '').replace(',', '.').replace('%', ''));
+const fields = {
+    cotacao: 1, pl: 2, p_vp: 3, psr: 4, dividend_yield: 5,
+    ev_ebit: 10, mrg_ebit: 13, mrg_liq: 14, roic: 16, roe: 17,
+    liq_2meses: 18, patrimonio_liquido: 19, div_br_patrim: 20, cresc_5a: 21
 };
 
 class FundamentusStockAdapter {
@@ -22,42 +23,32 @@ class FundamentusStockAdapter {
             });
 
             if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-            const html = await response.text();
-            const $ = cheerio.load(html);
+            const $ = cheerio.loadBuffer(Buffer.from(await response.arrayBuffer()), {
+                encoding: { transportLayerEncodingLabel: response.headers.get('content-type')?.match(/charset=([^;]+)/i)?.[1] }
+            });
             const stocks = [];
+            const collectedAt = new Date().toISOString();
 
             $('#resultado tbody tr').each((i, el) => {
                 const tds = $(el).find('td');
-                const stock = {
-                    ticker: $(tds[0]).text().trim(),
-                    cotacao: parseNumber($(tds[1]).text().trim()),
-                    pl: parseNumber($(tds[2]).text().trim()),
-                    p_vp: parseNumber($(tds[3]).text().trim()),
-                    psr: parseNumber($(tds[4]).text().trim()), // Column 4 is PSR
-                    dividend_yield: parseNumber($(tds[5]).text().trim()),
-                    ev_ebit: parseNumber($(tds[10]).text().trim()),
-                    mrg_ebit: parseNumber($(tds[13]).text().trim()),
-                    mrg_liq: parseNumber($(tds[14]).text().trim()),
-                    roic: parseNumber($(tds[16]).text().trim()),
-                    roe: parseNumber($(tds[17]).text().trim()),
-                    liq_2meses: parseNumber($(tds[18]).text().trim()),
-                    div_br_patrim: parseNumber($(tds[20]).text().trim()),
-                    cresc_5a: parseNumber($(tds[21]).text().trim())
-                };
-                Object.assign(stock, parseB3Ticker(stock.ticker), {
+                const ticker = $(tds[0]).text().trim().toUpperCase();
+                if (tds.length < 22 || !/^[A-Z]{4}\d{1,2}$/.test(ticker)) return;
+                const metrics = Object.fromEntries(Object.entries(fields).map(([field, index]) => [
+                    field, parseBrazilianNumber($(tds[index]).text())
+                ]));
+                stocks.push({
+                    ticker,
+                    ...parseB3Ticker(ticker),
+                    ...metrics,
+                    payout: metrics.pl > 0 && metrics.dividend_yield !== null ? metrics.dividend_yield * metrics.pl : null,
                     data_source: 'fundamentus',
-                    collected_at: new Date().toISOString()
+                    collected_at: collectedAt
                 });
-
-                if (stock.pl > 0 && stock.dividend_yield > 0) {
-                    stock.payout = stock.dividend_yield * stock.pl;
-                } else {
-                    stock.payout = 0;
-                }
-
-                stocks.push(stock);
             });
 
+            if (!stocks.some(stock => stock.cotacao > 0 && stock.liq_2meses > 0)) {
+                throw new Error('Fundamentus did not return any valid stock rows');
+            }
             return stocks;
 
         } catch (error) {

@@ -1,17 +1,14 @@
 const { test, describe, beforeEach, afterEach } = require('node:test');
 const assert = require('node:assert');
 const axios = require('axios');
-const { getPrivateBenchmarks } = require('./fixed_income');
-const { _resetCache } = require('./economy');
+const { getPrivateBenchmarks, parseTesouroBonds } = require('./fixed_income');
 
 describe('Fixed Income Service - getPrivateBenchmarks', () => {
     let originalGet;
 
     beforeEach(() => {
         originalGet = axios.get;
-        if (_resetCache) {
-            _resetCache();
-        }
+        axios.get = async () => ({ data: [{ valor: '10.00' }] });
     });
 
     afterEach(() => {
@@ -23,13 +20,13 @@ describe('Fixed Income Service - getPrivateBenchmarks', () => {
 
         assert.strictEqual(benchmarks.length, 4);
 
-        // CDI is Selic - 0.10
+        // CDI comes from Banco Central independently of Selic.
         assert.strictEqual(benchmarks[0].name, 'CDB 100% CDI');
-        assert.strictEqual(benchmarks[0].rate, '10.40%');
+        assert.strictEqual(benchmarks[0].rate, '10.00%');
 
-        // LCI/LCA is CDI * 0.90
+        // LCI/LCA compounds 90% of the daily CDI rate.
         assert.strictEqual(benchmarks[1].name, 'LCI/LCA 90% CDI');
-        assert.strictEqual(benchmarks[1].rate, '9.36%');
+        assert.strictEqual(benchmarks[1].rate, '8.96%');
 
         // Poupança for Selic > 8.5 is fixed 6.17
         assert.strictEqual(benchmarks[2].name, 'Poupança (Est.)');
@@ -45,13 +42,13 @@ describe('Fixed Income Service - getPrivateBenchmarks', () => {
 
         assert.strictEqual(benchmarks.length, 4);
 
-        // CDI is Selic - 0.10
+        // CDI comes from Banco Central independently of Selic.
         assert.strictEqual(benchmarks[0].name, 'CDB 100% CDI');
-        assert.strictEqual(benchmarks[0].rate, '7.90%');
+        assert.strictEqual(benchmarks[0].rate, '10.00%');
 
-        // LCI/LCA is CDI * 0.90
+        // LCI/LCA compounds 90% of the daily CDI rate.
         assert.strictEqual(benchmarks[1].name, 'LCI/LCA 90% CDI');
-        assert.strictEqual(benchmarks[1].rate, '7.11%');
+        assert.strictEqual(benchmarks[1].rate, '8.96%');
 
         // Poupança for Selic <= 8.5 is Selic * 0.70
         assert.strictEqual(benchmarks[2].name, 'Poupança (Est.)');
@@ -82,12 +79,19 @@ describe('Fixed Income Service - getPrivateBenchmarks', () => {
 
         assert.strictEqual(benchmarks.length, 4);
 
-        // CDI is Selic - 0.10 = 11.65
         assert.strictEqual(benchmarks[0].name, 'CDB 100% CDI');
-        assert.strictEqual(benchmarks[0].rate, '11.65%');
+        assert.strictEqual(benchmarks[0].rate, '11.75%');
 
         // Poupança for Selic > 8.5 is 6.17
         assert.strictEqual(benchmarks[2].name, 'Poupança (Est.)');
+        assert.strictEqual(benchmarks[2].rate, '6.17% + TR');
+    });
+
+    test('shows unavailable CDI-linked rates when the provider fails', async () => {
+        axios.get = async () => { throw new Error('unavailable'); };
+        const benchmarks = await getPrivateBenchmarks(10.5);
+        assert.strictEqual(benchmarks[0].rate, 'N/D');
+        assert.strictEqual(benchmarks[1].rate, 'N/D');
         assert.strictEqual(benchmarks[2].rate, '6.17% + TR');
     });
 
@@ -96,4 +100,18 @@ describe('Fixed Income Service - getPrivateBenchmarks', () => {
         const errorBenchmarks = await getPrivateBenchmarks({});
         assert.deepStrictEqual(errorBenchmarks, []);
     });
+});
+
+
+test('keeps estimated yield separate from the minimum Tesouro investment', () => {
+    const table = (label, value) => '<table><thead><tr><th>Ativos</th><th>Rentabilidade anual</th><th>' + label +
+        '</th><th>Preço (unidade)</th><th>Vencimento</th></tr></thead><tbody><tr><td>Tesouro Prefixado 2029</td>' +
+        '<td>13,49%</td><td>' + value + '</td><td>R$ 776,00</td><td>01/01/2029</td></tr></tbody></table>';
+    const [current] = parseTesouroBonds(table('Rentabilidade estimada', '13,61%'));
+    assert.strictEqual(current.estimatedAnnualReturn, '13,61%');
+    assert.strictEqual(current.minInvest, null);
+    assert.strictEqual(current.price, 'R$ 776,00');
+    const [legacy] = parseTesouroBonds(table('Investimento mínimo', 'R$ 7,76'));
+    assert.strictEqual(legacy.minInvest, 'R$ 7,76');
+    assert.strictEqual(legacy.estimatedAnnualReturn, null);
 });

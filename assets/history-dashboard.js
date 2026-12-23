@@ -16,14 +16,13 @@
     fundShort: 'FII',
     fundPlural: 'fundos',
     rateLabel: 'Selic',
-    cashLabel: 'CDI',
+    cashLabel: 'Selic estimada',
     yahooSuffix: '.SA',
     newsLocale: 'hl=pt-BR&gl=BR&ceid=BR:pt',
     newsQuery: ticker => (/\d{2}$/.test(ticker) ? `${ticker} FII` : `${ticker} ação B3`),
     dividendTax: 0.15,
     tradingCost: 0.0003 + 0.0010,
-    // null = proxy built from the first 10 assets of the class (legacy B3 behaviour).
-    benchmarks: { stock: { label: 'IBOV', tickers: null }, fund: { label: 'IFIX', tickers: null } },
+    benchmarks: { stock: { label: 'Ibovespa', tickers: ['^BVSP'] }, fund: { label: 'IFIX', tickers: ['IFIX'] } },
     metricCatalog: null,
     ...(window.HISTORY_MARKET || {})
   };
@@ -101,6 +100,12 @@
   function validNumber(value) { return typeof value === 'number' && Number.isFinite(value); }
   function percentChange(first, last) { return validNumber(first) && validNumber(last) && first !== 0 ? ((last / first) - 1) * 100 : null; }
   function signed(value, suffix = '%') { return validNumber(value) ? `${value > 0 ? '+' : ''}${value.toFixed(2)}${suffix}` : 'N/D'; }
+  function average(values) {
+    return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+  }
+  function formatSummary(value, digits = 2, suffix = '') {
+    return validNumber(value) ? `${value.toFixed(digits)}${suffix}` : 'N/D';
+  }
 
   function downsample(points, maxPoints = 150) {
     if (points.length <= maxPoints) return points;
@@ -277,14 +282,13 @@
 
   function getBuyMomentData(ticker, type) {
     const allPoints = decodeSeries(type, ticker);
-    const points = filterPeriod(allPoints);
     if (!allPoints.length) return null;
 
     const latest = allPoints.at(-1) || {};
     const currentPrice = [...allPoints].reverse().find(p => validNumber(p.price))?.price;
     const currentScore = [...allPoints].reverse().find(p => validNumber(p.score))?.score;
     const currentDy = [...allPoints].reverse().find(p => validNumber(p.dy))?.dy;
-    const currentPvp = [...allPoints].reverse().find(p => validNumber(p.pvp))?.pvp;
+    const currentPvp = [...allPoints].reverse().find(p => validNumber(p.pvp) && p.pvp !== 0)?.pvp;
     const currentSignal = latest.signal || '';
 
     if (!validNumber(currentPrice)) return null;
@@ -298,11 +302,11 @@
 
     // 2. Dividend Yield histórico
     const dys = allPoints.map(p => p.dy).filter(validNumber);
-    const avgDy = dys.length ? dys.reduce((a, b) => a + b, 0) / dys.length : 0;
+    const avgDy = average(dys);
 
     // 3. P/VP histórico
-    const pvps = allPoints.map(p => p.pvp).filter(validNumber);
-    const avgPvp = pvps.length ? pvps.reduce((a, b) => a + b, 0) / pvps.length : 1;
+    const pvps = allPoints.map(p => p.pvp).filter(value => validNumber(value) && value > 0);
+    const avgPvp = average(pvps);
 
     // 4. Margem de segurança (Ações)
     const latestGraham = [...allPoints].reverse().find(p => validNumber(p.graham))?.graham;
@@ -357,8 +361,7 @@
       }
     } else {
       // FIIs
-      if (validNumber(currentPvp)) {
-        const discount = avgPvp - currentPvp;
+      if (validNumber(currentPvp) && currentPvp > 0) {
         if (currentPvp < 1.0) {
           score += 10;
           reasons.push(`P/VP atual de <strong>${currentPvp.toFixed(2)}x</strong> indica desconto patrimonial (abaixo de 1.0x).`);
@@ -366,7 +369,7 @@
           score -= 15;
           reasons.push(`Fundo negociado com ágio patrimonial relevante (P/VP de <strong>${currentPvp.toFixed(2)}x</strong>).`);
         }
-        if (discount > 0.05) {
+        if (avgPvp !== null && avgPvp - currentPvp > 0.05) {
           score += 5;
           reasons.push(`Múltiplo P/VP descontado em relação à média histórica (Média: <strong>${avgPvp.toFixed(2)}x</strong>).`);
         }
@@ -719,13 +722,31 @@
     }
   }
 
-  function chartGeometry(seriesList, metric, normalize) {
-    const allDateIndexes = seriesList.flatMap(series => series.points.map(point => point.dateIndex));
-    const dateMin = Math.min(...allDateIndexes), dateMax = Math.max(...allDateIndexes);
+  function chartGeometry(seriesList, metric, compare, maxPoints = 150) {
+    let commonStart = null;
+    if (compare && metric === 'price') {
+      const comparisonDates = new Set(seriesList[1].points.filter(point => point.price > 0).map(point => point.dateIndex));
+      commonStart = seriesList[0].points.find(point => point.price > 0 && comparisonDates.has(point.dateIndex))?.dateIndex ?? null;
+    }
+    const normalize = commonStart !== null;
     const prepared = seriesList.map(series => {
-      const first = series.points.find(point => validNumber(point[metric]))?.[metric];
-      return { ...series, values: series.points.map(point => ({ ...point, chartValue: validNumber(point[metric]) ? (normalize && first ? ((point[metric] / first) - 1) * 100 : point[metric]) : null })) };
+      let points = series.points;
+      let basePrice = null;
+      if (normalize) {
+        points = points.filter(point => point.dateIndex >= commonStart);
+        basePrice = points[0].price;
+        points = [points[0], ...downsample(points.slice(1), maxPoints - 1)];
+      } else {
+        points = downsample(points, maxPoints);
+      }
+      const values = points.map(point => ({
+        ...point,
+        chartValue: normalize ? percentChange(basePrice, point.price) : point[metric]
+      }));
+      return { ...series, values };
     });
+    const allDateIndexes = prepared.flatMap(series => series.values.map(point => point.dateIndex));
+    const dateMin = Math.min(...allDateIndexes), dateMax = Math.max(...allDateIndexes);
     const values = prepared.flatMap(series => series.values.map(point => point.chartValue)).filter(validNumber);
     if (!values.length) return null;
     let min = Math.min(...values), max = Math.max(...values);
@@ -736,27 +757,24 @@
   }
 
   function renderMainChart(primaryPoints) {
-    const downsampledPrimary = downsample(primaryPoints);
     const comparisonPoints = state.compare ? filterPeriod(decodeSeries(state.type, state.compare)) : [];
-    const downsampledCompare = downsample(comparisonPoints);
     const hasCompare = Boolean(state.compare);
-    const normalize = hasCompare;
     const showValuation = state.type === 'stock' && state.metric === 'price' && !state.compare;
     const seriesList = [
-      { ticker: state.ticker, points: downsampledPrimary, secondary: false }
+      { ticker: state.ticker, points: primaryPoints, secondary: false }
     ];
     if (hasCompare) {
-      seriesList.push({ ticker: state.compare, points: downsampledCompare, secondary: true });
+      seriesList.push({ ticker: state.compare, points: comparisonPoints, secondary: true });
     } else if (showValuation) {
-      const grahamPoints = downsampledPrimary.map(p => ({ ...p, price: p.graham }));
-      const bazinPoints = downsampledPrimary.map(p => ({ ...p, price: p.bazin }));
+      const grahamPoints = primaryPoints.map(p => ({ ...p, price: p.graham > 0 ? p.graham : null }));
+      const bazinPoints = primaryPoints.map(p => ({ ...p, price: p.bazin > 0 ? p.bazin : null }));
       seriesList.push({ ticker: 'Graham', points: grahamPoints, isValuation: true, valuationType: 'graham' });
       seriesList.push({ ticker: 'Bazin', points: bazinPoints, isValuation: true, valuationType: 'bazin' });
     }
 
-    const geometry = chartGeometry(seriesList, state.metric, normalize);
+    const geometry = chartGeometry(seriesList, state.metric, hasCompare);
     const metricLabel = metricCatalog[state.type][state.metric][0];
-    $('#chartTitle').textContent = normalize ? `${metricLabel} · retorno normalizado` : metricLabel;
+    $('#chartTitle').textContent = geometry?.normalize ? `${metricLabel} · variação normalizada` : metricLabel;
     $('#chartEyebrow').textContent = state.period === 'all' ? 'Todo o histórico' : `Últimos ${state.period} dias`;
 
     const latestPrimary = [...primaryPoints].reverse().find(point => validNumber(point[state.metric]))?.[state.metric];
@@ -860,15 +878,12 @@
   }
 
   function sparkline(primaryPoints, comparisonPoints, metric) {
-    const downsampledPrimary = downsample(primaryPoints, 50);
-    const downsampledCompare = comparisonPoints ? downsample(comparisonPoints, 50) : [];
     const hasCompare = comparisonPoints && comparisonPoints.length > 0;
     const seriesList = [
-      { ticker: state.ticker, points: downsampledPrimary, secondary: false },
-      ...(hasCompare ? [{ ticker: state.compare, points: downsampledCompare, secondary: true }] : [])
+      { ticker: state.ticker, points: primaryPoints, secondary: false },
+      ...(hasCompare ? [{ ticker: state.compare, points: comparisonPoints, secondary: true }] : [])
     ];
-    const normalize = hasCompare;
-    const geometry = chartGeometry(seriesList, metric, normalize);
+    const geometry = chartGeometry(seriesList, metric, hasCompare, 50);
     if (!geometry) return '<div class="chart-empty" style="height:70px">Poucos dados</div>';
 
     const H = 60, W = 100, padding = 6;
@@ -907,8 +922,7 @@
         { ticker: state.ticker, points: primaryPoints, secondary: false },
         ...(hasCompare ? [{ ticker: state.compare, points: comparisonPoints, secondary: true }] : [])
       ];
-      const normalize = hasCompare;
-      const geometry = chartGeometry(seriesList, metric, normalize);
+      const geometry = chartGeometry(seriesList, metric, hasCompare, 50);
       if (!geometry) return;
 
       const latestVal = [...primaryPoints].reverse().find(point => validNumber(point[metric]))?.[metric];
@@ -938,12 +952,12 @@
 
           valueEl.innerHTML = `<span style="color: var(--accent);">${formatValue(state.type, metric, primaryVal)}</span> · <span style="color: var(--blue); font-size: 0.85em;">${formatValue(state.type, metric, compVal)}</span>`;
 
-          const pFirst = geometry.prepared[0].values.find(p => validNumber(p[metric]))?.[metric];
-          const cFirst = geometry.prepared[1].values.find(p => validNumber(p[metric]))?.[metric];
+          const formatChange = (seriesIndex, point) => geometry.normalize
+            ? ` (${signed(percentChange(geometry.prepared[seriesIndex].values[0].price, point))})` : '';
 
           tooltipRows = `
-            <div>${escapeHTML(state.ticker)}: <b>${formatValue(state.type, metric, primaryVal)}</b> (${signed(percentChange(pFirst, primaryVal))})</div>
-            <div>${escapeHTML(state.compare)}: <b>${formatValue(state.type, metric, compVal)}</b> (${signed(percentChange(cFirst, compVal))})</div>
+            <div>${escapeHTML(state.ticker)}: <b>${formatValue(state.type, metric, primaryVal)}</b>${formatChange(0, primaryVal)}</div>
+            <div>${escapeHTML(state.compare)}: <b>${formatValue(state.type, metric, compVal)}</b>${formatChange(1, compVal)}</div>
           `;
         } else {
           valueEl.textContent = formatValue(state.type, metric, primaryPoint[metric]);
@@ -969,10 +983,9 @@
     const points = filterPeriod(allPoints);
     if (!points.length) return null;
 
-    const prices = points.map(p => p.price).filter(validNumber);
     const dys = points.map(p => p.dy).filter(validNumber);
     const scores = points.map(p => p.score).filter(validNumber);
-    const pvps = points.map(p => p.pvp).filter(validNumber);
+    const pvps = points.map(p => p.pvp).filter(value => validNumber(value) && value > 0);
 
     const firstPrice = [...points].find(p => validNumber(p.price));
     const lastPrice = [...points].reverse().find(p => validNumber(p.price));
@@ -982,25 +995,24 @@
 
     const dyMaxPoint = points.reduce((best, point) => validNumber(point.dy) && (!best || point.dy > best.dy) ? point : best, null);
 
-    const avgDy = dys.length ? dys.reduce((a, b) => a + b, 0) / dys.length : 0;
-    const avgPvp = pvps.length ? pvps.reduce((a, b) => a + b, 0) / pvps.length : 0;
-    const avgScore = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
+    const avgDy = average(dys);
+    const avgPvp = average(pvps);
+    const avgScore = average(scores);
 
     let specificStats = {};
     if (type === 'stock') {
       const roes = points.map(p => p.roe).filter(validNumber);
       const roics = points.map(p => p.roic).filter(validNumber);
       specificStats = {
-        avgRoe: roes.length ? roes.reduce((a, b) => a + b, 0) / roes.length : 0,
-        avgRoic: roics.length ? roics.reduce((a, b) => a + b, 0) / roics.length : 0,
+        avgRoe: average(roes),
+        avgRoic: average(roics),
       };
     } else {
       const vacancies = points.map(p => p.vacancy).filter(validNumber);
       const capRates = points.map(p => p.capRate).filter(validNumber);
-      const average = values => (values.length ? values.reduce((a, b) => a + b, 0) / values.length : 0);
       specificStats = {
         avgVacancy: average(vacancies),
-        maxVacancy: vacancies.length ? Math.max(...vacancies) : 0,
+        maxVacancy: vacancies.length ? Math.max(...vacancies) : null,
         avgCapRate: average(capRates),
         avgFfoYield: average(points.map(p => p.ffoYield).filter(validNumber)),
         avgExpense: average(points.map(p => p.expenseRatio).filter(validNumber))
@@ -1010,6 +1022,8 @@
     return {
       ticker,
       pointsCount: points.length,
+      firstDate: points[0].date,
+      lastDate: points.at(-1).date,
       priceChange: percentChange(firstPrice?.price, lastPrice?.price),
       priceMinPoint,
       priceMaxPoint,
@@ -1038,7 +1052,7 @@
         specificHTML = `
           <div class="insight-block">
             <span class="insight-label">Rentabilidade Contábil Média</span>
-            <span class="insight-value">ROE: ${primaryStats.avgRoe.toFixed(1)}% · ROIC: ${primaryStats.avgRoic.toFixed(1)}%</span>
+            <span class="insight-value">ROE: ${formatSummary(primaryStats.avgRoe, 1, '%')} · ROIC: ${formatSummary(primaryStats.avgRoic, 1, '%')}</span>
             <span class="insight-detail">Média de eficiência e retorno sobre capital investido no período.</span>
           </div>
         `;
@@ -1046,16 +1060,16 @@
         specificHTML = `
           <div class="insight-block">
             <span class="insight-label">Geração de caixa e custo</span>
-            <span class="insight-value">FCF Yield médio: ${primaryStats.avgFfoYield.toFixed(1)}%</span>
-            <span class="insight-detail">Taxa de administração média: <strong>${primaryStats.avgExpense.toFixed(2)}%</strong> (FCF para REITs, taxa para ETFs)</span>
+            <span class="insight-value">FCF Yield médio: ${formatSummary(primaryStats.avgFfoYield, 1, '%')}</span>
+            <span class="insight-detail">Taxa de administração média: <strong>${formatSummary(primaryStats.avgExpense, 2, '%')}</strong> (FCF para REITs, taxa para ETFs)</span>
           </div>
         `;
       } else {
         specificHTML = `
           <div class="insight-block">
             <span class="insight-label">Vacância e Retorno Imobiliário</span>
-            <span class="insight-value">Vacância Média: ${primaryStats.avgVacancy.toFixed(1)}%</span>
-            <span class="insight-detail">Pico de vacância física: <strong>${primaryStats.maxVacancy.toFixed(1)}%</strong> · Cap Rate Médio: <strong>${primaryStats.avgCapRate.toFixed(1)}%</strong></span>
+            <span class="insight-value">Vacância Média: ${formatSummary(primaryStats.avgVacancy, 1, '%')}</span>
+            <span class="insight-detail">Pico de vacância física: <strong>${formatSummary(primaryStats.maxVacancy, 1, '%')}</strong> · Cap Rate Médio: <strong>${formatSummary(primaryStats.avgCapRate, 1, '%')}</strong></span>
           </div>
         `;
       }
@@ -1070,12 +1084,12 @@
           </div>
           <div class="insight-block">
             <span class="insight-label">Retorno de Dividendos (DY)</span>
-            <span class="insight-value">Yield Médio: ${primaryStats.avgDy.toFixed(2)}%</span>
+            <span class="insight-value">Yield Médio: ${formatSummary(primaryStats.avgDy, 2, '%')}</span>
             <span class="insight-detail">Pico de Yield: <strong>${formatValue(state.type, 'dy', primaryStats.dyMaxPoint?.dy)}</strong> (em ${formatDate(primaryStats.dyMaxPoint?.date)})</span>
           </div>
           <div class="insight-block">
             <span class="insight-label">Fundamentos (Score & Múltiplos)</span>
-            <span class="insight-value">Score Médio: ${primaryStats.avgScore.toFixed(1)} / P/VP Médio: ${primaryStats.avgPvp.toFixed(2)}x</span>
+            <span class="insight-value">Score Médio: ${formatSummary(primaryStats.avgScore, 1)} / P/VP Médio: ${formatSummary(primaryStats.avgPvp, 2, 'x')}</span>
             <span class="insight-detail">Demonstra a estabilidade patrimonial e de nota no período.</span>
           </div>
           ${specificHTML}
@@ -1084,7 +1098,7 @@
     } else {
       const compareRow = (label, pVal, cVal, formatter, lowerIsBetter = false) => {
         let winnerHTML = '';
-        if (pVal !== null && cVal !== null) {
+        if (validNumber(pVal) && validNumber(cVal)) {
           const diff = pVal - cVal;
           const pWins = lowerIsBetter ? diff < 0 : diff > 0;
           const isDraw = Math.abs(diff) < 0.001;
@@ -1099,8 +1113,8 @@
         return `
           <tr>
             <td><strong>${label}</strong></td>
-            <td style="color: var(--accent); font-weight: 750;">${formatter(pVal)}</td>
-            <td style="color: var(--blue); font-weight: 750;">${formatter(cVal)}</td>
+            <td style="color: var(--accent); font-weight: 750;">${validNumber(pVal) ? formatter(pVal) : 'N/D'}</td>
+            <td style="color: var(--blue); font-weight: 750;">${validNumber(cVal) ? formatter(cVal) : 'N/D'}</td>
             <td>${winnerHTML}</td>
           </tr>
         `;
@@ -1109,18 +1123,18 @@
       let specificRows = '';
       if (state.type === 'stock') {
         specificRows = `
-          ${compareRow('ROE Médio', primaryStats.avgRoe, compareStats.avgRoe, v => `${v.toFixed(1)}%`)}
-          ${compareRow('ROIC Médio', primaryStats.avgRoic, compareStats.avgRoic, v => `${v.toFixed(1)}%`)}
+          ${compareRow('ROE Médio', primaryStats.avgRoe, compareStats?.avgRoe, v => `${v.toFixed(1)}%`)}
+          ${compareRow('ROIC Médio', primaryStats.avgRoic, compareStats?.avgRoic, v => `${v.toFixed(1)}%`)}
         `;
       } else if (!hasVacancyData) {
         specificRows = `
-          ${compareRow('FCF Yield Médio', primaryStats.avgFfoYield, compareStats.avgFfoYield, v => `${v.toFixed(1)}%`)}
-          ${compareRow('Taxa de Adm. Média', primaryStats.avgExpense, compareStats.avgExpense, v => `${v.toFixed(2)}%`, true)}
+          ${compareRow('FCF Yield Médio', primaryStats.avgFfoYield, compareStats?.avgFfoYield, v => `${v.toFixed(1)}%`)}
+          ${compareRow('Taxa de Adm. Média', primaryStats.avgExpense, compareStats?.avgExpense, v => `${v.toFixed(2)}%`, true)}
         `;
       } else {
         specificRows = `
-          ${compareRow('Vacância Média', primaryStats.avgVacancy, compareStats.avgVacancy, v => `${v.toFixed(1)}%`, true)}
-          ${compareRow('Cap Rate Médio', primaryStats.avgCapRate, compareStats.avgCapRate, v => `${v.toFixed(1)}%`)}
+          ${compareRow('Vacância Média', primaryStats.avgVacancy, compareStats?.avgVacancy, v => `${v.toFixed(1)}%`, true)}
+          ${compareRow('Cap Rate Médio', primaryStats.avgCapRate, compareStats?.avgCapRate, v => `${v.toFixed(1)}%`)}
         `;
       }
 
@@ -1137,10 +1151,10 @@
               </tr>
             </thead>
             <tbody>
-              ${compareRow('Retorno Acumulado', primaryStats.priceChange, compareStats.priceChange, v => signed(v))}
-              ${compareRow('Dividend Yield Médio', primaryStats.avgDy, compareStats.avgDy, v => `${v.toFixed(2)}%`)}
-              ${compareRow('Score de Fundamentos', primaryStats.avgScore, compareStats.avgScore, v => v.toFixed(1))}
-              ${compareRow('P/VP Médio', primaryStats.avgPvp, compareStats.avgPvp, v => `${v.toFixed(2)}x`, true)}
+              ${compareRow('Variação do preço', primaryStats.priceChange, compareStats?.priceChange, v => signed(v))}
+              ${compareRow('Dividend Yield Médio', primaryStats.avgDy, compareStats?.avgDy, v => `${v.toFixed(2)}%`)}
+              ${compareRow('Score de Fundamentos', primaryStats.avgScore, compareStats?.avgScore, v => v.toFixed(1))}
+              ${compareRow('P/VP Médio', primaryStats.avgPvp, compareStats?.avgPvp, v => `${v.toFixed(2)}x`, true)}
               ${specificRows}
             </tbody>
           </table>
@@ -1304,16 +1318,16 @@
     const csvLines = [];
     csvLines.push(`# ${market.title} - RELATÓRIO ANALÍTICO HISTÓRICO`);
     csvLines.push(`# Gerado em: ${new Date().toLocaleDateString('pt-BR')}`);
-    csvLines.push(`# Período análise: ${formatDate(primaryStats.priceMinPoint?.date)} a ${formatDate(primaryStats.priceMaxPoint?.date)}`);
+    csvLines.push(`# Período análise: ${formatDate(primaryStats.firstDate)} a ${formatDate(primaryStats.lastDate)}`);
     csvLines.push(`#`);
 
     csvLines.push(`# === AVALIAÇÃO DE MOMENTO DE COMPRA ===`);
-    if (hasCompare) {
+    if (compareBuy) {
       let verdict = 'Empate';
       if (primaryBuy.score > compareBuy.score) {
         verdict = `${state.ticker} é a melhor opção`;
       } else if (compareBuy.score > primaryBuy.score) {
-        verdict = `${state.compare} é a melhor option`;
+        verdict = `${state.compare} é a melhor opção`;
       }
       csvLines.push(`# Veredito comparativo: ${verdict}`);
       csvLines.push(`# Ativo;Classificação;Score Atratividade;Preço Atual;Score Fundamentos;P/VP Atual;Dividend Yield`);
@@ -1322,7 +1336,7 @@
         const pvpStr = validNumber(buy.currentPvp) ? `${buy.currentPvp.toFixed(2)}x` : 'N/D';
         const dyStr = validNumber(buy.currentDy) ? `${buy.currentDy.toFixed(2)}%` : 'N/D';
         const priceStr = validNumber(buy.currentPrice) ? `${CUR} ${buy.currentPrice.toFixed(2)}` : 'N/D';
-        return `# ${buy.ticker};${buy.statusLabel};${buy.score}/100;${priceStr};${buy.currentScore};${pvpStr};${dyStr}`;
+        return `# ${buy.ticker};${buy.statusLabel};${buy.score}/100;${priceStr};${formatSummary(buy.currentScore)};${pvpStr};${dyStr}`;
       };
 
       csvLines.push(formatBuyRow(primaryBuy));
@@ -1331,8 +1345,8 @@
       csvLines.push(`# Ativo: ${state.ticker}`);
       csvLines.push(`# Classificação: ${primaryBuy.statusLabel}`);
       csvLines.push(`# Score de Atratividade: ${primaryBuy.score}/100`);
-      csvLines.push(`# Preço Atual: ${CUR} ${(primaryBuy.currentPrice ?? 0).toFixed(2)}`);
-      csvLines.push(`# Score de Fundamentos: ${primaryBuy.currentScore}`);
+      csvLines.push(`# Preço Atual: ${formatValue(state.type, 'price', primaryBuy.currentPrice)}`);
+      csvLines.push(`# Score de Fundamentos: ${formatSummary(primaryBuy.currentScore)}`);
       csvLines.push(`# P/VP Atual: ${validNumber(primaryBuy.currentPvp) ? primaryBuy.currentPvp.toFixed(2) + 'x' : 'N/D'}`);
       csvLines.push(`# Dividend Yield Atual: ${validNumber(primaryBuy.currentDy) ? primaryBuy.currentDy.toFixed(2) + '%' : 'N/D'}`);
       primaryBuy.reasons.forEach(detail => {
@@ -1344,36 +1358,42 @@
 
     csvLines.push(`# === INSIGHTS E MÉDIAS DO PERÍODO ===`);
     const pushRow = (label, pVal, cVal, suffix = '', lowerIsBetter = false) => {
+      const pText = formatSummary(pVal, 2, suffix);
       if (!hasCompare) {
-        csvLines.push(`# ${label}: ${pVal.toFixed(2)}${suffix}`);
-      } else {
+        csvLines.push(`# ${label}: ${pText}`);
+        return;
+      }
+      const cText = formatSummary(cVal, 2, suffix);
+      let comparison = '';
+      if (validNumber(pVal) && validNumber(cVal)) {
         const diff = pVal - cVal;
         const pWins = lowerIsBetter ? diff < 0 : diff > 0;
         const isDraw = Math.abs(diff) < 0.001;
         const winner = isDraw ? 'Empate' : (pWins ? state.ticker : state.compare);
-        csvLines.push(`# ${label};${pVal.toFixed(2)}${suffix};${cVal.toFixed(2)}${suffix};Destaque: ${winner} (dif: ${Math.abs(diff).toFixed(2)}${suffix})`);
+        comparison = `Destaque: ${winner} (dif: ${Math.abs(diff).toFixed(2)}${suffix})`;
       }
+      csvLines.push(`# ${label};${pText};${cText};${comparison}`);
     };
 
     if (hasCompare) {
       csvLines.push(`# Indicador;${state.ticker};${state.compare};Destaque`);
     }
 
-    pushRow('Retorno Acumulado', primaryStats.priceChange, compareStats?.priceChange || 0, '%');
-    pushRow('Dividend Yield Médio', primaryStats.avgDy, compareStats?.avgDy || 0, '%');
-    pushRow('Score de Fundamentos Médio', primaryStats.avgScore, compareStats?.avgScore || 0);
-    pushRow('P/VP Médio', primaryStats.avgPvp, compareStats?.avgPvp || 0, 'x', true);
+    pushRow('Variação do preço', primaryStats.priceChange, compareStats?.priceChange, '%');
+    pushRow('Dividend Yield Médio', primaryStats.avgDy, compareStats?.avgDy, '%');
+    pushRow('Score de Fundamentos Médio', primaryStats.avgScore, compareStats?.avgScore);
+    pushRow('P/VP Médio', primaryStats.avgPvp, compareStats?.avgPvp, 'x', true);
 
     if (state.type === 'stock') {
-      pushRow('ROE Médio', primaryStats.avgRoe, compareStats?.avgRoe || 0, '%');
-      pushRow('ROIC Médio', primaryStats.avgRoic, compareStats?.avgRoic || 0, '%');
+      pushRow('ROE Médio', primaryStats.avgRoe, compareStats?.avgRoe, '%');
+      pushRow('ROIC Médio', primaryStats.avgRoic, compareStats?.avgRoic, '%');
     } else {
       if (hasVacancyData) {
-        pushRow('Vacância Média', primaryStats.avgVacancy, compareStats?.avgVacancy || 0, '%', true);
-        pushRow('Cap Rate Médio', primaryStats.avgCapRate, compareStats?.avgCapRate || 0, '%');
+        pushRow('Vacância Média', primaryStats.avgVacancy, compareStats?.avgVacancy, '%', true);
+        pushRow('Cap Rate Médio', primaryStats.avgCapRate, compareStats?.avgCapRate, '%');
       } else {
-        pushRow('FCF Yield Médio', primaryStats.avgFfoYield, compareStats?.avgFfoYield || 0, '%');
-        pushRow('Taxa de Adm. Média', primaryStats.avgExpense, compareStats?.avgExpense || 0, '%', true);
+        pushRow('FCF Yield Médio', primaryStats.avgFfoYield, compareStats?.avgFfoYield, '%');
+        pushRow('Taxa de Adm. Média', primaryStats.avgExpense, compareStats?.avgExpense, '%', true);
       }
     }
     csvLines.push(`#`);
@@ -1478,10 +1498,12 @@
 
     $('#simInitialCapital').addEventListener('change', (e) => {
       const val = parseFloat(e.target.value);
-      if (val > 0) { simState.initialCapital = val; updateSimulator(); }
+      if (Number.isFinite(val) && val > 0) { simState.initialCapital = val; updateSimulator(); }
     });
     $('#simPeriodSelect').addEventListener('change', (e) => {
-      simState.period = e.target.value; updateSimulator();
+      simState.period = e.target.value;
+      if (simState.smartAlloc) calculateSmartWeights();
+      updateSimulator();
     });
     $('#simReinvestToggle').addEventListener('change', (e) => {
       simState.reinvest = e.target.checked; updateSimulator();
@@ -1490,7 +1512,7 @@
       simState.smartAlloc = e.target.checked;
       if (simState.smartAlloc) {
         calculateSmartWeights();
-        showToast('Alocação Inteligente ativada (Otimização Quantitativa).');
+        showToast('Pesos calculados com os dados disponíveis no início do período.');
       } else {
         rebalanceSimWeightsEqually();
         showToast('Pesos rebalanceados igualmente.');
@@ -1524,7 +1546,29 @@
       }
     });
 
-// Simulator Export Dropdown
+    const simControls = {
+      simDcaCapital: 'dcaCapital', simDcaFreq: 'dcaFreq', simDcaInflation: 'dcaInflation',
+      simRebalanceStrategy: 'rebalanceStrategy', simTaxMode: 'taxMode'
+    };
+    Object.entries(simControls).forEach(([id, key]) => {
+      $('#' + id).addEventListener('change', event => {
+        const control = event.currentTarget;
+        if (!control.checkValidity()) return;
+        simState[key] = control.type === 'number' ? (control.valueAsNumber || 0) : control.value;
+        updateSimulator();
+      });
+    });
+    ['simScaleNominalBtn', 'simScaleNormBtn'].forEach(id => {
+      $('#' + id).addEventListener('click', () => {
+        simState.scaleMode = id === 'simScaleNormBtn' ? 'normalized' : 'nominal';
+        $('#simScaleNominalBtn').classList.toggle('active', simState.scaleMode === 'nominal');
+        $('#simScaleNormBtn').classList.toggle('active', simState.scaleMode === 'normalized');
+        if (cachedLastBacktestResult) renderSimChart(cachedLastBacktestResult);
+      });
+    });
+    $('#downloadSimCsv').addEventListener('click', downloadSimCsv);
+    $('#downloadSimJson').addEventListener('click', downloadSimJson);
+
     const simExportDropdown = $('#simExportDropdown');
     const simExportToggleBtn = simExportDropdown.querySelector('.dropdown-toggle');
     simExportToggleBtn.addEventListener('click', (e) => {
@@ -1547,7 +1591,7 @@
       dcaInflation: 0,
       period: 'all',
       rebalanceStrategy: 'none', // 'none', 'monthly', 'quarterly', 'annual', 'deviation'
-      taxMode: 'net', // 'net' (Líquido IR + Emolumentos + Slippage) ou 'gross' (Bruto)
+      taxMode: 'net', // 'net' (Líquido Custos de negociação estimados) ou 'gross' (Bruto)
       reinvest: true,
       smartAlloc: false,
       shareMode: 'fractional', // 'fractional' (Teórico) ou 'integer' (Realista)
@@ -1649,19 +1693,27 @@
 
     function calculateSmartWeights() {
       if (simState.items.length === 0) return;
-      const itemScores = simState.items.map(item => {
-        const allPoints = decodeSeries(item.type, item.ticker);
-        const points = filterPeriod(allPoints, simState.period);
-        const latest = points.at(-1) || {};
+      const series = simState.items.map(item => ({
+        ...item, points: decodeSeries(item.type, item.ticker)
+      }));
+      const dates = simulationDates(series.map(asset => ({
+        ...asset, points: asset.points.filter(point => validNumber(point.price) && point.price > 0)
+      })));
+      if (dates.length < 2) {
+        rebalanceSimWeightsEqually();
+        return;
+      }
+      const itemScores = series.map(item => {
+        const latest = item.points.findLast(point => point.dateIndex <= dates[0]) || {};
 
         const scoreVal = validNumber(latest.score) ? latest.score : 5.0;
         let valuationFactor = 1.0;
         if (item.type === 'stock') {
           const graham = validNumber(latest.graham) ? latest.graham : null;
           const bazin = validNumber(latest.bazin) ? latest.bazin : null;
-          const curPrice = latest.price || 1;
-          if (graham && curPrice < graham && bazin && curPrice < bazin) valuationFactor = 1.35;
-          else if ((graham && curPrice < graham) || (bazin && curPrice < bazin)) valuationFactor = 1.15;
+          const curPrice = latest.price;
+          if (curPrice > 0 && graham && curPrice < graham && bazin && curPrice < bazin) valuationFactor = 1.35;
+          else if (curPrice > 0 && ((graham && curPrice < graham) || (bazin && curPrice < bazin))) valuationFactor = 1.15;
         } else {
           const pvp = validNumber(latest.pvp) ? latest.pvp : 1;
           if (pvp < 1.0 && pvp > 0.6) valuationFactor = 1.0 + (1.0 - pvp) * 1.5;
@@ -1713,86 +1765,85 @@
       });
     }
 
-    // Newton-Raphson Solver para XIRR (Internal Rate of Return)
     function calculateXIRR(cashflows) {
-      if (!cashflows || cashflows.length < 2) return 0;
-      const d0 = cashflows[0].date;
-
-      const npv = (rate) => {
-        return cashflows.reduce((sum, cf) => {
-          const years = (cf.date - d0) / (365 * 86400000);
-          return sum + cf.amount / Math.pow(1 + rate, years);
-        }, 0);
-      };
-
-      const derivNpv = (rate) => {
-        return cashflows.reduce((sum, cf) => {
-          const years = (cf.date - d0) / (365 * 86400000);
-          if (years === 0) return sum;
-          return sum - years * cf.amount / Math.pow(1 + rate, years + 1);
-        }, 0);
-      };
-
-      let rate = 0.10;
-      for (let i = 0; i < 50; i++) {
-        const fVal = npv(rate);
-        const fDeriv = derivNpv(rate);
-        if (Math.abs(fDeriv) < 1e-7) break;
-        const nextRate = rate - fVal / fDeriv;
-        if (Math.abs(nextRate - rate) < 1e-6) return nextRate * 100;
-        rate = nextRate;
+      const { date: end, amount: finalValue } = cashflows.at(-1);
+      if (finalValue === 0) return -100;
+      const deposits = cashflows.slice(0, -1).map(({ date, amount }) => ({
+        years: (end - date) / (365 * 86400000), amount: -amount
+      }));
+      const futureValue = logRate => deposits.reduce(
+        (sum, { years, amount }) => sum + amount * Math.exp(logRate * years), 0
+      );
+      let low = -1, high = 1;
+      while (futureValue(low) > finalValue && low > -1024) low *= 2;
+      while (futureValue(high) < finalValue && high < 1024) high *= 2;
+      if (futureValue(low) > finalValue || futureValue(high) < finalValue) return null;
+      for (let i = 0; i < 80; i++) {
+        const mid = (low + high) / 2;
+        if (futureValue(mid) < finalValue) low = mid;
+        else high = mid;
       }
-      return rate * 100;
+      const rate = Math.expm1((low + high) / 2) * 100;
+      return validNumber(rate) ? rate : null;
+    }
+
+    function simulationDates(assetSeries) {
+      if (assetSeries.some(asset => asset.points.length < 2)) return [];
+
+      const firstCommonDate = Math.max(...assetSeries.map(asset => asset.points[0].dateIndex));
+      const lastCommonDate = Math.min(...assetSeries.map(asset => asset.points.at(-1).dateIndex));
+      const commonDates = [...new Set(assetSeries.flatMap(asset => asset.points.map(point => point.dateIndex)))]
+        .filter(index => index >= firstCommonDate && index <= lastCommonDate)
+        .sort((a, b) => a - b)
+        .map(dateIndex => ({ dateIndex, date: data.dates[dateIndex] }));
+      return filterPeriod(commonDates, simState.period).map(point => point.dateIndex);
     }
 
     function runSimBacktest() {
+      cachedLastBacktestResult = null;
       if (simState.items.length === 0) return null;
 
-      const totalWeight = simState.items.reduce((a, b) => a + (b.weight || 0), 0);
-      const normalizedItems = simState.items.map(item => ({
+      const totalWeight = simState.items.reduce((sum, item) => sum + item.weight, 0);
+      const selected = totalWeight > 0 ? simState.items.filter(item => item.weight > 0) : simState.items;
+      const assetSeries = selected.map(item => ({
         ...item,
-        normalizedWeight: totalWeight > 0 ? (item.weight || 0) / totalWeight : 1 / simState.items.length
+        normalizedWeight: totalWeight > 0 ? item.weight / totalWeight : 1 / selected.length,
+        points: decodeSeries(item.type, item.ticker).filter(point => validNumber(point.price) && point.price > 0)
       }));
-
-      const assetSeries = normalizedItems.map(item => {
-        const allPoints = decodeSeries(item.type, item.ticker);
-        const points = filterPeriod(allPoints, simState.period);
-        return { ...item, allPoints, points };
-      }).filter(a => a.points.length > 0);
-
-      if (assetSeries.length === 0) return null;
-
-      // Janela Comum de datas entre todos os ativos
-      const validDateIndexes = Array.from(
-        new Set(assetSeries.flatMap(a => a.points.map(p => p.dateIndex)))
-      ).sort((a, b) => a - b);
-
+      const validDateIndexes = simulationDates(assetSeries);
       if (validDateIndexes.length < 2) return null;
+      const lastCommonDate = validDateIndexes.at(-1);
 
       const startDateStr = data.dates[validDateIndexes[0]];
       const endDateStr = data.dates[validDateIndexes.at(-1)];
       const calendarDays = Math.max(1, Math.round((new Date(endDateStr) - new Date(startDateStr)) / (86400000)));
       const tradingDays = validDateIndexes.length;
 
+      const startDate = new Date(startDateStr);
+      const dcaInterval = simState.dcaFreq === 'quarterly' ? 3 : 1;
+      const nextDcaDate = new Date(Date.UTC(startDate.getUTCFullYear(), startDate.getUTCMonth() + dcaInterval, 5));
       const initialCapital = simState.initialCapital;
       const isIntegerMode = simState.shareMode === 'integer';
       const isNetTaxMode = simState.taxMode === 'net';
 
-      const priceLookups = assetSeries.map(a => {
-        const map = new Map();
-        let lastPrice = a.points.find(p => validNumber(p.price))?.price || 1;
-        a.points.forEach(p => {
-          if (validNumber(p.price)) lastPrice = p.price;
-          map.set(p.dateIndex, lastPrice);
-        });
-        return { ticker: a.ticker, map, fallbackPrice: lastPrice };
-      });
+      function valuesAsOf(points) {
+        let value = null;
+        let index = 0;
+        return new Map(validDateIndexes.map(dateIndex => {
+          while (index < points.length && points[index].dateIndex <= dateIndex) {
+            const price = points[index++].price;
+            if (validNumber(price) && price >= 0) value = price;
+          }
+          return [dateIndex, value];
+        }));
+      }
+      const priceLookups = new Map(assetSeries.map(asset => [asset.ticker, valuesAsOf(asset.points)]));
+      const priceAt = (ticker, dateIndex) => priceLookups.get(ticker).get(dateIndex);
 
       // Posições dos ativos e caixa residual
       let portfolioCash = 0;
       const assetPositions = assetSeries.map(a => {
-        const lookup = priceLookups.find(l => l.ticker === a.ticker);
-        const startPrice = lookup?.map.get(validDateIndexes[0]) || lookup?.fallbackPrice || 1;
+        const startPrice = priceAt(a.ticker, validDateIndexes[0]);
         const allocatedCapital = initialCapital * a.normalizedWeight;
 
         let initialShares = 0;
@@ -1813,6 +1864,9 @@
           startPrice,
           endPrice: startPrice,
           shares: initialShares,
+          initialShares,
+          netPurchases: initialShares * startPrice,
+          grossPurchases: initialShares * startPrice,
           totalDividends: 0,
           unallocatedCash,
           category: getHumanSector(a.ticker, a.points.at(-1)?.category, a.type)
@@ -1825,19 +1879,35 @@
       ];
       let totalCapitalInvested = initialCapital;
 
-      // Selic/CDI para Renda Fixa e Caixa
-      let selicPoints = data.economy.map(([dateIndex, selic]) => ({ dateIndex, date: data.dates[dateIndex], selic }));
-      if (state.mode === 'local') selicPoints = selicPoints.filter(p => p.date >= market.localStart);
-      selicPoints = filterPeriod(selicPoints, simState.period);
+      const rates = valuesAsOf(data.economy.map(([dateIndex, price]) => ({ dateIndex, price })));
+      const benchmarkPrices = benchmark => {
+        const [entry] = benchmark.tickers;
+        const points = typeof entry === 'string'
+          ? (data.benchmarks?.[entry] || []).map(([dateIndex, price]) => ({ dateIndex, price }))
+          : decodeSeries(entry.type, entry.ticker).filter(point => point.price > 0);
+        const prices = valuesAsOf(points);
+        const lastDate = points.at(-1)?.dateIndex;
+        if (!(prices.get(validDateIndexes[0]) > 0) || lastDate <= validDateIndexes[0]) return null;
+        for (const dateIndex of validDateIndexes) {
+          if (dateIndex > lastDate) prices.delete(dateIndex);
+        }
+        return prices;
+      };
+      const ibovPrices = benchmarkPrices(market.benchmarks.stock);
+      const ifixPrices = benchmarkPrices(market.benchmarks.fund);
+      const dividendHistory = asset => data.series[asset.type][asset.ticker].dividends;
+      const dividendEvents = new Map(assetSeries.map(asset => [
+        asset.ticker, dividendHistory(asset)?.events || []
+      ]));
+      const dividendsCovered = assetSeries.every(asset => {
+        const coverage = dividendHistory(asset);
+        return coverage?.from <= startDateStr && coverage?.to >= endDateStr;
+      });
+      const rateToFactor = rate => Math.exp(Math.log1p(rate / 100) / 252);
 
-      // Benchmarks IBOV & IFIX
-      const benchmarkSeries = (benchmark, fallbackType) => (benchmark.tickers || Object.keys(data.series[fallbackType]).slice(0, 10).map(ticker => ({ type: fallbackType, ticker })))
-        .map(({ type, ticker }) => filterPeriod(decodeSeries(type, ticker), simState.period)).filter(p => p.length > 0);
-      const ibovSeries = benchmarkSeries(market.benchmarks.stock, 'stock');
-      const ifixSeries = benchmarkSeries(market.benchmarks.fund, 'fund');
-
-      let accumCdiFactor = 1.0;
-      let prevCdiDateIndex = null;
+      let cdiValue = rates.get(validDateIndexes[0]) !== null ? initialCapital : null;
+      let ibovValue = ibovPrices ? initialCapital : null;
+      let ifixValue = ifixPrices ? initialCapital : null;
       let totalB3Costs = 0;
       let rebalanceCount = 0;
       const twrFactors = [];
@@ -1848,76 +1918,61 @@
         const dateStr = data.dates[dateIdx];
         const currentDateObj = new Date(dateStr);
 
-        // Rendimento do Caixa pelo CDI
-        const selicObj = selicPoints.find(s => s.dateIndex === dateIdx);
-        if (selicObj && validNumber(selicObj.selic)) {
-          const dailySelicRate = Math.pow(1 + (selicObj.selic / 100), 1 / 252) - 1;
-          if (prevCdiDateIndex !== null) {
-            accumCdiFactor *= (1 + dailySelicRate);
-            portfolioCash *= (1 + dailySelicRate);
+        const previousDate = validDateIndexes[i - 1];
+        const previousRate = rates.get(previousDate);
+        const cashFactor = validNumber(previousRate) ? rateToFactor(previousRate) : 1;
+        if (i > 0) {
+          portfolioCash *= cashFactor;
+          if (cdiValue !== null) cdiValue *= cashFactor;
+          if (ibovValue !== null) {
+            ibovValue = ibovPrices.has(dateIdx) ? ibovValue * ibovPrices.get(dateIdx) / ibovPrices.get(previousDate) : null;
           }
-          prevCdiDateIndex = dateIdx;
+          if (ifixValue !== null) {
+            ifixValue = ifixPrices.has(dateIdx) ? ifixValue * ifixPrices.get(dateIdx) / ifixPrices.get(previousDate) : null;
+          }
         }
+
+        // Use the shares held before the ex-date session.
+        if (i > 0) assetPositions.forEach(pos => {
+          const amount = dividendEvents.get(pos.ticker).reduce((sum, [index, value]) =>
+            index > data.dates[previousDate] && index <= dateStr ? sum + value : sum, 0);
+          if (!(amount > 0)) return;
+          const price = priceAt(pos.ticker, dateIdx);
+          const net = pos.shares * amount * (isNetTaxMode ? 1 - market.dividendTax : 1);
+          pos.totalDividends += net;
+          const units = simState.reinvest ? (isIntegerMode ? Math.floor(net / price) : net / price) : 0;
+          pos.shares += units;
+          pos.netPurchases += units * price;
+          pos.grossPurchases += units * price;
+          portfolioCash += net - units * price;
+        });
 
         // DCA (Aporte Recorrente)
         let dcaAddedToday = 0;
-        if (simState.dcaCapital > 0 && simState.dcaFreq !== 'none' && i > 0) {
-          const isMonthlyDca = simState.dcaFreq === 'monthly' && i % 21 === 0;
-          const isQuarterlyDca = simState.dcaFreq === 'quarterly' && i % 63 === 0;
-
-          if (isMonthlyDca || isQuarterlyDca) {
-            const yearsElapsed = i / 252;
-            const adjustedDca = simState.dcaCapital * Math.pow(1 + (simState.dcaInflation / 100), yearsElapsed);
-            dcaAddedToday = adjustedDca;
-            totalCapitalInvested += dcaAddedToday;
-            cashflows.push({ date: currentDateObj, amount: -dcaAddedToday });
-
-            // Distribui aporte proporcional aos pesos alvo
-            assetPositions.forEach(pos => {
-              const lookup = priceLookups.find(l => l.ticker === pos.ticker);
-              const price = lookup?.map.get(dateIdx) || pos.startPrice;
-              const assetDca = dcaAddedToday * (pos.weightPct / 100);
-
-              if (isIntegerMode && price > 0) {
-                const bought = Math.floor(assetDca / price);
-                pos.shares += bought;
-                portfolioCash += (assetDca - bought * price);
-              } else if (price > 0) {
-                pos.shares += assetDca / price;
-              }
-            });
+        if (simState.dcaCapital > 0 && simState.dcaFreq !== 'none' && currentDateObj >= nextDcaDate) {
+          const yearsElapsed = (currentDateObj - startDate) / (365 * 86400000);
+          let adjustedDca = 0;
+          while (currentDateObj >= nextDcaDate) {
+            adjustedDca += simState.dcaCapital * Math.pow(1 + simState.dcaInflation / 100, yearsElapsed);
+            nextDcaDate.setUTCMonth(nextDcaDate.getUTCMonth() + dcaInterval);
           }
+          dcaAddedToday = adjustedDca;
+          totalCapitalInvested += dcaAddedToday;
+          cashflows.push({ date: currentDateObj, amount: -dcaAddedToday });
+
+          if (cdiValue !== null) cdiValue += dcaAddedToday;
+          if (ibovValue !== null) ibovValue += dcaAddedToday;
+          if (ifixValue !== null) ifixValue += dcaAddedToday;
+          assetPositions.forEach(pos => {
+            const price = priceAt(pos.ticker, dateIdx);
+            const capital = dcaAddedToday * pos.weightPct / 100;
+            const units = isIntegerMode ? Math.floor(capital / price) : capital / price;
+            pos.shares += units;
+            pos.netPurchases += units * price;
+            pos.grossPurchases += units * price;
+            portfolioCash += capital - units * price;
+          });
         }
-
-        // Pagamento de Proventos nas Datas Efetivas
-        assetSeries.forEach(a => {
-          const pos = assetPositions.find(p => p.ticker === a.ticker);
-          if (!pos) return;
-          const point = a.points.find(p => p.dateIndex === dateIdx);
-          if (!point || !validNumber(point.dy) || point.dy <= 0 || !validNumber(point.price)) return;
-
-          if (i > 0) {
-            const prevPoint = a.points[a.points.indexOf(point) - 1];
-            if (prevPoint && validNumber(prevPoint.price) && point.dy > prevPoint.dy) {
-              const divPerShare = (point.price * (point.dy / 100)) / 12;
-              const grossDiv = pos.shares * divPerShare;
-              const netDiv = isNetTaxMode ? grossDiv * (1 - market.dividendTax) : grossDiv; // imposto retido na fonte
-              pos.totalDividends += netDiv;
-
-              if (simState.reinvest && point.price > 0) {
-                if (isIntegerMode) {
-                  const bought = Math.floor(netDiv / point.price);
-                  pos.shares += bought;
-                  portfolioCash += (netDiv - bought * point.price);
-                } else {
-                  pos.shares += netDiv / point.price;
-                }
-              } else {
-                portfolioCash += netDiv;
-              }
-            }
-          }
-        });
 
         // Rebalanceamento periódico ou por desvio > 5 p.p.
         let shouldRebalance = false;
@@ -1927,14 +1982,12 @@
         else if (simState.rebalanceStrategy === 'deviation' && i > 0) {
           let currentTotalVal = portfolioCash;
           assetPositions.forEach(pos => {
-            const lookup = priceLookups.find(l => l.ticker === pos.ticker);
-            const price = lookup?.map.get(dateIdx) || pos.startPrice;
+            const price = priceAt(pos.ticker, dateIdx);
             currentTotalVal += pos.shares * price;
           });
 
           const hasDeviation = assetPositions.some(pos => {
-            const lookup = priceLookups.find(l => l.ticker === pos.ticker);
-            const price = lookup?.map.get(dateIdx) || pos.startPrice;
+            const price = priceAt(pos.ticker, dateIdx);
             const currentWeightPct = (pos.shares * price / currentTotalVal) * 100;
             return Math.abs(currentWeightPct - pos.weightPct) > 5;
           });
@@ -1945,91 +1998,62 @@
           rebalanceCount++;
           let totalValToRebalance = portfolioCash;
           assetPositions.forEach(pos => {
-            const lookup = priceLookups.find(l => l.ticker === pos.ticker);
-            const price = lookup?.map.get(dateIdx) || pos.startPrice;
+            const price = priceAt(pos.ticker, dateIdx);
             totalValToRebalance += pos.shares * price;
           });
 
-          let tradedVolumeToday = 0;
+          const turnover = assetPositions.reduce((sum, pos) => {
+            const price = priceAt(pos.ticker, dateIdx);
+            return sum + Math.abs(totalValToRebalance * pos.weightPct / 100 - pos.shares * price);
+          }, 0);
+          const fee = isNetTaxMode ? turnover * market.tradingCost : 0;
+          const available = totalValToRebalance - fee;
+          totalB3Costs += fee;
+          portfolioCash = available;
           assetPositions.forEach(pos => {
-            const lookup = priceLookups.find(l => l.ticker === pos.ticker);
-            const price = lookup?.map.get(dateIdx) || pos.startPrice;
-            const targetVal = totalValToRebalance * (pos.weightPct / 100);
-            const currentVal = pos.shares * price;
-            const deltaVal = targetVal - currentVal;
-            tradedVolumeToday += Math.abs(deltaVal);
-
-            if (isIntegerMode && price > 0) {
-              pos.shares = Math.floor(targetVal / price);
-            } else if (price > 0) {
-              pos.shares = targetVal / price;
-            }
+            const price = priceAt(pos.ticker, dateIdx);
+            const units = available * pos.weightPct / (100 * price);
+            const nextShares = isIntegerMode ? Math.floor(units) : units;
+            const trade = (nextShares - pos.shares) * price;
+            pos.netPurchases += trade;
+            pos.grossPurchases += Math.max(0, trade);
+            pos.shares = nextShares;
+            portfolioCash -= nextShares * price;
           });
-
-          if (isNetTaxMode) {
-            const b3Fees = tradedVolumeToday * market.tradingCost; // custos de negociação + slippage
-            totalB3Costs += b3Fees;
-            portfolioCash = Math.max(0, portfolioCash - b3Fees);
-          }
         }
 
         // Avaliação de Patrimônio no Pregão
         let totalValAtDate = portfolioCash;
         assetPositions.forEach(pos => {
-          const lookup = priceLookups.find(l => l.ticker === pos.ticker);
-          const priceAtDate = lookup ? (lookup.map.get(dateIdx) || lookup.fallbackPrice) : pos.startPrice;
+          const priceAtDate = priceAt(pos.ticker, dateIdx);
           pos.endPrice = priceAtDate;
           totalValAtDate += pos.shares * priceAtDate;
         });
 
-        // Cálculo de TWR
+        // Contributions are invested at the close, after the session return.
         if (i > 0) {
           const prevVal = portfolioTimeSeries[i - 1].portfolioValue;
-          const netFlow = dcaAddedToday;
-          const subPeriodReturn = (totalValAtDate - (prevVal + netFlow)) / (prevVal + netFlow);
-          twrFactors.push(1 + subPeriodReturn);
+          twrFactors.push((totalValAtDate - dcaAddedToday) / prevVal);
         }
 
-        // Benchmarks
-        let ibovVal = initialCapital;
-        if (ibovSeries.length > 0) {
-          const ratios = ibovSeries.map(s => {
-            const firstP = s[0]?.price || 1;
-            const pt = s.find(p => p.dateIndex === dateIdx) || s.at(-1);
-            return (pt?.price || firstP) / firstP;
-          });
-          ibovVal = initialCapital * (ratios.reduce((a, b) => a + b, 0) / ibovSeries.length);
-        }
-
-        let ifixVal = initialCapital;
-        if (ifixSeries.length > 0) {
-          const ratios = ifixSeries.map(s => {
-            const firstP = s[0]?.price || 1;
-            const pt = s.find(p => p.dateIndex === dateIdx) || s.at(-1);
-            return (pt?.price || firstP) / firstP;
-          });
-          ifixVal = initialCapital * (ratios.reduce((a, b) => a + b, 0) / ifixSeries.length);
-        }
-
-        const cdiValAtDate = initialCapital * accumCdiFactor;
-
+        const totalReturn = value => value === null ? null : percentChange(totalCapitalInvested, value);
         portfolioTimeSeries.push({
           dateIndex: dateIdx,
           date: dateStr,
           portfolioValue: totalValAtDate,
-          portfolioReturnPct: ((totalValAtDate - totalCapitalInvested) / totalCapitalInvested) * 100,
-          cdiValue: cdiValAtDate,
-          cdiReturnPct: ((cdiValAtDate - initialCapital) / initialCapital) * 100,
-          ibovValue: ibovVal,
-          ibovReturnPct: ((ibovVal - initialCapital) / initialCapital) * 100,
-          ifixValue: ifixVal,
-          ifixReturnPct: ((ifixVal - initialCapital) / initialCapital) * 100,
+          portfolioReturnPct: totalReturn(totalValAtDate),
+          cdiValue,
+          cdiReturnPct: totalReturn(cdiValue),
+          ibovValue,
+          ibovReturnPct: totalReturn(ibovValue),
+          ifixValue,
+          ifixReturnPct: totalReturn(ifixValue),
           accumDividends: assetPositions.reduce((sum, p) => sum + p.totalDividends, 0)
         });
       });
 
-      const finalPortfolioVal = portfolioTimeSeries.at(-1)?.portfolioValue || initialCapital;
-      const finalCdiVal = portfolioTimeSeries.at(-1)?.cdiValue || initialCapital;
+      const finalPortfolioVal = portfolioTimeSeries.at(-1).portfolioValue;
+      const finalCdiVal = portfolioTimeSeries.at(-1).cdiValue;
       const totalDividends = assetPositions.reduce((sum, a) => sum + a.totalDividends, 0);
 
       cashflows.push({ date: new Date(endDateStr), amount: finalPortfolioVal });
@@ -2037,70 +2061,63 @@
       const twrPct = (twrFactors.reduce((prod, f) => prod * f, 1) - 1) * 100;
 
       // Retorno Composto Anualizado (CAGR)
-      const cagr = (Math.pow(finalPortfolioVal / Math.max(1, totalCapitalInvested), 365 / calendarDays) - 1) * 100;
+      const cagr = (Math.pow(1 + twrPct / 100, 365 / calendarDays) - 1) * 100;
 
       // Métricas de Risco Quantitativo
-      const dailyReturns = [];
-      for (let i = 1; i < portfolioTimeSeries.length; i++) {
-        const prev = portfolioTimeSeries[i - 1].portfolioValue;
-        const curr = portfolioTimeSeries[i].portfolioValue;
-        if (prev > 0) dailyReturns.push((curr - prev) / prev);
-      }
+      const dailyReturns = twrFactors.map(factor => factor - 1);
+      const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+      const annualScale = Math.sqrt(252) * 100;
+      const sampleDeviation = values => {
+        const average = mean(values);
+        const sumSquares = values.reduce((sum, value) => sum + (value - average) ** 2, 0);
+        return values.length > 1 ? Math.sqrt(sumSquares / (values.length - 1)) : null;
+      };
+      const deviation = sampleDeviation(dailyReturns);
+      const volatilityAnnualized = deviation === null ? null : deviation * annualScale;
+      const downsideDeviation = Math.sqrt(mean(dailyReturns.map(value => Math.min(0, value) ** 2))) * annualScale;
 
-      let volatilityAnnualized = 0;
-      let downsideDeviation = 0;
-      if (dailyReturns.length > 1) {
-        const meanR = dailyReturns.reduce((a, b) => a + b, 0) / dailyReturns.length;
-        const varR = dailyReturns.reduce((s, r) => s + Math.pow(r - meanR, 2), 0) / (dailyReturns.length - 1);
-        volatilityAnnualized = Math.sqrt(varR) * Math.sqrt(252) * 100;
-
-        const negativeReturns = dailyReturns.filter(r => r < 0);
-        if (negativeReturns.length > 0) {
-          const downsideVar = negativeReturns.reduce((s, r) => s + Math.pow(r, 2), 0) / dailyReturns.length;
-          downsideDeviation = Math.sqrt(downsideVar) * Math.sqrt(252) * 100;
+      let unitValue = 1, maxPeak = 1, maxDrawdown = 0;
+      let currentPeakDate = startDateStr, peakDate = startDateStr, troughDate = startDateStr;
+      twrFactors.forEach((factor, i) => {
+        unitValue *= factor;
+        const date = portfolioTimeSeries[i + 1].date;
+        if (unitValue > maxPeak) {
+          maxPeak = unitValue;
+          currentPeakDate = date;
         }
-      }
-
-      // Detalhamento do Max Drawdown
-      let maxPeak = -Infinity;
-      let maxDrawdown = 0;
-      let peakDate = startDateStr;
-      let troughDate = startDateStr;
-
-      portfolioTimeSeries.forEach(s => {
-        if (s.portfolioValue > maxPeak) {
-          maxPeak = s.portfolioValue;
-          peakDate = s.date;
-        }
-        const dd = maxPeak > 0 ? ((maxPeak - s.portfolioValue) / maxPeak) * 100 : 0;
-        if (dd > maxDrawdown) {
-          maxDrawdown = dd;
-          troughDate = s.date;
+        const drawdown = (1 - unitValue / maxPeak) * 100;
+        if (drawdown > maxDrawdown) {
+          maxDrawdown = drawdown;
+          peakDate = currentPeakDate;
+          troughDate = date;
         }
       });
 
-      const portfolioReturnPct = ((finalPortfolioVal - totalCapitalInvested) / totalCapitalInvested) * 100;
-      const cdiReturnPct = ((finalCdiVal - initialCapital) / initialCapital) * 100;
-      const excessReturnVsCdi = portfolioReturnPct - cdiReturnPct;
-
-      // Sharpe Ratio & Sortino Ratio & Calmar Ratio
-      const annualizedCdiReturn = (Math.pow(1 + (cdiReturnPct / 100), 252 / Math.max(1, tradingDays)) - 1) * 100;
-      const sharpeRatio = volatilityAnnualized > 0 ? (cagr - annualizedCdiReturn) / volatilityAnnualized : 0;
-      const sortinoRatio = downsideDeviation > 0 ? (cagr - annualizedCdiReturn) / downsideDeviation : 0;
-      const calmarRatio = maxDrawdown > 0 ? cagr / maxDrawdown : 0;
+      const { portfolioReturnPct, cdiReturnPct } = portfolioTimeSeries.at(-1);
+      const excessReturnVsCdi = cdiReturnPct === null ? null : portfolioReturnPct - cdiReturnPct;
+      const excessDaily = dailyReturns.map((value, index) => {
+        const rate = rates.get(validDateIndexes[index]);
+        return validNumber(rate) ? value - (rateToFactor(rate) - 1) : null;
+      });
+      const allRatesKnown = excessDaily.every(validNumber);
+      const excessDeviation = allRatesKnown ? sampleDeviation(excessDaily) : null;
+      const sharpeRatio = excessDeviation > 0 ? mean(excessDaily) * Math.sqrt(252) / excessDeviation : null;
+      const targetDownside = allRatesKnown ? Math.sqrt(mean(excessDaily.map(value => Math.min(0, value) ** 2))) : null;
+      const sortinoRatio = targetDownside > 0 ? mean(excessDaily) * Math.sqrt(252) / targetDownside : null;
+      const calmarRatio = maxDrawdown > 0 ? cagr / maxDrawdown : null;
 
       // Atribuição de Performance dos Ativos
       const assetStats = assetPositions.map(pos => {
         const finalAssetValue = pos.shares * pos.endPrice;
-        const capitalGain = finalAssetValue - pos.allocatedCapital;
-        const netContribPp = ((finalAssetValue + pos.totalDividends - pos.allocatedCapital) / totalCapitalInvested) * 100;
+        const capitalGain = finalAssetValue - pos.netPurchases;
+        const netContribPp = (capitalGain + pos.totalDividends) / totalCapitalInvested * 100;
 
         return {
           ...pos,
           finalAssetValue,
           capitalGain,
           netContribPp,
-          assetReturn: ((finalAssetValue + pos.totalDividends - pos.allocatedCapital) / pos.allocatedCapital) * 100
+          assetReturn: pos.grossPurchases > 0 ? (capitalGain + pos.totalDividends) / pos.grossPurchases * 100 : null
         };
       });
 
@@ -2108,41 +2125,33 @@
       const hhi = assetStats.reduce((sum, a) => sum + Math.pow(a.weightPct / 100, 2), 0);
       const nEffective = hhi > 0 ? 1 / hhi : assetStats.length;
 
-      // Matriz de Correlação Diária entre Ativos
-      const correlationMatrix = assetStats.map((a1) => {
-        const s1 = assetSeries.find(s => s.ticker === a1.ticker);
-        const r1 = [];
-        for (let k = 1; k < (s1?.points.length || 0); k++) {
-          const p0 = s1.points[k - 1].price, p1 = s1.points[k].price;
-          if (p0 > 0 && p1 > 0) r1.push((p1 - p0) / p0);
-        }
-
-        const row = assetStats.map((a2) => {
-          if (a1.ticker === a2.ticker) return 1.0;
-          const s2 = assetSeries.find(s => s.ticker === a2.ticker);
-          const r2 = [];
-          for (let k = 1; k < (s2?.points.length || 0); k++) {
-            const p0 = s2.points[k - 1].price, p1 = s2.points[k].price;
-            if (p0 > 0 && p1 > 0) r2.push((p1 - p0) / p0);
-          }
-
-          const len = Math.min(r1.length, r2.length);
-          if (len < 2) return 0;
-
-          const m1 = r1.slice(0, len).reduce((a, b) => a + b, 0) / len;
-          const m2 = r2.slice(0, len).reduce((a, b) => a + b, 0) / len;
-
-          let num = 0, d1 = 0, d2 = 0;
-          for (let k = 0; k < len; k++) {
-            const diff1 = r1[k] - m1, diff2 = r2[k] - m2;
-            num += diff1 * diff2;
-            d1 += diff1 * diff1;
-            d2 += diff2 * diff2;
-          }
-          return (d1 > 0 && d2 > 0) ? num / Math.sqrt(d1 * d2) : 0;
-        });
-        return { ticker: a1.ticker, row };
-      });
+      // Align returns by both session endpoints.
+      const sessionReturns = new Map(assetSeries.map(asset => {
+        const points = asset.points.filter(point => point.dateIndex >= validDateIndexes[0] && point.dateIndex <= lastCommonDate);
+        return [asset.ticker, new Map(points.slice(1).map((point, index) => [
+          points[index].dateIndex + ':' + point.dateIndex, point.price / points[index].price - 1
+        ]))];
+      }));
+      const correlationMatrix = assetStats.map(a1 => ({
+        ticker: a1.ticker,
+        row: assetStats.map(a2 => {
+          if (a1.ticker === a2.ticker) return 1;
+          const right = sessionReturns.get(a2.ticker);
+          const pairs = [...sessionReturns.get(a1.ticker)].filter(([key]) => right.has(key))
+            .map(([key, value]) => [value, right.get(key)]);
+          if (pairs.length < 2) return null;
+          const leftMean = mean(pairs.map(([value]) => value));
+          const rightMean = mean(pairs.map(([, value]) => value));
+          let covariance = 0, varianceLeft = 0, varianceRight = 0;
+          pairs.forEach(([left, right]) => {
+            covariance += (left - leftMean) * (right - rightMean);
+            varianceLeft += (left - leftMean) ** 2;
+            varianceRight += (right - rightMean) ** 2;
+          });
+          return varianceLeft > 0 && varianceRight > 0
+            ? covariance / Math.sqrt(varianceLeft * varianceRight) : null;
+        })
+      }));
 
       const result = {
         initialCapital,
@@ -2162,6 +2171,7 @@
         finalPortfolioVal,
         finalCdiVal,
         totalDividends,
+        dividendsCovered,
         portfolioReturnPct,
         cdiReturnPct,
         excessReturnVsCdi,
@@ -2192,10 +2202,15 @@
       renderSimTable();
       if (!res) {
         $('#simKpiGrid').innerHTML = '<div class="stat-card">Sem dados suficientes para simulação no período selecionado.</div>';
+        $('#simExecBar').hidden = true;
+        $('#simChartLegend').innerHTML = '';
+        $('#simCorrelationTableWrap').innerHTML = '';
+        $('#simHhiBadgeWrap').innerHTML = '';
         $('#simMainChart').innerHTML = '';
         $('#simInsightsSection').innerHTML = '';
         return;
       }
+      $('#simExecBar').hidden = false;
       renderSimExecSummary(res);
       renderSimKPIs(res);
       renderSimCorrelationMatrix(res);
@@ -2275,9 +2290,17 @@
       });
     }
 
+    function simMetric(value, digits = 2) {
+      return validNumber(value) ? value.toFixed(digits) : 'N/D';
+    }
+
+    function simMoney(value) {
+      return validNumber(value) ? CUR + ' ' + value.toFixed(2) : 'N/D';
+    }
+
     function renderSimKPIs(res) {
       const grid = $('#simKpiGrid');
-      const isExcessPos = res.excessReturnVsCdi >= 0;
+      const excessClass = res.excessReturnVsCdi === null ? '' : res.excessReturnVsCdi >= 0 ? 'positive' : 'negative';
 
       grid.innerHTML = `
         <article class="stat-card sim-kpi-card">
@@ -2289,13 +2312,13 @@
         <article class="stat-card sim-kpi-card">
           <span class="stat-label">Retorno TWR vs XIRR</span>
           <strong class="stat-value" style="color: var(--positive);">${signed(res.twrPct)}</strong>
-          <span class="stat-detail">XIRR (Efetivo): <strong>${signed(res.xirrPct)}</strong></span>
+          <span class="stat-detail">XIRR anualizado: <strong>${signed(res.xirrPct)}</strong></span>
         </article>
 
         <article class="stat-card sim-kpi-card">
           <span class="stat-label">Excesso vs ${market.cashLabel} (Ex-Post)</span>
-          <strong class="stat-value ${isExcessPos ? 'positive' : 'negative'}">${signed(res.excessReturnVsCdi)} p.p.</strong>
-          <span class="stat-detail">${market.cashLabel} no período: +${res.cdiReturnPct.toFixed(2)}% (${CUR} ${res.finalCdiVal.toFixed(2)})</span>
+          <strong class="stat-value ${excessClass}">${signed(res.excessReturnVsCdi, ' p.p.')}</strong>
+          <span class="stat-detail">${market.cashLabel} no período: ${signed(res.cdiReturnPct)} (${simMoney(res.finalCdiVal)})</span>
         </article>
 
         <article class="stat-card sim-kpi-card">
@@ -2306,14 +2329,14 @@
 
         <article class="stat-card sim-kpi-card">
           <span class="stat-label">Volatilidade & Sortino</span>
-          <strong class="stat-value" style="color: var(--ink);">${res.volatilityAnnualized.toFixed(2)}%</strong>
-          <span class="stat-detail">Sortino Ratio: <strong>${res.sortinoRatio.toFixed(2)}</strong> (Quedas: ${res.downsideDeviation.toFixed(2)}%)</span>
+          <strong class="stat-value" style="color: var(--ink);">${validNumber(res.volatilityAnnualized) ? simMetric(res.volatilityAnnualized) + '%' : 'N/D'}</strong>
+          <span class="stat-detail">Sortino Ratio: <strong>${simMetric(res.sortinoRatio)}</strong> (Quedas: ${res.downsideDeviation.toFixed(2)}%)</span>
         </article>
 
         <article class="stat-card sim-kpi-card">
           <span class="stat-label">Índice Sharpe & Calmar</span>
-          <strong class="stat-value ${res.sharpeRatio >= 0 ? 'positive' : 'negative'}">${res.sharpeRatio.toFixed(2)}</strong>
-          <span class="stat-detail">Calmar: <strong>${res.calmarRatio.toFixed(2)}</strong> (CAGR / MDD)</span>
+          <strong class="stat-value ${res.sharpeRatio >= 0 ? 'positive' : 'negative'}">${simMetric(res.sharpeRatio)}</strong>
+          <span class="stat-detail">Calmar: <strong>${simMetric(res.calmarRatio)}</strong> (CAGR / MDD)</span>
         </article>
 
         <article class="stat-card sim-kpi-card">
@@ -2323,15 +2346,15 @@
         </article>
 
         <article class="stat-card sim-kpi-card">
-          <span class="stat-label">Proventos Brutos & Liquidos</span>
+          <span class="stat-label">Proventos registrados</span>
           <strong class="stat-value" style="color: var(--positive);">${CUR} ${res.totalDividends.toFixed(2)}</strong>
-          <span class="stat-detail">${res.reinvest ? 'Reinvestidos via Bola de Neve' : 'Saldo Acumulado em Caixa'}</span>
+          <span class="stat-detail">${!res.dividendsCovered ? 'Cobertura parcial ou indisponível' : res.reinvest ? 'Reinvestidos na data ex' : 'Creditados no caixa na data ex'}</span>
         </article>
 
         <article class="stat-card sim-kpi-card">
           <span class="stat-label">Custos & Rebalanceamento</span>
           <strong class="stat-value" style="color: var(--muted);">${CUR} ${res.totalB3Costs.toFixed(2)}</strong>
-          <span class="stat-detail">${res.rebalanceCount} rebalanceamentos (${res.taxMode === 'net' ? 'IR + Emolumentos + Slippage' : 'Bruto Teórico'})</span>
+          <span class="stat-detail">${res.rebalanceCount} rebalanceamentos (${res.taxMode === 'net' ? 'Custos de negociação estimados' : 'Bruto Teórico'})</span>
         </article>
       `;
     }
@@ -2362,10 +2385,10 @@
                 ${m.row.map(val => {
                   const isDiag = val === 1.0;
                   const isHigh = val > 0.70 && !isDiag;
-                  const isLow = val < 0.30;
+                  const isLow = validNumber(val) && val < 0.30;
                   const bg = isDiag ? 'var(--surface-alt)' : isHigh ? 'rgba(231, 76, 60, 0.15)' : isLow ? 'rgba(46, 204, 113, 0.15)' : 'transparent';
                   const color = isHigh ? 'var(--negative)' : isLow ? 'var(--positive)' : 'var(--ink)';
-                  return `<td class="center" style="background:${bg}; color:${color}; font-weight:750;">${val.toFixed(2)}</td>`;
+                  return `<td class="center" style="background:${bg}; color:${color}; font-weight:750;">${simMetric(val)}</td>`;
                 }).join('')}
               </tr>
             `).join('')}
@@ -2394,10 +2417,9 @@
       const dateMin = Math.min(...series.map(s => s.dateIndex));
       const dateMax = Math.max(...series.map(s => s.dateIndex));
 
-      const getVal = (s, key) => {
-        if (!isNormalized) return s[key];
-        const baseKey = key === 'portfolioValue' ? res.totalCapitalInvested : res.initialCapital;
-        return ((s[key] - baseKey) / baseKey) * 100;
+      const getVal = (point, key) => {
+        if (!isNormalized) return point[key];
+        return point[key.replace('Value', 'ReturnPct')];
       };
 
       const activeVals = series.flatMap(s => [
@@ -2415,10 +2437,13 @@
       const x = dateIndex => P.l + ((dateIndex - dateMin) / Math.max(1, dateMax - dateMin)) * (W - P.l - P.r);
       const y = val => P.t + ((max - val) / (max - min)) * (H - P.t - P.b);
 
-      const pathPort = series.map((s, i) => `${i === 0 ? 'M' : 'L'}${x(s.dateIndex).toFixed(1)},${y(getVal(s, 'portfolioValue')).toFixed(1)}`).join(' ');
-      const pathCdi = showCdi ? series.map((s, i) => `${i === 0 ? 'M' : 'L'}${x(s.dateIndex).toFixed(1)},${y(getVal(s, 'cdiValue')).toFixed(1)}`).join(' ') : '';
-      const pathIbov = showIbov ? series.map((s, i) => `${i === 0 ? 'M' : 'L'}${x(s.dateIndex).toFixed(1)},${y(getVal(s, 'ibovValue')).toFixed(1)}`).join(' ') : '';
-      const pathIfix = showIfix ? series.map((s, i) => `${i === 0 ? 'M' : 'L'}${x(s.dateIndex).toFixed(1)},${y(getVal(s, 'ifixValue')).toFixed(1)}`).join(' ') : '';
+      const valuePath = key => series.filter(point => validNumber(getVal(point, key)))
+        .map((point, index) => (index === 0 ? 'M' : 'L') + x(point.dateIndex).toFixed(1) + ',' + y(getVal(point, key)).toFixed(1))
+        .join(' ');
+      const pathPort = valuePath('portfolioValue');
+      const pathCdi = showCdi ? valuePath('cdiValue') : '';
+      const pathIbov = showIbov ? valuePath('ibovValue') : '';
+      const pathIfix = showIfix ? valuePath('ifixValue') : '';
 
       const maxDiv = Math.max(...series.map(s => s.accumDividends), 1);
       const yDiv = val => H - P.b - (val / maxDiv) * (H - P.t - P.b - 60);
@@ -2426,7 +2451,7 @@
 
       $('#simChartLegend').innerHTML = `
         <span class="legend-item"><i class="legend-dot"></i><span>Carteira: <strong>${isNormalized ? signed(res.portfolioReturnPct) : `${CUR} ${res.finalPortfolioVal.toFixed(2)}`}</strong></span></span>
-        ${showCdi ? `<span class="legend-item"><i class="legend-dot secondary"></i><span>${market.cashLabel}: <strong>${isNormalized ? `+${res.cdiReturnPct.toFixed(2)}%` : `${CUR} ${res.finalCdiVal.toFixed(2)}`}</strong></span></span>` : ''}
+        ${showCdi ? `<span class="legend-item"><i class="legend-dot secondary"></i><span>${market.cashLabel}: <strong>${isNormalized ? signed(res.cdiReturnPct) : simMoney(res.finalCdiVal)}</strong></span></span>` : ''}
         ${showIbov ? `<span class="legend-item"><i class="legend-dot ibov"></i><span>${market.benchmarks.stock.label}: <strong>${signed(series.at(-1)?.ibovReturnPct)}</strong></span></span>` : ''}
         ${showIfix ? `<span class="legend-item"><i class="legend-dot ifix"></i><span>${market.benchmarks.fund.label}: <strong>${signed(series.at(-1)?.ifixReturnPct)}</strong></span></span>` : ''}
       `;
@@ -2436,7 +2461,7 @@
 
       container.innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" id="simSvgChart">
-          ${ticks.map(value => `<line class="chart-grid" x1="${P.l}" x2="${W - P.r}" y1="${y(value)}" y2="${y(value)}"/><text class="chart-axis-label" x="${P.l - 8}" y="${y(value) + 4}" text-anchor="end">${isNormalized ? `${signed(value)}%` : `${CUR} ${Math.round(value)}`}</text>`).join('')}
+          ${ticks.map(value => `<line class="chart-grid" x1="${P.l}" x2="${W - P.r}" y1="${y(value)}" y2="${y(value)}"/><text class="chart-axis-label" x="${P.l - 8}" y="${y(value) + 4}" text-anchor="end">${isNormalized ? signed(value) : `${CUR} ${Math.round(value)}`}</text>`).join('')}
           ${dateTicks.map(index => {
             const d = data.dates[index];
             if (!d) return '';
@@ -2471,7 +2496,7 @@
           tooltip.innerHTML = `
             <strong>${escapeHTML(point.date)}</strong><br>
             Carteira: <strong>${CUR} ${point.portfolioValue.toFixed(2)} (${signed(point.portfolioReturnPct)})</strong><br>
-            ${showCdi ? `${market.cashLabel}: ${CUR} ${point.cdiValue.toFixed(2)} (+${point.cdiReturnPct.toFixed(2)}%)<br>` : ''}
+            ${showCdi ? `${market.cashLabel}: ${simMoney(point.cdiValue)} (${signed(point.cdiReturnPct)})<br>` : ''}
             ${showIbov ? `${market.benchmarks.stock.label}: ${signed(point.ibovReturnPct)}<br>` : ''}
             ${showIfix ? `${market.benchmarks.fund.label}: ${signed(point.ifixReturnPct)}<br>` : ''}
             ${showDivs ? `Proventos: ${CUR} ${point.accumDividends.toFixed(2)}` : ''}
@@ -2489,7 +2514,7 @@
 
       // 1. Bola de Neve / Compounding Check
       const cheapestAsset = res.assetStats.reduce((best, a) => (!best || a.endPrice < best.endPrice) ? a : best, null);
-      if (cheapestAsset) {
+      if (cheapestAsset && res.dividendsCovered) {
         const canBuyUnits = Math.floor(res.totalDividends / cheapestAsset.endPrice);
         if (canBuyUnits >= 1) {
           insights.push({
@@ -2521,7 +2546,7 @@
         insights.push({
           type: 'warning',
           title: `⚠️ Concentração Setorial / Fatoral Elevada (${highSector[0]})`,
-          text: `A carteira possui <strong>${highSector[1].weight.toFixed(0)}% de exposição ao setor ${highSector[0]}</strong> (${highSector[1].tickers.join(', ')}). No período analisado, a volatilidade situou-se em ${res.volatilityAnnualized.toFixed(2)}% com Max Drawdown de ${res.maxDrawdown.toFixed(2)}%.`
+          text: `A carteira possui <strong>${highSector[1].weight.toFixed(0)}% de exposição ao setor ${highSector[0]}</strong> (${highSector[1].tickers.join(', ')}). No período analisado, a volatilidade situou-se em ${validNumber(res.volatilityAnnualized) ? simMetric(res.volatilityAnnualized) + '%' : 'N/D'} com Max Drawdown de ${res.maxDrawdown.toFixed(2)}%.`
         });
       } else {
         insights.push({
@@ -2532,9 +2557,10 @@
       }
 
       // 3. Destacar Ativo Estrela vs Arrasto
-      if (res.assetStats.length > 1) {
-        const star = res.assetStats.reduce((best, a) => a.assetReturn > best.assetReturn ? a : best, res.assetStats[0]);
-        const drag = res.assetStats.reduce((worst, a) => a.assetReturn < worst.assetReturn ? a : worst, res.assetStats[0]);
+      const measuredAssets = res.assetStats.filter(asset => validNumber(asset.assetReturn));
+      if (measuredAssets.length > 1) {
+        const star = measuredAssets.reduce((best, a) => a.assetReturn > best.assetReturn ? a : best, measuredAssets[0]);
+        const drag = measuredAssets.reduce((worst, a) => a.assetReturn < worst.assetReturn ? a : worst, measuredAssets[0]);
 
         if (star && drag && star.ticker !== drag.ticker) {
           insights.push({
@@ -2544,37 +2570,6 @@
           });
         }
       }
-
-    // 4. Asset Swap / Sugestão de Otimização
-    res.assetStats.forEach(ast => {
-      const candidates = Object.keys(data.series[ast.type]);
-      let bestSubstitute = null;
-
-      candidates.forEach(candTicker => {
-        if (simState.items.some(i => i.ticker === candTicker)) return;
-        const candPoints = filterPeriod(decodeSeries(ast.type, candTicker), simState.period);
-        if (candPoints.length < 2) return;
-
-        const firstP = candPoints[0].price;
-        const lastP = candPoints.at(-1).price;
-        if (!validNumber(firstP) || !validNumber(lastP) || firstP <= 0) return;
-
-        const candReturn = ((lastP - firstP) / firstP) * 100;
-        if (candReturn > ast.assetReturn + 8) {
-          if (!bestSubstitute || candReturn > bestSubstitute.candReturn) {
-            bestSubstitute = { candTicker, candReturn, delta: candReturn - ast.assetReturn };
-          }
-        }
-      });
-
-      if (bestSubstitute) {
-        insights.push({
-          type: 'info',
-          title: `💡 Oportunidade de Troca (Asset Swap): ${ast.ticker}`,
-          text: `Substituir <strong>${ast.ticker}</strong> (${signed(ast.assetReturn)}) por <strong>${bestSubstitute.candTicker}</strong> (${signed(bestSubstitute.candReturn)}) no mesmo período teria gerado um ganho adicional de <strong>+${bestSubstitute.delta.toFixed(2)}%</strong>.`
-        });
-      }
-    });
 
     card.innerHTML = `
       <h3 class="sim-insights-title">⚡ Diagnósticos Automatizados & Insights Quantitativos</h3>
@@ -2603,38 +2598,47 @@
     lines.push('METRICAS DE DESEMPENHO E RISCO');
     lines.push(`Patrimonio Final;${CUR} ${res.finalPortfolioVal.toFixed(2)}`);
     lines.push(`Retorno Acumulado;${res.portfolioReturnPct.toFixed(2)}%`);
-    lines.push(`Proventos Recebidos;${CUR} ${res.totalDividends.toFixed(2)}`);
-    lines.push(`Benchmark ${market.cashLabel};${CUR} ${res.finalCdiVal.toFixed(2)} (+${res.cdiReturnPct.toFixed(2)}%)`);
-    lines.push(`Alpha vs ${market.cashLabel};${res.alphaVsCdi.toFixed(2)}% (${CUR} ${res.alphaAmount.toFixed(2)})`);
-    lines.push(`Volatilidade Anualizada;${res.volatilityAnnualized.toFixed(2)}%`);
-    lines.push(`Indice de Sharpe;${res.sharpeRatio.toFixed(2)}`);
+    lines.push(`Proventos registrados;${simMoney(res.totalDividends)}`);
+    lines.push(`Cobertura de proventos;${res.dividendsCovered ? 'Completa' : 'Parcial ou indisponível'}`);
+    lines.push(`TWR;${signed(res.twrPct)}`);
+    lines.push(`XIRR anualizado;${signed(res.xirrPct)}`);
+    lines.push(`Benchmark ${market.cashLabel};${simMoney(res.finalCdiVal)} (${signed(res.cdiReturnPct)})`);
+    lines.push(`Excesso vs ${market.cashLabel};${signed(res.excessReturnVsCdi, ' p.p.')}`);
+    lines.push(`Volatilidade Anualizada;${validNumber(res.volatilityAnnualized) ? simMetric(res.volatilityAnnualized) + '%' : 'N/D'}`);
+    lines.push(`Indice de Sharpe;${simMetric(res.sharpeRatio)}`);
     lines.push(`Max Drawdown;-${res.maxDrawdown.toFixed(2)}%`);
     lines.push('');
     lines.push('COMPOSICAO DA CARTEIRA E PERFORMANCE INDIVIDUAL');
     lines.push(`Ticker;Classe;Peso (%);Aporte Inicial (${CUR});Cotas Iniciais;Preco Inicio (${CUR});Preco Atual (${CUR});Proventos (${CUR});Valor Final (${CUR});Retorno (%)`);
     res.assetStats.forEach(a => {
-      lines.push(`${a.ticker};${a.type === 'stock' ? 'Acao' : market.fundShort};${a.weightPct.toFixed(2)};${a.allocatedCapital.toFixed(2)};${a.initialShares.toFixed(2)};${a.startPrice.toFixed(2)};${a.endPrice.toFixed(2)};${a.totalDividendsReceived.toFixed(2)};${a.finalAssetValue.toFixed(2)};${a.assetReturn.toFixed(2)}%`);
+      lines.push(`${a.ticker};${a.type === 'stock' ? 'Acao' : market.fundShort};${a.weightPct.toFixed(2)};${a.allocatedCapital.toFixed(2)};${a.initialShares.toFixed(2)};${a.startPrice.toFixed(2)};${a.endPrice.toFixed(2)};${a.totalDividends.toFixed(2)};${a.finalAssetValue.toFixed(2)};${signed(a.assetReturn)}`);
     });
     lines.push('');
     lines.push('EVOLUCAO DIARIA DA CARTEIRA E BENCHMARKS');
     lines.push(`Data;Carteira (${CUR});Retorno Carteira (%);${market.cashLabel} (${CUR});Retorno ${market.cashLabel} (%);${market.benchmarks.stock.label} (${CUR});${market.benchmarks.fund.label} (${CUR})`);
     res.portfolioTimeSeries.forEach(s => {
-      lines.push(`${s.date};${s.portfolioValue.toFixed(2)};${s.portfolioReturnPct.toFixed(2)};${s.cdiValue.toFixed(2)};${s.cdiReturnPct.toFixed(2)};${s.ibovValue.toFixed(2)};${s.ifixValue.toFixed(2)}`);
+      lines.push(`${s.date};${s.portfolioValue.toFixed(2)};${s.portfolioReturnPct.toFixed(2)};${simMetric(s.cdiValue)};${simMetric(s.cdiReturnPct)};${simMetric(s.ibovValue)};${simMetric(s.ifixValue)}`);
     });
 
     const csvString = '\uFEFF' + lines.join('\n');
     const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = `Backtest-Carteira-B3Screener-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = 'simulacao-' + market.id.toLowerCase() + '-' + res.endDate + '.csv';
     link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 0);
     showToast('Planilha completa exportada com sucesso!');
   }
 
   function downloadSimJson() {
     const res = cachedLastBacktestResult;
     if (!res) { showToast('Nenhum resultado de simulação disponível.'); return; }
-    const jsonString = JSON.stringify(res, null, 2);
+    const blob = new Blob([JSON.stringify(res, null, 2)], { type: 'application/json' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'simulacao-' + market.id.toLowerCase() + '-' + res.endDate + '.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 0);
     showToast('Dados JSON da simulação exportados.');
   }
 

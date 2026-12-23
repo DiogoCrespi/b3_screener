@@ -61,7 +61,7 @@ async function getBestStocks(selicParam = null, dependencies = {}) {
 
         // 2. Get Context (Selic)
         let selic = selicParam;
-        if (!selic) {
+        if (selic === null) {
             const fetchedSelic = await selicFetcher();
             if (fetchedSelic !== null) {
                 selic = fetchedSelic;
@@ -90,7 +90,7 @@ async function getBestStocks(selicParam = null, dependencies = {}) {
 
                 console.log(`📡 Fetching metadata for top ${top50.length} stocks...`);
                 const { getMultipleAssetMetadata } = require('./investidor10');
-                finalMetadataMap = await getMultipleAssetMetadata(top50, 100);
+                finalMetadataMap = await getMultipleAssetMetadata(top50, 100, 'stock');
             }
         }
 
@@ -103,8 +103,8 @@ async function getBestStocks(selicParam = null, dependencies = {}) {
                         ...s,
                         data_com: meta.data_com || null,
                         data_pagamento: meta.data_pagamento || null,
-                        divida_ebitda: meta.divida_ebitda !== undefined ? meta.divida_ebitda : null,
-                        dividends_last_3_years: meta.dividends_last_3_years !== undefined ? meta.dividends_last_3_years : 0
+                        divida_ebitda: meta.divida_ebitda ?? s.divida_ebitda ?? null,
+                        dividends_last_3_years: meta.dividends_last_3_years ?? null
                     };
                     return stockAnalyzer(enriched, selic);
                 }

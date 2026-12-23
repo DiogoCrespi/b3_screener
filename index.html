@@ -2019,7 +2019,7 @@
 
         <div class="dashboard">
             <div class="metric-card">
-                <div class="metric-label">DÓLAR PTAX</div>
+                <div class="metric-label">DÓLAR (USD/BRL)</div>
                 <div class="metric-value" id="dollarVal">---</div>
             </div>
             <div class="metric-card">
@@ -2296,6 +2296,31 @@
             mount.dataset.historyTicker = ticker;
             details.appendChild(mount);
         }
+        function formatMetric(value, decimals = 2, { prefix = '', suffix = '', signed = false } = {}) {
+            if (!Number.isFinite(value)) return 'N/A';
+            const sign = signed && value > 0 ? '+' : '';
+            return `${prefix}${sign}${value.toFixed(decimals)}${suffix}`;
+        }
+
+        function formatPercent(value, decimals = 2, signed = false) {
+            return formatMetric(value, decimals, { suffix: '%', signed });
+        }
+
+        function formatPrice(value) {
+            return value > 0 ? formatMetric(value, 2, { prefix: 'R$ ' }) : 'N/A';
+        }
+
+        function formatPvp(value) {
+            return value === 0 ? 'N/A' : formatMetric(value);
+        }
+
+        function formatMoneyCompact(value) {
+            if (!Number.isFinite(value) || value < 0) return 'N/A';
+            if (value >= 1000000) return formatMetric(value / 1000000, 2, { prefix: 'R$ ', suffix: 'M' });
+            if (value >= 1000) return formatMetric(value / 1000, 0, { prefix: 'R$ ', suffix: 'K' });
+            return formatMetric(value, 2, { prefix: 'R$ ' });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             if (!window.INVEST_DATA) {
                 document.querySelector('.list-container').innerHTML = '<p style="text-align:center">Nenhum dado encontrado (.js). Rode o exportador!</p>';
@@ -2303,14 +2328,6 @@
             }
 
             const data = window.INVEST_DATA;
-
-            // Make FormatLiquidity global BEFORE render functions use it
-            window.formatLiquidity = function (value) {
-                if (!value || value === 0) return 'N/A';
-                if (value >= 1000000) return `R$ ${(value / 1000000).toFixed(2)}M`;
-                if (value >= 1000) return `R$ ${(value / 1000).toFixed(0)}K`;
-                return `R$ ${value.toFixed(2)}`;
-            };
 
             const containerStocks = document.getElementById('stocksGrid');
             const containerFiis = document.getElementById('fiisGrid');
@@ -2326,26 +2343,26 @@
             const selicEl = document.getElementById('selicVal');
             selicEl.textContent = selic ? `${selic.toFixed(2)}%` : '---';
 
-            // Show dynamic DY threshold notice
-            const minDY = selic > 10 ? 4 : 6;
+            const minDY = data.stocks.find(stock => Number.isFinite(stock.yield_threshold))?.yield_threshold
+                ?? Math.max(6, (Number.isFinite(selic) ? selic : 11.75) / 2);
             const selicContext = document.createElement('div');
             selicContext.className = 'last-update';
             selicContext.style.textAlign = 'center';
             selicContext.style.marginTop = '-10px';
             selicContext.style.marginBottom = '15px';
-            selicContext.innerHTML = `Filtro DY Atual: <strong style="color:var(--success)">>${minDY}%</strong> (Selic ${selic > 10 ? 'Alta' : 'Normal'})`;
+            selicContext.textContent = `DY de referência para Bazin: ${formatPercent(minDY)}`;
             document.querySelector('.dashboard').after(selicContext);
 
             // Render Stocks
             const stockContainer = document.getElementById('content-stocks');
 
             window.getTrendArrow = (value, type) => {
-                if (value === undefined || value === null) return '';
+                if (!Number.isFinite(value)) return '';
                 const up = '<span class="arrow-up">↑</span>';
                 const down = '<span class="arrow-down">↓</span>';
                 switch (type) {
                     case 'pl': return value > 0 ? up : down;
-                    case 'pvp': return value <= 1.2 ? up : down;
+                    case 'pvp': return value > 0 && value <= 1.2 ? up : down;
                     case 'roe': return value > 10 ? up : down;
                     case 'liq': return value > 200000 ? up : down;
                     case 'div_patrim': return value < 0.5 ? up : down;
@@ -2633,16 +2650,16 @@
                             </div>
                         </div>
                         <div class="valuation-strip" aria-label="Valuation compacto">
-                            <span>Graham: R$ ${escapeHTML(stock.graham_price.toFixed(2))}</span>
-                            <span>Bazin: R$ ${escapeHTML(stock.bazin_price.toFixed(2))}</span>
+                            <span>Graham: ${formatPrice(stock.graham_price)}</span>
+                            <span>Bazin: ${formatPrice(stock.bazin_price)}</span>
                         </div>
                     </div>
                     <div class="metrics equity-card-metrics">
                         <div class="equity-price-block">
-                            <div class="price">R$ ${escapeHTML(stock.cotacao.toFixed(2))}</div>
+                            <div class="price">${formatPrice(stock.cotacao)}</div>
                             <div class="equity-metric-badges">
-                                <span class="badge ${stock.dividend_yield > 8 ? 'price-badge' : ''}">DY ${escapeHTML(String(stock.dividend_yield))}%</span>
-                                <span class="badge ${stock.p_vp && stock.p_vp <= 1.0 ? 'price-badge' : ''}">P/VP ${escapeHTML(stock.p_vp?.toFixed(1) || 'N/A')}</span>
+                                <span class="badge ${stock.dividend_yield > 8 ? 'price-badge' : ''}">DY ${formatPercent(stock.dividend_yield)}</span>
+                                <span class="badge ${stock.p_vp > 0 && stock.p_vp <= 1.0 ? 'price-badge' : ''}">P/VP ${formatPvp(stock.p_vp)}</span>
                             </div>
                         </div>
                         <div class="score-indicator ${isStar ? 'score-star' : (displayedScore >= 8 ? 'score-good' : displayedScore >= 6 ? 'score-warning' : 'score-danger')}" title="Score geral ponderado; consulte os pilares nos detalhes">
@@ -2657,22 +2674,22 @@
                             <div class="carousel-slide">
                                 <div class="detail-grid">
                                     <div class="detail-box">
-                                        <div class="detail-row"><span class="detail-label">P/L</span><span class="detail-value">${escapeHTML(stock.pl?.toFixed(2) || 'N/A')} ${getTrendArrow(stock.pl, 'pl')}</span></div>
+                                        <div class="detail-row"><span class="detail-label">P/L</span><span class="detail-value">${formatMetric(stock.pl)} ${getTrendArrow(stock.pl, 'pl')}</span></div>
                                     </div>
                                     <div class="detail-box">
-                                        <div class="detail-row"><span class="detail-label">ROE</span><span class="detail-value">${escapeHTML(stock.roe?.toFixed(1) || 'N/A')}% ${getTrendArrow(stock.roe, 'roe')}</span></div>
+                                        <div class="detail-row"><span class="detail-label">ROE</span><span class="detail-value">${formatPercent(stock.roe, 1)} ${getTrendArrow(stock.roe, 'roe')}</span></div>
                                     </div>
                                     <div class="detail-box">
-                                        <div class="detail-row"><span class="detail-label">Graham Price</span><span class="detail-value">R$ ${escapeHTML(stock.graham_price?.toFixed(2) || 'N/A')}</span></div>
+                                        <div class="detail-row"><span class="detail-label">Graham Price</span><span class="detail-value">${formatPrice(stock.graham_price)}</span></div>
                                     </div>
                                     <div class="detail-box">
-                                        <div class="detail-row"><span class="detail-label">Bazin Price</span><span class="detail-value">R$ ${escapeHTML(stock.bazin_price?.toFixed(2) || 'N/A')}</span></div>
+                                        <div class="detail-row"><span class="detail-label">Bazin Price</span><span class="detail-value">${formatPrice(stock.bazin_price)}</span></div>
                                     </div>
                                     <div class="detail-box">
-                                        <div class="detail-row"><span class="detail-label">Upside Graham</span><span class="detail-value" style="color:${stock.upside > 20 ? 'var(--success)' : ''}">+${escapeHTML(stock.upside.toFixed(0))}%</span></div>
+                                        <div class="detail-row"><span class="detail-label">Upside Graham</span><span class="detail-value" style="color:${stock.upside > 20 ? 'var(--success)' : ''}">${stock.graham_price > 0 ? formatPercent(stock.upside, 2, true) : 'N/A'}</span></div>
                                     </div>
                                     <div class="detail-box">
-                                        <div class="detail-row"><span class="detail-label">PSR</span><span class="detail-value">${escapeHTML(stock.psr?.toFixed(2) || 'N/A')}</span></div>
+                                        <div class="detail-row"><span class="detail-label">PSR</span><span class="detail-value">${formatMetric(stock.psr)}</span></div>
                                     </div>
                                 </div>
 
@@ -2686,9 +2703,9 @@
                                 </div>
 
                                 <div class="detail-grid" style="grid-template-columns: 1fr 1fr 1fr; gap:8px;">
-                                    <div class="detail-box"><div class="detail-row"><span class="detail-label">PEG</span><span class="detail-value">${escapeHTML((stock.peg_ratio && stock.peg_ratio < 50) ? stock.peg_ratio.toFixed(2) : 'N/A')}</span></div></div>
-                                    <div class="detail-box"><div class="detail-row"><span class="detail-label">ROIC</span><span class="detail-value">${escapeHTML(stock.roic?.toFixed(1) || 'N/A')}%</span></div></div>
-                                    <div class="detail-box"><div class="detail-row"><span class="detail-label">Payout</span><span class="detail-value">${escapeHTML(stock.payout ? stock.payout.toFixed(0) + '%' : 'N/A')}</span></div></div>
+                                    <div class="detail-box"><div class="detail-row"><span class="detail-label">P/L ÷ CAGR Receita</span><span class="detail-value">${stock.peg_ratio > 0 && stock.peg_ratio !== 999 ? formatMetric(stock.peg_ratio) : 'N/A'}</span></div></div>
+                                    <div class="detail-box"><div class="detail-row"><span class="detail-label">ROIC</span><span class="detail-value">${formatPercent(stock.roic, 1)}</span></div></div>
+                                    <div class="detail-box"><div class="detail-row"><span class="detail-label">Payout</span><span class="detail-value">${formatPercent(stock.payout, 0)}</span></div></div>
                                 </div>
                                 <div class="detail-grid" style="grid-template-columns: repeat(4, 1fr); gap:8px; margin-top:8px;">
                                     <div class="detail-box"><div class="detail-row"><span class="detail-label">Qualidade</span><span class="detail-value">${escapeHTML(String(stock.pillars?.quality ?? 'N/A'))}/10</span></div></div>
@@ -2716,22 +2733,22 @@
                                 <h4 style="margin: 0 0 10px 0; font-size: 0.9rem; color: var(--text-muted); text-align: center;">Indicadores Adicionais</h4>
                                 <div class="detail-grid">
                                     <div class="detail-box">
-                                        <div class="detail-row"><span class="detail-label">P/VP</span><span class="detail-value">${escapeHTML(stock.p_vp?.toFixed(2) || 'N/A')} ${getTrendArrow(stock.p_vp, 'pvp')}</span></div>
+                                        <div class="detail-row"><span class="detail-label">P/VP</span><span class="detail-value">${formatPvp(stock.p_vp)} ${getTrendArrow(stock.p_vp, 'pvp')}</span></div>
                                     </div>
                                     <div class="detail-box">
-                                        <div class="detail-row"><span class="detail-label">EV/EBIT</span><span class="detail-value">${escapeHTML(stock.ev_ebit?.toFixed(2) || 'N/A')}</span></div>
+                                        <div class="detail-row"><span class="detail-label">EV/EBIT</span><span class="detail-value">${formatMetric(stock.ev_ebit)}</span></div>
                                     </div>
                                     <div class="detail-box">
-                                        <div class="detail-row"><span class="detail-label">M. Líquida</span><span class="detail-value">${escapeHTML(stock.mrg_liq?.toFixed(1) || 'N/A')}% ${getTrendArrow(stock.mrg_liq, 'mrg_liq')}</span></div>
+                                        <div class="detail-row"><span class="detail-label">M. Líquida</span><span class="detail-value">${formatPercent(stock.mrg_liq, 1)} ${getTrendArrow(stock.mrg_liq, 'mrg_liq')}</span></div>
                                     </div>
                                     <div class="detail-box">
-                                        <div class="detail-row"><span class="detail-label">Liquidez (2m)</span><span class="detail-value">${stock.liq_2meses ? escapeHTML(window.formatLiquidity(stock.liq_2meses)) : 'N/A'} ${getTrendArrow(stock.liq_2meses, 'liq_2meses')}</span></div>
+                                        <div class="detail-row"><span class="detail-label">Liquidez (2m)</span><span class="detail-value">${formatMoneyCompact(stock.liq_2meses)} ${getTrendArrow(stock.liq_2meses, 'liq_2meses')}</span></div>
                                     </div>
                                     <div class="detail-box">
-                                        <div class="detail-row"><span class="detail-label">Dív/Patrim</span><span class="detail-value">${escapeHTML(stock.div_br_patrim?.toFixed(2) || 'N/A')} ${getTrendArrow(stock.div_br_patrim, 'div_br_patrim')}</span></div>
+                                        <div class="detail-row"><span class="detail-label">Dív/Patrim</span><span class="detail-value">${formatMetric(stock.div_br_patrim)} ${getTrendArrow(stock.div_br_patrim, 'div_br_patrim')}</span></div>
                                     </div>
                                     <div class="detail-box">
-                                        <div class="detail-row"><span class="detail-label">Cresc. 5a</span><span class="detail-value">${escapeHTML(stock.cresc_5a?.toFixed(2) || 'N/A')}% ${getTrendArrow(stock.cresc_5a, 'cresc_5a')}</span></div>
+                                        <div class="detail-row"><span class="detail-label">Cresc. 5a</span><span class="detail-value">${formatPercent(stock.cresc_5a, 2)} ${getTrendArrow(stock.cresc_5a, 'cresc_5a')}</span></div>
                                     </div>
                                 </div>
                             </div>
@@ -2853,6 +2870,7 @@
                     card.dataset.type = type;
                     card.dataset.strategies = fii.strategies ? fii.strategies.join(',') : '';
 
+                    const pvp = fii.p_vp ?? fii.pvp;
                     const scoreColor = fii.score >= 8 ? '#04d361' : (fii.score >= 6 ? '#fba94c' : '#f75a68');
 
                     let typeBadge = '';
@@ -2883,10 +2901,10 @@
                     </div>
                     <div class="metrics" style="display:flex; align-items:center; gap:12px;">
                         <div style="text-align:right">
-                            <div class="price">R$ ${escapeHTML(fii.price.toFixed(2))}</div>
+                            <div class="price">${formatPrice(fii.price)}</div>
                             <div style="display:flex; gap:4px; justify-content:flex-end; margin-top:4px;">
-                                <span class="badge ${fii.dy > 8 ? 'price-badge' : ''}">DY ${escapeHTML(String(fii.dy))}%</span>
-                                <span class="badge ${(fii.p_vp || fii.pvp || 0) > 0 && (fii.p_vp || fii.pvp || 0) <= 1.0 ? 'price-badge' : ''}">P/VP ${escapeHTML((fii.p_vp || fii.pvp || 0).toFixed(2))}</span>
+                                <span class="badge ${fii.dy > 8 ? 'price-badge' : ''}">DY ${formatPercent(fii.dy)}</span>
+                                <span class="badge ${pvp > 0 && pvp <= 1.0 ? 'price-badge' : ''}">P/VP ${formatPvp(pvp)}</span>
                             </div>
                         </div>
                         <div class="score-indicator ${fii.score >= 8 ? 'score-good' : (fii.score >= 6 ? 'score-warning' : 'score-danger')}">
@@ -2909,22 +2927,22 @@
                             <div class="detail-row"><span class="detail-label">Segurança</span><span class="detail-value">${escapeHTML(String(fii.pillars?.safety ?? 'N/A'))}/10</span></div>
                         </div>
                         <div class="detail-box">
-                            <div class="detail-row"><span class="detail-label">FFO Yield</span><span class="detail-value">${escapeHTML(String(fii.ffo_yield || 'N/A'))}% ${getTrendArrow(fii.ffo_yield, 'roe')}</span></div>
+                            <div class="detail-row"><span class="detail-label">FFO Yield</span><span class="detail-value">${formatPercent(fii.ffo_yield)} ${getTrendArrow(fii.ffo_yield, 'roe')}</span></div>
                         </div>
                         <div class="detail-box">
-                            <div class="detail-row"><span class="detail-label">Cap Rate</span><span class="detail-value">${escapeHTML(String(fii.cap_rate || 'N/A'))}% ${getTrendArrow(fii.cap_rate, 'roe')}</span></div>
+                            <div class="detail-row"><span class="detail-label">Cap Rate</span><span class="detail-value">${formatPercent(fii.cap_rate)} ${getTrendArrow(fii.cap_rate, 'roe')}</span></div>
                         </div>
                         <div class="detail-box">
-                            <div class="detail-row"><span class="detail-label">Vacância</span><span class="detail-value">${escapeHTML(String(fii.vacancy))}% ${getTrendArrow(fii.vacancy, 'vacancy')}</span></div>
+                            <div class="detail-row"><span class="detail-label">Vacância</span><span class="detail-value">${formatPercent(fii.vacancy, 1)} ${getTrendArrow(fii.vacancy, 'vacancy')}</span></div>
                         </div>
                         <div class="detail-box">
                             <div class="detail-row"><span class="detail-label">Imóveis</span><span class="detail-value">${escapeHTML(String(fii.num_properties || 'N/A'))} ${getTrendArrow(fii.num_properties, 'cresc')}</span></div>
                         </div>
                         <div class="detail-box">
-                            <div class="detail-row"><span class="detail-label">Liquidez Diária</span><span class="detail-value">R$ ${escapeHTML((fii.liquidity / 1000).toFixed(0))}k ${getTrendArrow(fii.liquidity, 'liq-fii')}</span></div>
+                            <div class="detail-row"><span class="detail-label">Liquidez Diária</span><span class="detail-value">${formatMoneyCompact(fii.liquidity)} ${getTrendArrow(fii.liquidity, 'liq-fii')}</span></div>
                         </div>
                         <div class="detail-box">
-                            <div class="detail-row"><span class="detail-label">V. Mercado</span><span class="detail-value">R$ ${escapeHTML((fii.market_cap / 1000000).toFixed(0))}M ${getTrendArrow(fii.market_cap, 'mkt-cap')}</span></div>
+                            <div class="detail-row"><span class="detail-label">V. Mercado</span><span class="detail-value">${formatMoneyCompact(fii.market_cap)} ${getTrendArrow(fii.market_cap, 'mkt-cap')}</span></div>
                         </div>
                     </div>
                     
@@ -3023,7 +3041,7 @@
                     </div>
                     <div class="metrics">
                         <div class="price">${escapeHTML(bond.rate)}</div>
-                        <div style="font-size:0.8rem; color:var(--text-muted)">Min: ${escapeHTML(bond.minInvest)}</div>
+                        <div style="font-size:0.8rem; color:var(--text-muted)">${typeof bond.minInvest === 'string' && bond.minInvest.trim().startsWith('R$') ? 'Mínimo: ' + escapeHTML(bond.minInvest) : 'Preço unitário: ' + escapeHTML(bond.price ?? 'N/D')}</div>
                     </div>
                 `;
                     fixedContainer.appendChild(card);
@@ -3094,9 +3112,9 @@
                     </div>
                     <div class="metrics" style="display:flex; align-items:center; gap:12px;">
                         <div style="text-align:right">
-                            <div class="price">R$ ${escapeHTML(etf.price.toFixed(2))}</div>
+                            <div class="price">${formatPrice(etf.price)}</div>
                             <div style="display:flex; gap:4px; justify-content:flex-end; margin-top:4px;">
-                                <span class="badge ${etf.dy > 0 ? 'price-badge' : ''}">DY ${etf.dy > 0 ? escapeHTML(etf.dy.toFixed(2)) + '%' : 'N/A'}</span>
+                                <span class="badge ${etf.dy > 0 ? 'price-badge' : ''}">DY ${formatPercent(etf.dy)}</span>
                             </div>
                         </div>
                     </div>
@@ -3104,16 +3122,16 @@
                 <div class="card-details">
                     <div class="detail-grid">
                         <div class="detail-box">
-                            <div class="detail-row"><span class="detail-label">Liq. Diária</span><span class="detail-value">R$ ${escapeHTML((etf.liquidity / 1000000).toFixed(1))}M</span></div>
+                            <div class="detail-row"><span class="detail-label">Liq. Diária</span><span class="detail-value">${formatMoneyCompact(etf.liquidity)}</span></div>
                         </div>
                         <div class="detail-box">
-                            <div class="detail-row"><span class="detail-label">Var. 12m</span><span class="detail-value" style="color:${etf.variation_12m >= 0 ? 'var(--success)' : 'var(--danger)'}">${escapeHTML(etf.variation_12m.toFixed(2))}%</span></div>
+                            <div class="detail-row"><span class="detail-label">Var. 12m</span><span class="detail-value" style="color:${Number.isFinite(etf.variation_12m) ? (etf.variation_12m >= 0 ? 'var(--success)' : 'var(--danger)') : ''}">${formatPercent(etf.variation_12m)}</span></div>
                         </div>
                         <div class="detail-box">
-                            <div class="detail-row"><span class="detail-label">Min 52s</span><span class="detail-value">R$ ${escapeHTML(etf.low_52w.toFixed(2))}</span></div>
+                            <div class="detail-row"><span class="detail-label">Min 52s</span><span class="detail-value">${formatPrice(etf.low_52w)}</span></div>
                         </div>
                         <div class="detail-box">
-                            <div class="detail-row"><span class="detail-label">Max 52s</span><span class="detail-value">R$ ${escapeHTML(etf.high_52w.toFixed(2))}</span></div>
+                            <div class="detail-row"><span class="detail-label">Max 52s</span><span class="detail-value">${formatPrice(etf.high_52w)}</span></div>
                         </div>
                     </div>
                     <div id="chart-${escapeHTML(etf.ticker)}" class="chart-container"></div>
@@ -3220,6 +3238,23 @@
             };
         }
 
+        function getSnowballMetrics(fii) {
+            const { price, dy } = fii;
+            const pvp = fii.p_vp ?? fii.pvp;
+            const annualDividend = Number.isFinite(price) && price > 0 && Number.isFinite(dy) && dy >= 0
+                ? price * dy / 100 : null;
+            const monthlyDiv = annualDividend === null ? null : annualDividend / 12;
+            const magicNumber = monthlyDiv > 0 ? fii.magicNumber || Math.ceil(1200 / dy) : null;
+            const totalInvest = magicNumber === null ? null : magicNumber * price;
+            const totalMonthly = magicNumber === null ? null : magicNumber * monthlyDiv;
+            const bookValue = pvp > 0 && price > 0 ? price / pvp : null;
+            const bazin = annualDividend > 0 ? annualDividend / 0.06 : null;
+            const snowballText = magicNumber !== null
+                ? `Com <strong style="color:var(--success)">${escapeHTML(String(magicNumber))} cotas</strong>, a renda média mensal estimada cobre 1 cota`
+                : dy === 0 ? 'DY dos últimos 12 meses de 0%' : 'Estimativa de reinvestimento indisponível';
+            return { pvp, monthlyDiv, totalInvest, totalMonthly, bookValue, bazin, snowballText };
+        }
+
         function renderSnowballItems(fiis, strategy, container) {
             // Render Top 10 when 'Ver Todos' is active
             if (strategy === 'ALL') {
@@ -3240,21 +3275,7 @@
                     container.appendChild(header);
 
                     top10.forEach((fii, index) => {
-                        // Safety checks for dy and price to avoid division by zero
-                        const dy = fii.dy || 0;
-                        const price = fii.price || 0;
-
-                        const monthlyDiv = (price * (dy / 100)) / 12;
-                        const magicNumber = fii.magicNumber || (monthlyDiv > 0 ? Math.ceil(price / monthlyDiv) : 0);
-                        const totalInvest = magicNumber * price;
-                        const totalMonthly = magicNumber * monthlyDiv;
-
-                        const formatLiquidity = (value) => {
-                            if (!value || value === 0) return 'N/A';
-                            if (value >= 1000000) return `R$ ${(value / 1000000).toFixed(2)}M`;
-                            if (value >= 1000) return `R$ ${(value / 1000).toFixed(0)}K`;
-                            return `R$ ${value.toFixed(2)}`;
-                        };
+                        const { pvp, monthlyDiv, totalInvest, totalMonthly, bookValue, bazin, snowballText } = getSnowballMetrics(fii);
 
                         const card = document.createElement('div');
                         card.className = 'stock-card snowball-card';
@@ -3265,10 +3286,6 @@
                         // Highlight AGRO/INFRA
                         if (fii.type === 'AGRO') card.style.borderRight = '4px solid #fba94c';
                         if (fii.type === 'INFRA') card.style.borderRight = '4px solid #00d4ff';
-
-                        const snowballText = dy > 0
-                            ? `Com <strong style="color:var(--success)">${escapeHTML(String(magicNumber))} cotas</strong>, O FII paga +1 cota`
-                            : `<strong style="color:var(--danger)">⚠️ Sem distribuição atual</strong>`;
 
                         card.innerHTML = `
                             <div class="card-main">
@@ -3287,14 +3304,14 @@
                                         ${fii.type === 'INFRA' ? '<span class="badge" style="background:#00d4ff; color:black">⚡ INFRA</span>' : ''}
                                     </h3>
                                     <span style="font-size:0.75rem; color:var(--text-muted)">${snowballText}</span>
-                                    ${(fii.p_vp && fii.p_vp > 0 && dy > 0) ? `<span style="font-size:0.8rem; color:var(--text-muted)">VP: R$ ${escapeHTML((fii.price / fii.p_vp).toFixed(2))} | Bazin: R$ ${escapeHTML(((fii.dy / 100 * fii.price) / 0.06).toFixed(2))}</span>` : (fii.p_vp && fii.p_vp > 0 ? `<span style="font-size:0.8rem; color:var(--text-muted)">VP: R$ ${escapeHTML((fii.price / fii.p_vp).toFixed(2))} | Bazin: N/A</span>` : '')}
+                                    ${(bookValue !== null || bazin !== null) ? `<span style="font-size:0.8rem; color:var(--text-muted)">VP: ${formatPrice(bookValue)} | Bazin (DY 6%): ${formatPrice(bazin)}</span>` : ''}
                                 </div>
                                 <div class="metrics" style="display:flex; align-items:center; gap:12px;">
                                     <div style="text-align:right">
-                                        <div class="price">R$ ${escapeHTML(fii.price.toFixed(2))}</div>
+                                        <div class="price">${formatPrice(fii.price)}</div>
                                         <div style="display:flex; gap:4px; justify-content:flex-end; margin-top:4px;">
-                                            <span class="badge ${fii.dy > 8 ? 'price-badge' : ''}">DY ${escapeHTML(String(fii.dy))}%</span>
-                                            <span class="badge">~R$ ${escapeHTML(monthlyDiv.toFixed(2))} /cota</span>
+                                            <span class="badge ${fii.dy > 8 ? 'price-badge' : ''}">DY ${formatPercent(fii.dy)}</span>
+                                            <span class="badge">${formatMetric(monthlyDiv, 2, { prefix: '~R$ ', suffix: ' /cota' })}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -3306,28 +3323,28 @@
                                         <div class="carousel-slide">
                                             <div class="detail-grid">
                                                 <div class="detail-box">
-                                                    <div class="detail-row"><span class="detail-label">Invest. Total (Meta)</span><span class="detail-value" style="color:var(--warning)">R$ ${escapeHTML(totalInvest.toLocaleString('pt-BR', { minimumFractionDigits: 2 }))}</span></div>
+                                                    <div class="detail-row"><span class="detail-label">Invest. Total (Meta)</span><span class="detail-value" style="color:var(--warning)">${formatPrice(totalInvest)}</span></div>
                                                 </div>
                                                 <div class="detail-box">
-                                                    <div class="detail-row"><span class="detail-label">Renda Anual (Meta)</span><span class="detail-value">R$ ${escapeHTML((totalMonthly * 12).toLocaleString('pt-BR', { minimumFractionDigits: 2 }))}</span></div>
+                                                    <div class="detail-row"><span class="detail-label">Renda Anual (Meta)</span><span class="detail-value">${totalMonthly === null ? 'N/A' : formatPrice(totalMonthly * 12)}</span></div>
                                                 </div>
                                                 <div class="detail-box">
-                                                    <div class="detail-row"><span class="detail-label">Renda Mensal (Meta)</span><span class="detail-value" style="color:var(--success)">R$ ${escapeHTML(totalMonthly.toLocaleString('pt-BR', { minimumFractionDigits: 2 }))}</span></div>
+                                                    <div class="detail-row"><span class="detail-label">Renda Mensal (Meta)</span><span class="detail-value" style="color:var(--success)">${formatPrice(totalMonthly)}</span></div>
                                                 </div>
                                                 <div class="detail-box">
-                                                    <div class="detail-row"><span class="detail-label">Último Rendimento</span><span class="detail-value" style="color:var(--success)">${fii.last_dividend ? `R$ ${escapeHTML(fii.last_dividend.toFixed(2))}` : 'N/A'}</span></div>
+                                                    <div class="detail-row"><span class="detail-label">Último Rendimento</span><span class="detail-value" style="color:var(--success)">${formatPrice(fii.last_dividend)}</span></div>
                                                 </div>
                                                 <div class="detail-box">
-                                                    <div class="detail-row"><span class="detail-label">Liq. Diária</span><span class="detail-value" style="color:var(--accent)">${escapeHTML(window.formatLiquidity(fii.liquidity))}</span></div>
+                                                    <div class="detail-row"><span class="detail-label">Liq. Diária</span><span class="detail-value" style="color:var(--accent)">${formatMoneyCompact(fii.liquidity)}</span></div>
                                                 </div>
                                                 <div class="detail-box">
-                                                    <div class="detail-row"><span class="detail-label">P/VP</span><span class="detail-value" style="color:${(fii.p_vp || fii.pvp || 0) > 0 && (fii.p_vp || fii.pvp || 0) <= 1.0 ? 'var(--success)' : ''}">${escapeHTML((fii.p_vp || fii.pvp || 0).toFixed(2))}</span></div>
+                                                    <div class="detail-row"><span class="detail-label">P/VP</span><span class="detail-value" style="color:${pvp > 0 && pvp <= 1.0 ? 'var(--success)' : ''}">${formatPvp(pvp)}</span></div>
                                                 </div>
-                                                ${fii.ffo_yield ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">FFO Yield</span><span class="detail-value" style="color:var(--success)">${fii.ffo_yield.toFixed(2)}% ${getTrendArrow(fii.ffo_yield, 'liq')}</span></div></div>` : ''}
-                                                ${fii.cap_rate ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">Cap Rate</span><span class="detail-value">${fii.cap_rate.toFixed(2)}%</span></div></div>` : ''}
-                                                ${fii.vacancy != null ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">Vacância</span><span class="detail-value" style="color:${fii.vacancy < 10 ? 'var(--success)' : 'var(--warning)'}">${fii.vacancy.toFixed(1)}% ${getTrendArrow(fii.vacancy, 'vacancy')}</span></div></div>` : ''}
+                                                ${Number.isFinite(fii.ffo_yield) ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">FFO Yield</span><span class="detail-value" style="color:var(--success)">${formatPercent(fii.ffo_yield, 2)} ${getTrendArrow(fii.ffo_yield, 'liq')}</span></div></div>` : ''}
+                                                ${Number.isFinite(fii.cap_rate) ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">Cap Rate</span><span class="detail-value">${formatPercent(fii.cap_rate, 2)}</span></div></div>` : ''}
+                                                ${Number.isFinite(fii.vacancy) ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">Vacância</span><span class="detail-value" style="color:${fii.vacancy < 10 ? 'var(--success)' : 'var(--warning)'}">${formatPercent(fii.vacancy, 1)} ${getTrendArrow(fii.vacancy, 'vacancy')}</span></div></div>` : ''}
                                                 ${fii.num_properties ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">Imóveis</span><span class="detail-value">${fii.num_properties}</span></div></div>` : ''}
-                                                ${fii.market_cap ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">V. Mercado</span><span class="detail-value">${escapeHTML(window.formatLiquidity(fii.market_cap))}</span></div></div>` : ''}
+                                                ${fii.market_cap ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">V. Mercado</span><span class="detail-value">${formatMoneyCompact(fii.market_cap)}</span></div></div>` : ''}
                                             </div>
 
                                             <div class="detail-row" style="flex-direction:row; justify-content:space-between; margin-bottom:8px;">
@@ -3438,22 +3455,7 @@
                 container.appendChild(header);
 
                 filtered.forEach(fii => {
-                    // Safety checks for dy and price to avoid division by zero
-                    const dy = fii.dy || 0;
-                    const price = fii.price || 0;
-
-                    const monthlyDiv = (price * (dy / 100)) / 12;
-                    const magicNumber = fii.magicNumber || (monthlyDiv > 0 ? Math.ceil(price / monthlyDiv) : 0);
-                    const totalInvest = magicNumber * price;
-                    const totalMonthly = magicNumber * monthlyDiv;
-
-                    // Format liquidity
-                    const formatLiquidity = (value) => {
-                        if (!value || value === 0) return 'N/A';
-                        if (value >= 1000000) return `R$ ${(value / 1000000).toFixed(2)}M`;
-                        if (value >= 1000) return `R$ ${(value / 1000).toFixed(0)}K`;
-                        return `R$ ${value.toFixed(2)}`;
-                    };
+                    const { pvp, monthlyDiv, totalInvest, totalMonthly, bookValue, bazin, snowballText } = getSnowballMetrics(fii);
 
                     const card = document.createElement('div');
                     card.className = 'stock-card snowball-card';
@@ -3463,10 +3465,6 @@
                     // Highlight AGRO/INFRA
                     if (fii.type === 'AGRO') card.style.borderRight = '4px solid #fba94c'; // Orange for Agro
                     if (fii.type === 'INFRA') card.style.borderRight = '4px solid #00d4ff'; // Blue for Infra
-
-                    const snowballText = dy > 0
-                        ? `Com <strong style="color:var(--success)">${escapeHTML(String(magicNumber))} cotas</strong>, o dividendo paga +1 cota`
-                        : `<strong style="color:var(--danger)">⚠️ Sem distribuição atual</strong>`;
 
                     card.innerHTML = `
                         <div class="card-main">
@@ -3484,14 +3482,14 @@
                                     ${fii.type === 'INFRA' ? '<span class="badge" style="background:#00d4ff; color:black">⚡ Infra</span>' : ''}
                                 </h3>
                                 <span style="font-size:0.75rem; color:var(--text-muted)">${snowballText}</span>
-                                ${(fii.p_vp && fii.p_vp > 0 && dy > 0) ? `<span style="font-size:0.8rem; color:var(--text-muted)">VP: R$ ${escapeHTML((fii.price / fii.p_vp).toFixed(2))} | Bazin: R$ ${escapeHTML(((fii.dy / 100 * fii.price) / 0.06).toFixed(2))}</span>` : (fii.p_vp && fii.p_vp > 0 ? `<span style="font-size:0.8rem; color:var(--text-muted)">VP: R$ ${escapeHTML((fii.price / fii.p_vp).toFixed(2))} | Bazin: N/A</span>` : '')}
+                                ${(bookValue !== null || bazin !== null) ? `<span style="font-size:0.8rem; color:var(--text-muted)">VP: ${formatPrice(bookValue)} | Bazin (DY 6%): ${formatPrice(bazin)}</span>` : ''}
                             </div>
                             <div class="metrics" style="display:flex; align-items:center; gap:12px;">
                                 <div style="text-align:right">
-                                    <div class="price">R$ ${escapeHTML(fii.price.toFixed(2))}</div>
+                                    <div class="price">${formatPrice(fii.price)}</div>
                                     <div style="display:flex; gap:4px; justify-content:flex-end; margin-top:4px;">
-                                        <span class="badge ${fii.dy > 8 ? 'price-badge' : ''}">DY ${escapeHTML(String(fii.dy))}%</span>
-                                        <span class="badge">~R$ ${escapeHTML(monthlyDiv.toFixed(2))} /cota</span>
+                                        <span class="badge ${fii.dy > 8 ? 'price-badge' : ''}">DY ${formatPercent(fii.dy)}</span>
+                                        <span class="badge">${formatMetric(monthlyDiv, 2, { prefix: '~R$ ', suffix: ' /cota' })}</span>
                                     </div>
                                 </div>
                             </div>
@@ -3503,28 +3501,28 @@
                                     <div class="carousel-slide">
                                         <div class="detail-grid">
                                             <div class="detail-box">
-                                                <div class="detail-row"><span class="detail-label">Invest. Total (Meta)</span><span class="detail-value" style="color:var(--warning)">R$ ${escapeHTML(totalInvest.toLocaleString('pt-BR', { minimumFractionDigits: 2 }))}</span></div>
+                                                <div class="detail-row"><span class="detail-label">Invest. Total (Meta)</span><span class="detail-value" style="color:var(--warning)">${formatPrice(totalInvest)}</span></div>
                                             </div>
                                             <div class="detail-box">
-                                                <div class="detail-row"><span class="detail-label">Renda Anual (Meta)</span><span class="detail-value">R$ ${escapeHTML((totalMonthly * 12).toLocaleString('pt-BR', { minimumFractionDigits: 2 }))}</span></div>
+                                                <div class="detail-row"><span class="detail-label">Renda Anual (Meta)</span><span class="detail-value">${totalMonthly === null ? 'N/A' : formatPrice(totalMonthly * 12)}</span></div>
                                             </div>
                                             <div class="detail-box">
-                                                <div class="detail-row"><span class="detail-label">Renda Mensal (Meta)</span><span class="detail-value" style="color:var(--success)">R$ ${escapeHTML(totalMonthly.toLocaleString('pt-BR', { minimumFractionDigits: 2 }))}</span></div>
+                                                <div class="detail-row"><span class="detail-label">Renda Mensal (Meta)</span><span class="detail-value" style="color:var(--success)">${formatPrice(totalMonthly)}</span></div>
                                             </div>
                                             <div class="detail-box">
-                                                <div class="detail-row"><span class="detail-label">Último Rendimento</span><span class="detail-value" style="color:var(--success)">${fii.last_dividend ? `R$ ${escapeHTML(fii.last_dividend.toFixed(2))}` : 'N/A'}</span></div>
+                                                <div class="detail-row"><span class="detail-label">Último Rendimento</span><span class="detail-value" style="color:var(--success)">${formatPrice(fii.last_dividend)}</span></div>
                                             </div>
                                             <div class="detail-box">
-                                                <div class="detail-row"><span class="detail-label">Liq. Diária</span><span class="detail-value" style="color:var(--accent)">${escapeHTML(window.formatLiquidity(fii.liquidity))}</span></div>
+                                                <div class="detail-row"><span class="detail-label">Liq. Diária</span><span class="detail-value" style="color:var(--accent)">${formatMoneyCompact(fii.liquidity)}</span></div>
                                             </div>
                                             <div class="detail-box">
-                                                <div class="detail-row"><span class="detail-label">P/VP</span><span class="detail-value" style="color:${(fii.p_vp || fii.pvp || 0) > 0 && (fii.p_vp || fii.pvp || 0) <= 1.0 ? 'var(--success)' : ''}">${escapeHTML((fii.p_vp || fii.pvp || 0).toFixed(2))}</span></div>
+                                                <div class="detail-row"><span class="detail-label">P/VP</span><span class="detail-value" style="color:${pvp > 0 && pvp <= 1.0 ? 'var(--success)' : ''}">${formatPvp(pvp)}</span></div>
                                             </div>
-                                            ${fii.ffo_yield ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">FFO Yield</span><span class="detail-value" style="color:var(--success)">${fii.ffo_yield.toFixed(2)}% ${getTrendArrow(fii.ffo_yield, 'liq')}</span></div></div>` : ''}
-                                            ${fii.cap_rate ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">Cap Rate</span><span class="detail-value">${fii.cap_rate.toFixed(2)}%</span></div></div>` : ''}
-                                            ${fii.vacancy != null ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">Vacância</span><span class="detail-value" style="color:${fii.vacancy < 10 ? 'var(--success)' : 'var(--warning)'}">${fii.vacancy.toFixed(1)}% ${getTrendArrow(fii.vacancy, 'vacancy')}</span></div></div>` : ''}
+                                            ${Number.isFinite(fii.ffo_yield) ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">FFO Yield</span><span class="detail-value" style="color:var(--success)">${formatPercent(fii.ffo_yield, 2)} ${getTrendArrow(fii.ffo_yield, 'liq')}</span></div></div>` : ''}
+                                            ${Number.isFinite(fii.cap_rate) ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">Cap Rate</span><span class="detail-value">${formatPercent(fii.cap_rate, 2)}</span></div></div>` : ''}
+                                            ${Number.isFinite(fii.vacancy) ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">Vacância</span><span class="detail-value" style="color:${fii.vacancy < 10 ? 'var(--success)' : 'var(--warning)'}">${formatPercent(fii.vacancy, 1)} ${getTrendArrow(fii.vacancy, 'vacancy')}</span></div></div>` : ''}
                                             ${fii.num_properties ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">Imóveis</span><span class="detail-value">${fii.num_properties}</span></div></div>` : ''}
-                                            ${fii.market_cap ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">V. Mercado</span><span class="detail-value">${escapeHTML(window.formatLiquidity(fii.market_cap))}</span></div></div>` : ''}
+                                            ${fii.market_cap ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">V. Mercado</span><span class="detail-value">${formatMoneyCompact(fii.market_cap)}</span></div></div>` : ''}
                                         </div>
                                         
                                         <div class="detail-row" style="flex-direction:row; justify-content:space-between; margin-bottom:8px;">

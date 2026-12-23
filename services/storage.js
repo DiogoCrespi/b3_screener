@@ -30,8 +30,10 @@ function saveHistory(results, type = 'combined', economy = null) {
 
         fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
         console.log(`💾 History saved to: ${filename}`);
+        return true;
     } catch (error) {
         console.error('❌ Error saving history:', error.message);
+        return false;
     }
 }
 

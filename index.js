@@ -1,72 +1,18 @@
-const Screener = require('./Screener');
-const { getDollarRate, getSelicRate } = require('./services/economy');
-const { getETFs } = require('./services/etfs');
-const { getPrivateBenchmarks } = require('./services/fixed_income');
-const fs = require('fs');
+const { exportData } = require('./export_data');
+
+const formatMetric = (value, digits, suffix = '') =>
+    Number.isFinite(value) ? value.toFixed(digits) + suffix : 'N/A';
+const formatLiquidity = value => Number.isFinite(value) ? value.toLocaleString('pt-BR') : 'N/A';
 
 async function main() {
     console.log('--- B3 SCREENER DASHBOARD (New Architecture) ---\n');
     console.log('Fetching data... please wait.');
 
-    // 1. Fetch Economy Data in Parallel
-    const [dollar, selic, etfs, privateBenchmarks] = await Promise.all([
-        getDollarRate(),
-        getSelicRate(),
-        getETFs(),
-        getPrivateBenchmarks()
-    ]);
-
-    // 2. Run Screeners using Fluent Interface
-
-    // Stocks
-    console.log('\n--> Running Stock Screener...');
-    const stockScreener = new Screener()
-        .assetType('stock')
-        .minLiquidity(100000) // Base liquidity filter
-        .setEconomy(dollar, selic)
-        .save(true); // Persist results
-
-    const stocks = await stockScreener.run();
-
-    // FIIs
-    console.log('\n--> Running FII Screener...');
-    const fiiScreener = new Screener()
-        .assetType('fii')
-        .minLiquidity(200000) // FII base liquidity
-        .setEconomy(dollar, selic)
-        .save(true); // Persist results
-
-    const fiis = await fiiScreener.run();
-
-
-    // 3. Display Dashboard
+    const { economy: { dollar, selic }, stocks, fiis, etfs } = await exportData();
 
     console.log('================================================================================');
     console.log(` 🇧🇷 B3 DASHBOARD | 💵 USD: R$ ${dollar?.toFixed(2) || 'N/A'} | 📈 SELIC: ${selic || 'N/A'}% `);
     console.log('================================================================================\n');
-
-    // --- EXPORT TO DATA.JS FOR FRONTEND ---
-    try {
-        const investData = {
-            updatedAt: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
-            economy: { dollar, selic },
-            stocks: stocks,
-            fiis: fiis,
-            etfs: etfs,
-            fixedIncome: { private: privateBenchmarks }
-        };
-
-        if (stocks.length === 0 && fiis.length === 0) {
-            console.error('❌ CRITICAL: No data fetched (0 stocks, 0 FIIs). Aborting save to prevent overwriting with empty data.');
-            process.exit(1);
-        }
-
-        const fileContent = `window.INVEST_DATA = ${JSON.stringify(investData, null, 2)};`;
-        fs.writeFileSync('data.js', fileContent);
-        console.log('✅ Data exported successfully to data.js!');
-    } catch (err) {
-        console.error('Error exporting data:', err);
-    }
 
     // --- STOCK DISPLAY ---
     const starIncome = stocks.filter(s => s.is_star_income);
@@ -96,9 +42,9 @@ async function main() {
         console.log('-'.repeat(110));
     };
 
-    const printStocks = (list, type) => {
+    const printStocks = (list, type, limit = 10) => {
         if (list.length > 0) {
-            list.slice(0, 10).forEach(s => {
+            list.slice(0, limit).forEach(s => {
                 let displayScore = s.score;
                 if (type === 'income') displayScore = s.score_income ?? s.score;
                 else if (type === 'growth') displayScore = s.score_growth ?? s.score;
@@ -106,18 +52,18 @@ async function main() {
 
                 console.log(
                     s.ticker.padEnd(8) +
-                    s.cotacao.toFixed(2).padEnd(9) +
-                    s.p_vp.toFixed(2).padEnd(6) +
-                    (s.dividend_yield.toFixed(1) + '%').padEnd(7) +
-                    (s.cresc_5a.toFixed(1) + '%').padEnd(8) +
-                    s.div_br_patrim.toFixed(2).padEnd(6) +
-                    s.graham_price.toFixed(2).padEnd(9) +
-                    s.bazin_price.toFixed(2).padEnd(9) +
-                    (s.upside.toFixed(0) + '%').padEnd(8) +
-                    (s.ev_ebit ? s.ev_ebit.toFixed(2) : 'N/A').padEnd(8) +
-                    (displayScore.toFixed(1) + '/10').padEnd(6) +
-                    (s.psr ? s.psr.toFixed(2) : 'N/A').padEnd(6) +
-                    ((s.peg_ratio && s.peg_ratio !== 999) ? s.peg_ratio.toFixed(2) : 'N/A')
+                    formatMetric(s.cotacao, 2).padEnd(9) +
+                    formatMetric(s.p_vp, 2).padEnd(6) +
+                    formatMetric(s.dividend_yield, 1, '%').padEnd(7) +
+                    formatMetric(s.cresc_5a, 1, '%').padEnd(8) +
+                    formatMetric(s.div_br_patrim, 2).padEnd(6) +
+                    formatMetric(s.graham_price, 2).padEnd(9) +
+                    formatMetric(s.bazin_price, 2).padEnd(9) +
+                    formatMetric(s.upside, 0, '%').padEnd(8) +
+                    formatMetric(s.ev_ebit, 2).padEnd(8) +
+                    formatMetric(displayScore, 1, '/10').padEnd(6) +
+                    formatMetric(s.psr, 2).padEnd(6) +
+                    formatMetric(s.peg_ratio === 999 ? null : s.peg_ratio, 2)
                 );
             });
         } else {
@@ -156,28 +102,8 @@ async function main() {
     );
     console.log('-'.repeat(110));
 
-    if (opportunityStocks.length > 0) {
-        opportunityStocks.forEach(s => {
-            console.log(
-                s.ticker.padEnd(8) +
-                s.cotacao.toFixed(2).padEnd(9) +
-                s.p_vp.toFixed(2).padEnd(6) +
-                (s.dividend_yield.toFixed(1) + '%').padEnd(7) +
-                (s.cresc_5a.toFixed(1) + '%').padEnd(8) +
-                s.div_br_patrim.toFixed(2).padEnd(6) +
-                s.graham_price.toFixed(2).padEnd(9) +
-                s.bazin_price.toFixed(2).padEnd(9) +
-                (s.upside.toFixed(0) + '%').padEnd(8) +
-                (s.ev_ebit ? s.ev_ebit.toFixed(2) : 'N/A').padEnd(8) +
-                (s.score + '/10').padEnd(6) +
-                (s.psr ? s.psr.toFixed(2) : 'N/A').padEnd(6) +
-                ((s.peg_ratio && s.peg_ratio !== 999) ? s.peg_ratio.toFixed(2) : 'N/A')
-            );
-        });
-        console.log(`\nTotal Opportunities found: ${opportunityStocks.length}`);
-    } else {
-        console.log('No Opportunities found.');
-    }
+    printStocks(opportunityStocks, null, opportunityStocks.length);
+    console.log(`Total Opportunities found: ${opportunityStocks.length}`);
     console.log('\n');
 
     // --- FII DISPLAY ---
@@ -203,13 +129,13 @@ async function main() {
             console.log(
                 f.ticker.padEnd(8) +
                 typeDisplay.padEnd(10) +
-                f.price.toFixed(2).padEnd(9) +
-                f.p_vp.toFixed(2).padEnd(8) +
-                (f.dy + '%').padEnd(9) +
-                (f.cap_rate ? f.cap_rate.toFixed(1) + '%' : '-').padEnd(8) +
-                (f.vacancy + '%').padEnd(9) +
-                (f.score + '/10').padEnd(7) +
-                f.liquidity.toLocaleString('pt-BR')
+                formatMetric(f.price, 2).padEnd(9) +
+                formatMetric(f.p_vp, 2).padEnd(8) +
+                formatMetric(f.dy, 2, '%').padEnd(9) +
+                formatMetric(f.cap_rate, 1, '%').padEnd(8) +
+                formatMetric(f.vacancy, 1, '%').padEnd(9) +
+                formatMetric(f.score, 1, '/10').padEnd(7) +
+                formatLiquidity(f.liquidity)
             );
         });
         console.log(`\nTotal FIIs found: ${fiis.length}`);
@@ -222,10 +148,12 @@ async function main() {
     console.log('--- 📊 POPULAR ETFs ---');
     console.log('-'.repeat(80));
     etfs.forEach(e => {
-        console.log(`${e.ticker.padEnd(8)} | Price: R$ ${e.price.toFixed(2).padEnd(8)} | Vol (Yahoo): ${e.liquidity.toLocaleString('pt-BR')}`);
+        console.log(`${e.ticker.padEnd(8)} | Price: R$ ${formatMetric(e.price, 2).padEnd(8)} | Liquidity (R$): ${formatLiquidity(e.liquidity)}`);
     });
     console.log('\n');
     console.log('================================================================================');
 }
 
-main();
+main().catch(() => {
+    process.exitCode = 1;
+});
