@@ -49,4 +49,48 @@ describe('fund analysis', () => {
             assert.strictEqual(unknown.data_quality, 'PARTIAL');
         }
     });
+
+    test('requires verified income at or above CDI before selecting a credit fund', () => {
+        const fund = { price: 100, p_vp: 0.96, dy: 15.5, liquidity: 5000000, market_cap: 2500000000 };
+        const observedOnly = analyzeFund(fund, credit, 13.75, { cdi: 13.65 });
+        const below = analyzeFund(fund, credit, 13.75, {
+            cdi: 13.65, incomeEvidence: { reference_yield: 12 }
+        });
+        const above = analyzeFund(fund, credit, 13.75, {
+            cdi: 13.65, incomeEvidence: { reference_yield: 14 }
+        });
+        assert.notStrictEqual(observedOnly.signal, 'TOP_PICK');
+        assert.strictEqual(observedOnly.income_yield_used, 15.5);
+        assert.strictEqual(observedOnly.yield_spread_cdi, null);
+        assert.strictEqual(observedOnly.income_thesis, 'UNAVAILABLE');
+        assert.ok(observedOnly.warnings.includes('MISSING_INCOME_EVIDENCE'));
+        assert.notStrictEqual(below.signal, 'TOP_PICK');
+        assert.strictEqual(below.yield_spread_cdi, -1.65);
+        assert.strictEqual(below.income_thesis, 'BELOW_CDI');
+        assert.strictEqual(above.signal, 'TOP_PICK');
+        assert.strictEqual(above.risk_level, 'MEDIUM');
+        assert.ok(above.warnings.includes('CREDIT_RISK_NOT_MEASURED'));
+        assert.strictEqual(above.yield_spread_cdi, 0.35);
+        assert.strictEqual(above.income_thesis, 'ABOVE_CDI');
+    });
+
+    test('reports a physical fund yield below CDI without discarding its valuation case', () => {
+        const fund = { price: 100, p_vp: 0.88, dy: 12, liquidity: 5000000, market_cap: 2500000000, vacancy: 3 };
+        const result = analyzeFund(fund, physical, 13.75, { cdi: 13.65, incomeEvidence: { reference_yield: 12 } });
+        assert.strictEqual(result.signal, 'TOP_PICK');
+        assert.strictEqual(result.yield_spread_cdi, -1.65);
+        assert.ok(result.warnings.includes('YIELD_BELOW_CDI'));
+        const unknown = analyzeFund(fund, physical, 13.75);
+        assert.strictEqual(unknown.income_thesis, 'UNAVAILABLE');
+        assert.strictEqual(unknown.yield_spread_cdi, null);
+    });
+
+    test('flags a substantial gap from positive FFO without treating a legacy zero as an observation', () => {
+        const fund = { price: 100, p_vp: 0.88, dy: 14.5, liquidity: 5000000, market_cap: 2500000000, vacancy: 3 };
+        const gap = analyzeFund({ ...fund, ffo_yield: 7 }, physical, 13.75, { cdi: 13.65 });
+        const missing = analyzeFund({ ...fund, ffo_yield: 0 }, physical, 13.75, { cdi: 13.65 });
+        assert.notStrictEqual(gap.signal, 'TOP_PICK');
+        assert.ok(gap.warnings.includes('DISTRIBUTION_ABOVE_FFO'));
+        assert.ok(!missing.warnings.includes('DISTRIBUTION_ABOVE_FFO'));
+    });
 });

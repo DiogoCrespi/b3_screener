@@ -2030,8 +2030,8 @@
 
         <div class="tabs">
             <button class="tab-btn active" data-tab="stocks" onclick="showTab('stocks')">Ações</button>
-            <button class="tab-btn" data-tab="fiis" onclick="showTab('fiis')" style="display:none">FIIs</button>
-            <button class="tab-btn" data-tab="snowball" onclick="showTab('snowball')">FIIs</button>
+            <button class="tab-btn" data-tab="fiis" onclick="showTab('fiis')">FIIs</button>
+            <button class="tab-btn" data-tab="snowball" onclick="showTab('snowball')">Bola de Neve</button>
             <button class="tab-btn" data-tab="fixed" onclick="showTab('fixed')" style="display:none">Renda Fixa</button>
             <button class="tab-btn" data-tab="etfs" onclick="showTab('etfs')">ETFs</button>
         </div>
@@ -2218,9 +2218,9 @@
 
             // Define priority columns for better organization
             const priorityKeys = type === 'stocks'
-                ? ['ticker', 'signal', 'eligibility', 'risk_level', 'data_quality', 'overall_score', 'category', 'cotacao', 'dividend_yield', 'p_vp', 'score', 'upside', 'pl', 'roe', 'liq_2meses', 'graham_price', 'bazin_price', 'data_com', 'data_pagamento']
+                ? ['ticker', 'signal', 'eligibility', 'risk_level', 'data_quality', 'overall_score', 'category', 'cotacao', 'dividend_yield', 'income_reference_yield', 'income_status', 'p_vp', 'score', 'upside', 'pl', 'roe', 'liq_2meses', 'graham_price', 'bazin_price', 'data_com', 'data_pagamento']
                 : type === 'fiis'
-                    ? ['ticker', 'regulatory_class', 'exposure', 'classification_confidence', 'signal', 'risk_level', 'overall_score', 'type', 'price', 'dy', 'p_vp', 'score', 'liquidity', 'vacancy', 'cap_rate', 'magicNumber', 'magicCost', 'last_dividend', 'segment', 'data_com', 'data_pagamento']
+                    ? ['ticker', 'regulatory_class', 'exposure', 'classification_confidence', 'signal', 'risk_level', 'overall_score', 'type', 'price', 'dy', 'income_yield_used', 'income_benchmark_cdi', 'yield_spread_cdi', 'income_thesis', 'p_vp', 'score', 'liquidity', 'vacancy', 'cap_rate', 'magicNumber', 'magicCost', 'last_dividend', 'segment', 'data_com', 'data_pagamento']
                     : ['ticker', 'price', 'dy', 'liquidity', 'high_52w', 'low_52w', 'variation_12m'];
 
             const allKeys = new Set(priorityKeys);
@@ -2352,6 +2352,11 @@
             selicContext.style.marginBottom = '15px';
             selicContext.textContent = `DY de referência para Bazin: ${formatPercent(minDY)}`;
             document.querySelector('.dashboard').after(selicContext);
+            if (Number.isFinite(data.economy.cdi)) {
+                const cdiContext = document.createElement('div');
+                cdiContext.textContent = 'CDI bruto anualizado ' + formatPercent(data.economy.cdi);
+                selicContext.appendChild(cdiContext);
+            }
 
             // Render Stocks
             const stockContainer = document.getElementById('content-stocks');
@@ -2375,7 +2380,20 @@
             };
             const getTrendArrow = window.getTrendArrow;
 
-            const starIncome = data.stocks.filter(s => s.is_star_income);
+            const stockIncomeLabels = {
+                CONFIRMED: 'Histórico e critérios de renda verificados',
+                UNCONFIRMED: 'Histórico de proventos insuficiente',
+                NOT_RECURRENT: 'Distribuição sem recorrência nas janelas avaliadas',
+                PAYOUT_RISK: 'Payout acima do limite da triagem',
+                PAYOUT_UNAVAILABLE: 'Cobertura contábil indisponível',
+                LEVERAGE_RISK: 'Alavancagem acima do limite da triagem',
+                LEVERAGE_UNAVAILABLE: 'Alavancagem não verificada',
+                YIELD_RISK: 'DY histórico atípico'
+            };
+
+            const starIncome = data.stocks.filter(s => s.is_star_income)
+                .sort((a, b) => (b.score_income ?? 0) - (a.score_income ?? 0)
+                    || (b.income_reference_yield ?? 0) - (a.income_reference_yield ?? 0));
             const starGrowth = data.stocks.filter(s => s.is_star_growth);
             const starValue = data.stocks.filter(s => s.is_star_value);
             const opportunities = data.stocks.filter(s => s.category === 'OPPORTUNITY');
@@ -2410,7 +2428,7 @@
             // 1. STARS INCOME SECTION
             if (starIncome.length > 0) {
                 const header = document.createElement('h2');
-                header.innerHTML = '⭐ STARS - RENDA <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted)">(Ouro: Dividendos Consistentes & Segurança)</span>';
+                header.innerHTML = '⭐ STARS - RENDA <span style="font-size:0.8rem; font-weight:normal; color:var(--text-muted)">(recorrência e cobertura do payout)</span>';
                 header.style.width = '100%';
                 header.style.margin = '1.5rem 0 1rem 0';
                 header.style.color = '#FFD700'; // Gold
@@ -2573,13 +2591,11 @@
 
                 cards.forEach(card => {
                     const cardType = card.dataset.type;
-                    const cardStrategies = (card.dataset.strategies || '').split(',');
-
                     let show = false;
                     if (strategy === 'ALL') {
                         show = true;
-                    } else if (strategy === 'SAFE_INCOME') {
-                        show = cardStrategies.includes('SAFE_INCOME');
+                    } else if (strategy === 'ABOVE_CDI') {
+                        show = card.dataset.incomeThesis === 'ABOVE_CDI';
                     } else {
                         // Strategy works as TYPE matching now
                         show = (cardType === strategy);
@@ -2683,8 +2699,13 @@
                                         <div class="detail-row"><span class="detail-label">Graham Price</span><span class="detail-value">${formatPrice(stock.graham_price)}</span></div>
                                     </div>
                                     <div class="detail-box">
-                                        <div class="detail-row"><span class="detail-label">Bazin Price</span><span class="detail-value">${formatPrice(stock.bazin_price)}</span></div>
+                                        <div class="detail-row"><span class="detail-label">Preço-teto Bazin</span><span class="detail-value">${formatPrice(stock.bazin_price)}</span></div>
                                     </div>
+                                    <div class="detail-box" title="Menor entre o DY dos últimos 12 meses e a mediana de três janelas anuais, ao preço atual">
+                                        <div class="detail-row"><span class="detail-label">DY histórico de referência</span><span class="detail-value">${formatPercent(stock.income_reference_yield)}</span></div>
+                                    </div>
+                                    ${stockIncomeLabels[stock.income_status] ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">Evidência de renda</span><span class="detail-value">${escapeHTML(stockIncomeLabels[stock.income_status])}</span></div></div>` : ''}
+                                    ${stock.financial_capital_not_assessed ? '<div class="detail-box"><div class="detail-row"><span class="detail-label">Instituição financeira</span><span class="detail-value">Capital regulatório não avaliado</span></div></div>' : ''}
                                     <div class="detail-box">
                                         <div class="detail-row"><span class="detail-label">Upside Graham</span><span class="detail-value" style="color:${stock.upside > 20 ? 'var(--success)' : ''}">${stock.graham_price > 0 ? formatPercent(stock.upside, 2, true) : 'N/A'}</span></div>
                                     </div>
@@ -2801,6 +2822,18 @@
 
             // Render FIIs
             const fiiContainer = document.getElementById('content-fiis');
+            const fundSignals = { TOP_PICK: 'Destaque', OPPORTUNITY: 'Oportunidade', WATCHLIST: 'Em observação', REVIEW: 'Em revisão' };
+            const fundWarnings = {
+                MISSING_INCOME_EVIDENCE: 'Histórico de proventos insuficiente',
+                CREDIT_RISK_NOT_MEASURED: 'Qualidade da carteira de crédito sem dados suficientes',
+                PORTFOLIO_RISK_NOT_MEASURED: 'Risco da carteira sem dados suficientes',
+                MISSING_VACANCY: 'Vacância indisponível',
+                HIGH_VACANCY: 'Vacância elevada',
+                DISTRIBUTION_ABOVE_FFO: 'DY acima do FFO yield informado',
+                DEEP_CREDIT_DISCOUNT: 'Desconto patrimonial acentuado em crédito',
+                DEEP_PHYSICAL_DISCOUNT: 'Desconto patrimonial acentuado em tijolo',
+                EXTREME_TRAILING_YIELD: 'DY de 12 meses atípico'
+            };
 
             // --- FII FILTER UI ---
             const fiiFilterContainer = document.createElement('div');
@@ -2816,7 +2849,7 @@
                 { id: 'AGRO', label: '🌾 Fiagro/Agro' },
                 { id: 'MULTI', label: '🔄 Multimercado' },
                 { id: 'INFRA', label: '⚡ Infra' },
-                { id: 'SAFE_INCOME', label: '🛡️ Renda Segura' }
+                { id: 'ABOVE_CDI', label: 'Renda histórica acima do CDI' }
             ];
 
             fiiStrategies.forEach(s => {
@@ -2826,7 +2859,12 @@
                 btn.onclick = () => filterFIIs(s.id, btn);
                 fiiFilterContainer.appendChild(btn);
             });
-            fiiContainer.prepend(fiiFilterContainer); // Insert INSIDE list (top)
+            const noIncomeMatches = document.createElement('p');
+            noIncomeMatches.textContent = 'Nenhum fundo com renda histórica de referência acima do CDI.';
+            noIncomeMatches.className = 'last-update';
+            noIncomeMatches.style.gridColumn = '1 / -1';
+            noIncomeMatches.hidden = true;
+            fiiContainer.prepend(fiiFilterContainer, noIncomeMatches);
 
             // ---------------------
 
@@ -2868,10 +2906,14 @@
                     card.className = 'stock-card fii';
                     card.dataset.searchTerm = `${fii.ticker} ${fii.segment} fii`.toLowerCase();
                     card.dataset.type = type;
+                    card.dataset.incomeThesis = fii.income_thesis || 'UNAVAILABLE';
                     card.dataset.strategies = fii.strategies ? fii.strategies.join(',') : '';
 
                     const pvp = fii.p_vp ?? fii.pvp;
-                    const scoreColor = fii.score >= 8 ? '#04d361' : (fii.score >= 6 ? '#fba94c' : '#f75a68');
+                    const referenceYield = fii.income_evidence?.reference_yield;
+                    const spread = formatMetric(fii.yield_spread_cdi, 2, { suffix: ' p.p.', signed: true });
+                    const reasons = (fii.warnings || []).map(code => fundWarnings[code]).filter(Boolean);
+                    const signalLabel = fundSignals[fii.signal] || 'N/A';
 
                     let typeBadge = '';
                     if (fii.type === 'TIJOLO') typeBadge = `<span class="badge" style="background:${colors.TIJOLO}; color:white">🧱 TIJOLO</span>`;
@@ -2882,7 +2924,7 @@
                     else typeBadge = `<span class="badge" style="background:${colors.OUTROS}; color:#aaa">OUTROS</span>`;
 
                     const exposureBadge = `<span class="badge" title="Confiança: ${escapeHTML(fii.classification_confidence || 'N/A')}">${escapeHTML(fii.exposure || 'UNKNOWN')}</span>`;
-                    const riskBadge = `<span class="badge"><span class="badge-text">Risco </span>${escapeHTML(fii.risk_level || 'N/A')}</span>`;
+                    const riskBadge = `<span class="badge" title="Risco relativo aos indicadores disponíveis"><span class="badge-text">Risco </span>${escapeHTML(fii.risk_level || 'N/A')}</span>`;
 
                     card.innerHTML = `
                 <div class="card-main">
@@ -2897,7 +2939,7 @@
                             ${exposureBadge}
                             ${riskBadge}
                         </h3>
-                        <span style="font-size:0.8rem; color:var(--text-muted)">${escapeHTML(fii.segment)}</span>
+                        <span style="font-size:0.8rem; color:var(--text-muted)">${escapeHTML(fii.segment)} · ${signalLabel}</span>
                     </div>
                     <div class="metrics" style="display:flex; align-items:center; gap:12px;">
                         <div style="text-align:right">
@@ -2918,8 +2960,15 @@
                             <div class="detail-row"><span class="detail-label">Valuation</span><span class="detail-value">${escapeHTML(String(fii.pillars?.valuation ?? 'N/A'))}/10</span></div>
                         </div>
                         <div class="detail-box">
-                            <div class="detail-row"><span class="detail-label">Renda</span><span class="detail-value">${escapeHTML(String(fii.pillars?.income ?? 'N/A'))}/10</span></div>
+                            <div class="detail-row"><span class="detail-label">Nota de renda</span><span class="detail-value">${escapeHTML(String(fii.pillars?.income ?? 'N/A'))}/10</span></div>
                         </div>
+                        <div class="detail-box" title="Menor entre o DY dos últimos 12 meses e a mediana de três janelas anuais, ao preço atual">
+                            <div class="detail-row"><span class="detail-label">DY histórico de referência</span><span class="detail-value">${formatPercent(referenceYield)}</span></div>
+                        </div>
+                        <div class="detail-box" title="Diferença entre a renda histórica de referência e o CDI bruto anualizado">
+                            <div class="detail-row"><span class="detail-label">Renda vs CDI</span><span class="detail-value">${spread}</span></div>
+                        </div>
+                        ${reasons.length ? `<div class="detail-box"><div class="detail-row"><span class="detail-label">Alertas</span><span class="detail-value">${escapeHTML(reasons.join(' · '))}</span></div></div>` : ''}
                         <div class="detail-box">
                             <div class="detail-row"><span class="detail-label">Liquidez</span><span class="detail-value">${escapeHTML(String(fii.pillars?.liquidity ?? 'N/A'))}/10</span></div>
                         </div>
@@ -3000,14 +3049,13 @@
             const originalFilterFIIs = window.filterFIIs;
             window.filterFIIs = function (strategy, btn) {
                 originalFilterFIIs(strategy, btn);
+                noIncomeMatches.hidden = strategy !== 'ABOVE_CDI'
+                    || Boolean(fiiContainer.querySelector('.stock-card.fii[data-income-thesis="ABOVE_CDI"]'));
                 const headers = fiiContainer.querySelectorAll('.group-header');
                 headers.forEach(h => {
                     if (strategy === 'ALL') {
                         h.style.display = 'block';
-                    } else if (strategy === 'SAFE_INCOME') {
-                        // Safe income could be in any group, difficult to hide headers safely 
-                        // without checking if any children are visible. 
-                        // Let's just keep headers visible for SAFE_INCOME for now or hide if empty.
+                    } else if (strategy === 'ABOVE_CDI') {
                         const visibleCards = fiiContainer.querySelectorAll(`.stock-card.fii[data-type="${h.dataset.type}"]:not([style*="display: none"])`);
                         h.style.display = visibleCards.length > 0 ? 'block' : 'none';
                     } else {
@@ -3239,43 +3287,42 @@
         }
 
         function getSnowballMetrics(fii) {
-            const { price, dy } = fii;
+            const { price } = fii;
+            const dy = Object.hasOwn(fii, 'income_evidence') ? fii.income_evidence?.reference_yield : fii.dy;
             const pvp = fii.p_vp ?? fii.pvp;
             const annualDividend = Number.isFinite(price) && price > 0 && Number.isFinite(dy) && dy >= 0
                 ? price * dy / 100 : null;
             const monthlyDiv = annualDividend === null ? null : annualDividend / 12;
-            const magicNumber = monthlyDiv > 0 ? fii.magicNumber || Math.ceil(1200 / dy) : null;
+            const magicNumber = monthlyDiv > 0 ? Math.ceil(1200 / dy) : null;
             const totalInvest = magicNumber === null ? null : magicNumber * price;
             const totalMonthly = magicNumber === null ? null : magicNumber * monthlyDiv;
             const bookValue = pvp > 0 && price > 0 ? price / pvp : null;
-            const bazin = annualDividend > 0 ? annualDividend / 0.06 : null;
             const snowballText = magicNumber !== null
                 ? `Com <strong style="color:var(--success)">${escapeHTML(String(magicNumber))} cotas</strong>, a renda média mensal estimada cobre 1 cota`
-                : dy === 0 ? 'DY dos últimos 12 meses de 0%' : 'Estimativa de reinvestimento indisponível';
-            return { pvp, monthlyDiv, totalInvest, totalMonthly, bookValue, bazin, snowballText };
+                : dy === 0 ? 'DY histórico de referência de 0%' : 'Estimativa de reinvestimento indisponível';
+            return { pvp, monthlyDiv, totalInvest, totalMonthly, bookValue, snowballText };
         }
 
         function renderSnowballItems(fiis, strategy, container) {
             // Render Top 10 when 'Ver Todos' is active
             if (strategy === 'ALL') {
                 const top10 = [...fiis]
-                    .sort((a, b) => {
-                        // Sort by score first (descending), then by DY (descending)
-                        if (b.score !== a.score) return b.score - a.score;
-                        return b.dy - a.dy;
-                    })
+                    .filter(fund => fund.eligibility !== 'REVIEW' && fund.eligibility !== 'INSUFFICIENT_DATA'
+                        && fund.income_evidence?.reference_yield > 0)
+                    .sort((a, b) => b.score - a.score
+                        || b.income_evidence.reference_yield - a.income_evidence.reference_yield)
                     .slice(0, 10);
 
                 if (top10.length > 0) {
                     const header = document.createElement('h2');
-                    header.textContent = '🏆 Top 10 Melhores FIIs';
+                    header.textContent = 'FIIs com histórico de renda';
                     header.style.color = '#FFD700'; // Gold color
                     header.style.marginTop = '1.5rem';
                     header.style.gridColumn = '1 / -1';
                     container.appendChild(header);
 
                     top10.forEach((fii, index) => {
-                        const { pvp, monthlyDiv, totalInvest, totalMonthly, bookValue, bazin, snowballText } = getSnowballMetrics(fii);
+                        const { pvp, monthlyDiv, totalInvest, totalMonthly, bookValue, snowballText } = getSnowballMetrics(fii);
 
                         const card = document.createElement('div');
                         card.className = 'stock-card snowball-card';
@@ -3304,7 +3351,7 @@
                                         ${fii.type === 'INFRA' ? '<span class="badge" style="background:#00d4ff; color:black">⚡ INFRA</span>' : ''}
                                     </h3>
                                     <span style="font-size:0.75rem; color:var(--text-muted)">${snowballText}</span>
-                                    ${(bookValue !== null || bazin !== null) ? `<span style="font-size:0.8rem; color:var(--text-muted)">VP: ${formatPrice(bookValue)} | Bazin (DY 6%): ${formatPrice(bazin)}</span>` : ''}
+                                    ${bookValue !== null ? `<span style="font-size:0.8rem; color:var(--text-muted)">VP: ${formatPrice(bookValue)}</span>` : ''}
                                 </div>
                                 <div class="metrics" style="display:flex; align-items:center; gap:12px;">
                                     <div style="text-align:right">
@@ -3437,8 +3484,6 @@
                 if (strategy !== 'ALL') {
                     if (strategy === 'BASE10') {
                         if (!section.title.includes('Base R$ 10')) filtered = [];
-                    } else if (strategy === 'SAFE_INCOME') {
-                        filtered = filtered.filter(f => f.strategies.includes('SAFE_INCOME'));
                     } else {
                         // For TIJOLO, PAPEL, AGRO, INFRA, MULTI -> Filter by TYPE
                         filtered = filtered.filter(f => f.type === strategy);
@@ -3455,7 +3500,7 @@
                 container.appendChild(header);
 
                 filtered.forEach(fii => {
-                    const { pvp, monthlyDiv, totalInvest, totalMonthly, bookValue, bazin, snowballText } = getSnowballMetrics(fii);
+                    const { pvp, monthlyDiv, totalInvest, totalMonthly, bookValue, snowballText } = getSnowballMetrics(fii);
 
                     const card = document.createElement('div');
                     card.className = 'stock-card snowball-card';
@@ -3482,7 +3527,7 @@
                                     ${fii.type === 'INFRA' ? '<span class="badge" style="background:#00d4ff; color:black">⚡ Infra</span>' : ''}
                                 </h3>
                                 <span style="font-size:0.75rem; color:var(--text-muted)">${snowballText}</span>
-                                ${(bookValue !== null || bazin !== null) ? `<span style="font-size:0.8rem; color:var(--text-muted)">VP: ${formatPrice(bookValue)} | Bazin (DY 6%): ${formatPrice(bazin)}</span>` : ''}
+                                ${bookValue !== null ? `<span style="font-size:0.8rem; color:var(--text-muted)">VP: ${formatPrice(bookValue)}</span>` : ''}
                             </div>
                             <div class="metrics" style="display:flex; align-items:center; gap:12px;">
                                 <div style="text-align:right">

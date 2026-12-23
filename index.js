@@ -8,14 +8,15 @@ async function main() {
     console.log('--- B3 SCREENER DASHBOARD (New Architecture) ---\n');
     console.log('Fetching data... please wait.');
 
-    const { economy: { dollar, selic }, stocks, fiis, etfs } = await exportData();
+    const { economy: { dollar, selic, cdi }, stocks, fiis, etfs } = await exportData();
 
     console.log('================================================================================');
-    console.log(` 🇧🇷 B3 DASHBOARD | 💵 USD: R$ ${dollar?.toFixed(2) || 'N/A'} | 📈 SELIC: ${selic || 'N/A'}% `);
+    console.log(` 🇧🇷 B3 DASHBOARD | USD: R$ ${formatMetric(dollar, 2)} | SELIC: ${formatMetric(selic, 2, '%')} | CDI: ${formatMetric(cdi, 2, '%')}`);
     console.log('================================================================================\n');
 
     // --- STOCK DISPLAY ---
-    const starIncome = stocks.filter(s => s.is_star_income);
+    const starIncome = stocks.filter(s => s.is_star_income)
+        .sort((a, b) => (b.score_income ?? 0) - (a.score_income ?? 0));
     const starGrowth = stocks.filter(s => s.is_star_growth);
     const starValue = stocks.filter(s => s.is_star_value);
     const opportunityStocks = stocks.filter(s => s.category === 'OPPORTUNITY');
@@ -29,6 +30,7 @@ async function main() {
             'Price'.padEnd(9) +
             'P/VP'.padEnd(6) +
             'DY%'.padEnd(7) +
+            'DY Ref%'.padEnd(9) +
             'CAGR%'.padEnd(8) +
             'D/Eq'.padEnd(6) +
             'Graham'.padEnd(9) +
@@ -55,6 +57,7 @@ async function main() {
                     formatMetric(s.cotacao, 2).padEnd(9) +
                     formatMetric(s.p_vp, 2).padEnd(6) +
                     formatMetric(s.dividend_yield, 1, '%').padEnd(7) +
+                    formatMetric(s.income_reference_yield, 1, '%').padEnd(9) +
                     formatMetric(s.cresc_5a, 1, '%').padEnd(8) +
                     formatMetric(s.div_br_patrim, 2).padEnd(6) +
                     formatMetric(s.graham_price, 2).padEnd(9) +
@@ -72,7 +75,7 @@ async function main() {
         console.log('\n');
     };
 
-    printHeader('⭐ STARS - RENDA (Dividendos)', 'Liquidity > 300k, Yield >= dynamic threshold, Payout <= 100%, D/Eq <= 1.5');
+    printHeader('⭐ STARS - RENDA (Dividendos)', 'Histórico de proventos, lucro, payout e alavancagem.');
     printStocks(starIncome, 'income');
 
     printHeader('🚀 STARS - CRESCIMENTO (Qualidade + Crescimento)', 'Liquidity > 300k, CAGR >= 8%, ROE >= 12%, ROIC >= 10%');
@@ -90,6 +93,7 @@ async function main() {
         'Price'.padEnd(9) +
         'P/VP'.padEnd(6) +
         'DY%'.padEnd(7) +
+        'DY Ref%'.padEnd(9) +
         'CAGR%'.padEnd(8) +
         'D/Eq'.padEnd(6) +
         'Graham'.padEnd(9) +
@@ -116,6 +120,7 @@ async function main() {
         'Price'.padEnd(9) +
         'P/VP'.padEnd(8) +
         'DY(%)'.padEnd(9) +
+        'vs CDI'.padEnd(12) +
         'CapRate'.padEnd(8) +
         'Vacancy'.padEnd(9) +
         'Score'.padEnd(7) +
@@ -132,6 +137,7 @@ async function main() {
                 formatMetric(f.price, 2).padEnd(9) +
                 formatMetric(f.p_vp, 2).padEnd(8) +
                 formatMetric(f.dy, 2, '%').padEnd(9) +
+                formatMetric(f.yield_spread_cdi, 2, ' p.p.').padEnd(12) +
                 formatMetric(f.cap_rate, 1, '%').padEnd(8) +
                 formatMetric(f.vacancy, 1, '%').padEnd(9) +
                 formatMetric(f.score, 1, '/10').padEnd(7) +

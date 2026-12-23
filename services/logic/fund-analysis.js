@@ -1,9 +1,15 @@
 const { clamp, finiteNumber } = require('./analysis-utils');
 
-function analyzeFund(fund, classification, selic) {
+function analyzeFund(fund, classification, selic, { incomeEvidence = null, cdi = null } = {}) {
     const price = finiteNumber(fund.price);
     const pvp = finiteNumber(fund.p_vp);
-    const dy = finiteNumber(fund.dy);
+    const reportedYield = finiteNumber(fund.dy, NaN);
+    const dy = reportedYield >= 0 ? reportedYield : null;
+    const referenceYield = Number.isFinite(incomeEvidence?.reference_yield) && incomeEvidence.reference_yield >= 0
+        ? incomeEvidence.reference_yield : null;
+    const incomeYield = referenceYield ?? dy;
+    const benchmark = Number.isFinite(cdi) && cdi >= 0 ? cdi : null;
+    const spread = referenceYield !== null && benchmark !== null ? Number((referenceYield - benchmark).toFixed(2)) : null;
     const liquidity = finiteNumber(fund.liquidity);
     const marketCap = finiteNumber(fund.market_cap);
     const reportedVacancy = finiteNumber(fund.vacancy, NaN);
@@ -11,6 +17,10 @@ function analyzeFund(fund, classification, selic) {
     const exposure = classification.exposure;
     const isPhysical = exposure === 'REAL_ESTATE_PHYSICAL';
     const isCredit = ['REAL_ESTATE_CREDIT', 'AGRO_CREDIT', 'INFRA_CREDIT'].includes(exposure);
+    const riskNotMeasured = !isPhysical && exposure !== 'UNKNOWN';
+    const ffoYield = finiteNumber(fund.ffo_yield, NaN);
+    const distributionAboveFfo = isPhysical && ffoYield > 0 && dy !== null
+        && dy - ffoYield > Math.max(3, 0.25 * dy);
     const blockers = [];
     const warnings = [];
 
@@ -53,14 +63,16 @@ function analyzeFund(fund, classification, selic) {
         else valuation = 4;
     }
 
-    const peerYieldTarget = classification.regulatory_class === 'FII'
-        ? Math.max(8, finiteNumber(selic) - 3)
-        : Math.max(9, finiteNumber(selic) - 1.5);
+    // A nominal cash-rate comparison is a hurdle for credit income, not a total-return forecast.
+    const policyRate = benchmark ?? finiteNumber(selic);
+    const peerYieldTarget = isCredit
+        ? Math.max(9, policyRate)
+        : Math.max(8, policyRate - 3);
     let income = 0;
-    if (dy >= peerYieldTarget && dy <= 16) income = 9;
-    else if (dy >= peerYieldTarget - 2 && dy <= 20) income = 7;
-    else if (dy > 0 && dy < peerYieldTarget - 2) income = 4;
-    else if (dy > 20) income = 2;
+    if (incomeYield > 20 || dy > 25) income = 2;
+    else if (incomeYield >= peerYieldTarget) income = 9;
+    else if (incomeYield >= peerYieldTarget - 2) income = 7;
+    else if (incomeYield > 0) income = 4;
 
     let liquidityScore = 0;
     if (liquidity >= 4000000) liquidityScore = 10;
@@ -80,6 +92,17 @@ function analyzeFund(fund, classification, selic) {
         else if (vacancy > 15) safety -= 3;
     }
     safety -= warnings.length;
+    if (distributionAboveFfo) {
+        warnings.push('DISTRIBUTION_ABOVE_FFO');
+        income = Math.min(income, 5);
+    }
+
+    // Coverage warnings describe evidence gaps. They do not imply that a loss occurred.
+    if (referenceYield === null) warnings.push('MISSING_INCOME_EVIDENCE');
+    if (isCredit) warnings.push('CREDIT_RISK_NOT_MEASURED');
+    else if (riskNotMeasured) warnings.push('PORTFOLIO_RISK_NOT_MEASURED');
+    if (isPhysical && vacancy === null) warnings.push('MISSING_VACANCY');
+    if (spread !== null && spread < 0) warnings.push('YIELD_BELOW_CDI');
 
     const pillars = {
         valuation: clamp(valuation),
@@ -92,25 +115,35 @@ function analyzeFund(fund, classification, selic) {
         pillars.liquidity * 0.20 + pillars.safety * 0.30
     );
 
+    const hasPhysicalCase = isPhysical && vacancy !== null && vacancy <= 20 && !distributionAboveFfo && pillars.income >= 7;
+    const hasCreditIncomeCase = isCredit && referenceYield > 0 && spread !== null && spread >= 0 && pillars.income >= 7;
+    const meetsTopPick = (hasPhysicalCase || hasCreditIncomeCase) && overall >= 7.5
+        && pillars.safety >= 7 && liquidity >= 1000000 && marketCap >= 1000000000;
     let signal = 'WATCHLIST';
     if (eligibility === 'INSUFFICIENT_DATA') signal = 'INSUFFICIENT_DATA';
     else if (eligibility === 'REVIEW') signal = 'REVIEW';
-    else if (overall >= 7.5 && pillars.safety >= 7 && liquidity >= 1000000 && marketCap >= 1000000000) signal = 'TOP_PICK';
+    else if (meetsTopPick) signal = 'TOP_PICK';
     else if (overall >= 6 && pillars.safety >= 5) signal = 'OPPORTUNITY';
 
     return {
         eligibility,
         signal,
         risk_level: eligibility !== 'ELIGIBLE' ? 'HIGH'
-            : pillars.safety >= 7 ? 'LOW'
+            : pillars.safety >= 7 && isPhysical && vacancy !== null && !distributionAboveFfo ? 'LOW'
                 : pillars.safety >= 5 ? 'MEDIUM' : 'HIGH',
         data_quality: blockers.length ? 'INSUFFICIENT'
-            : marketCap <= 0 || (isPhysical && vacancy === null) ? 'PARTIAL' : 'COMPLETE',
+            : marketCap <= 0 || referenceYield === null || riskNotMeasured || (isPhysical && vacancy === null) ? 'PARTIAL' : 'COMPLETE',
         pillars,
         overall_score: Number(overall.toFixed(2)),
         blockers,
         warnings,
-        yield_is_trailing: true
+        yield_is_trailing: true,
+        income_evidence: incomeEvidence,
+        income_yield_used: incomeYield,
+        income_benchmark_cdi: benchmark,
+        yield_spread_cdi: spread,
+        income_thesis: spread === null ? 'UNAVAILABLE'
+            : spread > 0 ? 'ABOVE_CDI' : spread < 0 ? 'BELOW_CDI' : 'AT_CDI'
     };
 }
 

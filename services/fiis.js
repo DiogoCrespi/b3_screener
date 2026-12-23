@@ -90,21 +90,25 @@ function enrichFund(fund, metadata) {
     };
 }
 
-function processFund(fund, metadata, selic) {
+function processFund(fund, metadata, selic, { incomeEvidence = null, cdi = null } = {}) {
     const enriched = enrichFund(fund, metadata);
     const classification = classifyFund(enriched, metadata);
-    const decision = analyzeFund(enriched, classification, selic);
+    const evidence = typeof incomeEvidence === 'function'
+        ? incomeEvidence(enriched.ticker, enriched.price) : incomeEvidence;
+    const decision = analyzeFund(enriched, classification, selic, { incomeEvidence: evidence, cdi });
     const strategies = [];
 
     if (classification.exposure === 'REAL_ESTATE_PHYSICAL' && enriched.p_vp > 0 && enriched.p_vp < 0.90) {
         strategies.push('PHYSICAL_VALUE');
     }
-    if (classification.exposure.includes('CREDIT') && enriched.dy > 11 && enriched.p_vp >= 0.90) {
+    if (classification.exposure.includes('CREDIT') && evidence?.reference_yield > 0
+        && decision.yield_spread_cdi > 0 && enriched.p_vp >= 0.90 && decision.eligibility === 'ELIGIBLE') {
         strategies.push('CREDIT_CARRY');
     }
     strategies.push(...decision.warnings);
 
-    const magicNumber = enriched.dy > 0 ? Math.ceil(1200 / enriched.dy) : null;
+    const recurringYield = decision.income_evidence?.reference_yield;
+    const magicNumber = Number.isFinite(recurringYield) && recurringYield > 0 ? Math.ceil(1200 / recurringYield) : null;
     const category = decision.signal === 'TOP_PICK' ? 'STAR'
         : decision.signal === 'OPPORTUNITY' ? 'OPPORTUNITY' : 'STANDARD';
 
@@ -127,7 +131,8 @@ function processFund(fund, metadata, selic) {
     };
 }
 
-async function getBestFIIs(externalMetadata = {}, baseList = null, selicParam = null, { includeIncomplete = false } = {}) {
+async function getBestFIIs(externalMetadata = {}, baseList = null, selicParam = null,
+    { includeIncomplete = false, incomeEvidence = {}, cdi = null } = {}) {
     try {
         let funds;
         if (Array.isArray(baseList)) {
@@ -150,7 +155,10 @@ async function getBestFIIs(externalMetadata = {}, baseList = null, selicParam = 
         const selic = selicParam ?? await getSelicRate() ?? 12.75;
 
         return funds
-            .map(fund => processFund(fund, externalMetadata[fund.ticker] || {}, selic))
+            .map(fund => processFund(fund, externalMetadata[fund.ticker] || {}, selic, {
+                incomeEvidence: typeof incomeEvidence === 'function' ? incomeEvidence : incomeEvidence?.[fund.ticker] ?? null,
+                cdi
+            }))
             .filter(fund => fund.liquidity > 200000)
             .filter(fund => includeIncomplete || fund.eligibility !== 'INSUFFICIENT_DATA')
             .sort((a, b) => b.overall_score - a.overall_score || b.dy - a.dy);

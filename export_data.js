@@ -1,5 +1,5 @@
 const fs = require('fs');
-const { getDollarRate, getSelicRate } = require('./services/economy');
+const { getCdiRate, getDollarRate, getSelicRate } = require('./services/economy');
 const { getBestStocks, demoteDuplicateIssuerRecommendations } = require('./services/stocks');
 const { getBestFIIs } = require('./services/fiis');
 const { getFIInfra } = require('./services/fi_infra');
@@ -9,6 +9,7 @@ const { getMultipleAssetMetadata } = require('./services/investidor10');
 const { saveHistory } = require('./services/storage');
 const { analyzeStock } = require('./services/logic/stock-rules');
 const { validate } = require('./scripts/validate-data');
+const { getIncomeEvidence, loadIncomeHistory } = require('./services/income-evidence');
 
 const countBy = (items, selector) => items.reduce((counts, item) => {
     const key = selector(item);
@@ -35,15 +36,17 @@ async function exportData() {
             throw new Error('Central Bank API returned no valid Selic rate.');
         }
 
-        const [dollar, stocks, rawStandardFiis, rawInfraFiis, etfs, tesouro, privateFixed] = await Promise.all([
+        const incomeHistory = loadIncomeHistory();
+        const [dollar, stocks, rawStandardFiis, rawInfraFiis, etfs, tesouro, cdi] = await Promise.all([
             getDollarRate(),
-            getBestStocks(selic, { metadataMap: {} }),
+            getBestStocks(selic, { metadataMap: {}, incomeHistory }),
             getBestFIIs({}, null, selic, { includeIncomplete: true }),
             getFIInfra(selic),
             getETFs(),
             getTesouroDirect(),
-            getPrivateBenchmarks(selic)
+            getCdiRate()
         ]);
+        const privateFixed = await getPrivateBenchmarks(selic, cdi);
 
         if (!Number.isFinite(dollar) || dollar <= 0) {
             throw new Error('Dollar rate API returned no valid exchange rate.');
@@ -64,7 +67,10 @@ async function exportData() {
 
         // 5. Second Pass: Re-process the combined list through the business logic
         console.log('⚖️  Re-processing all FIIs/Infras with verified metadata...');
-        const finalFiis = await getBestFIIs(fundMetadata, combinedRaw, selic);
+        const finalFiis = await getBestFIIs(fundMetadata, combinedRaw, selic, {
+            incomeEvidence: (ticker, price) => getIncomeEvidence(incomeHistory?.[ticker], price),
+            cdi
+        });
 
         // 6. Enrich stocks with metadata and re-analyze
         const enrichedStocks = stocks.map(s => {
@@ -85,7 +91,7 @@ async function exportData() {
 
         const data = {
             updatedAt: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
-            economy: { dollar, selic },
+            economy: { dollar, selic, cdi },
             stocks: finalStocks,
             fiis: finalFiis,
             etfs,

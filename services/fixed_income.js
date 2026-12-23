@@ -48,11 +48,11 @@ async function getTesouroDirect() {
     }
 }
 
-async function getPrivateBenchmarks(selicParam = null) {
+async function getPrivateBenchmarks(selicParam = null, cdiParam) {
     try {
         const selic = selicParam ?? await getSelicRate();
         if (!Number.isFinite(selic) || selic < 0) return [];
-        const cdi = await getCdiRate();
+        const cdi = cdiParam === undefined ? await getCdiRate() : cdiParam;
         const lci = cdi === null ? null : 100 * Math.expm1(
             252 * Math.log1p(0.90 * Math.expm1(Math.log1p(cdi / 100) / 252))
         );

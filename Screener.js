@@ -3,6 +3,8 @@ const { getBestFIIs } = require('./services/fiis');
 const { getMultipleFiiMetadata } = require('./services/investidor10');
 const { getFIInfra } = require('./services/fi_infra');
 const { saveHistory } = require('./services/storage');
+const { getCdiRate } = require('./services/economy');
+const { getIncomeEvidence, loadIncomeHistory } = require('./services/income-evidence');
 
 function filterAssets(assets, config) {
     return assets.filter(item => {
@@ -118,12 +120,16 @@ class Screener {
                 // 3. Extract tickers and fetch metadata (batch size or delay handled by service)
                 const tickers = candidates.map(f => f.ticker);
                 // Reduce delay to 20ms for faster execution if we have many tickers, or keep 100ms
-                const metadata = await getMultipleFiiMetadata(tickers, 50);
+                const [metadata, cdi] = await Promise.all([getMultipleFiiMetadata(tickers, 50), getCdiRate()]);
+                const history = loadIncomeHistory();
 
                 // 4. Second pass: Re-run classification with metadata
                 // We pass 'candidates' as baseList so we don't re-fetch from Fundamentus
                 // Note: getBestFIIs expects metadata as first arg
-                assets = await getBestFIIs(metadata, candidates, selic);
+                assets = await getBestFIIs(metadata, candidates, selic, {
+                    incomeEvidence: (ticker, price) => getIncomeEvidence(history?.[ticker], price),
+                    cdi
+                });
             }
         } catch (err) {
             console.error('Error fetching assets:', err);

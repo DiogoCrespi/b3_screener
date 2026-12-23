@@ -132,6 +132,7 @@ test.describe('B3 Screener Dashboard E2E Tests', () => {
           }));
           data.fiis.forEach(fund => Object.assign(fund, {
             p_vp: null, pvp: null, dy: null, vacancy: 0, market_cap: null, liquidity: null,
+            income_evidence: null, income_thesis: 'UNAVAILABLE',
           }));
           data.etfs.forEach(etf => Object.assign(etf, {
             dy: 0, variation_12m: null, low_52w: null, high_52w: null,
@@ -159,6 +160,35 @@ test.describe('B3 Screener Dashboard E2E Tests', () => {
     await expect(etf.getByText('DY 0.00%', { exact: true })).toHaveCount(1);
     await expect(etf.locator('.detail-row', { hasText: 'Var. 12m' })).toContainText('N/A');
     expect(errors).toEqual([]);
+  });
+
+  test('filters FIIs by historical income relative to CDI and displays its basis', async ({ page }) => {
+    await page.addInitScript(() => {
+      let data;
+      Object.defineProperty(window, 'INVEST_DATA', {
+        get: () => data,
+        set: value => {
+          data = value;
+          data.economy.cdi = 13.65;
+          data.fiis.forEach(fund => Object.assign(fund, {
+            dy: 22, income_evidence: null, income_thesis: 'UNAVAILABLE', yield_spread_cdi: null,
+          }));
+          Object.assign(data.fiis.find(fund => fund.type === 'TIJOLO'), {
+            income_evidence: { reference_yield: 14.2 },
+            income_thesis: 'ABOVE_CDI',
+            yield_spread_cdi: 0.55,
+          });
+        },
+      });
+    });
+    await page.goto(fileUrl, { waitUntil: 'domcontentloaded' });
+    await page.locator('.tab-btn[data-tab="fiis"]').click();
+    await page.getByRole('button', { name: 'Renda histórica acima do CDI' }).click();
+    await expect(page.locator('#content-fiis .stock-card:visible')).toHaveCount(1);
+    const selected = page.locator('#content-fiis .stock-card:visible').first();
+    await selected.click();
+    await expect(selected.getByText('14.20%', { exact: true })).toBeVisible();
+    await expect(selected.getByText('+0.55 p.p.', { exact: true })).toBeVisible();
   });
 
   test('keeps US prices in dollars when the exchange rate is missing', async ({ page }) => {

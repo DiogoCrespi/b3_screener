@@ -19,6 +19,9 @@ function audit(data) {
     const topIssuerKeys = new Set();
 
     for (const stock of data.stocks || []) {
+        if (Object.hasOwn(stock, 'income_status') && stock.is_star_income && stock.income_status !== 'CONFIRMED') {
+            errors.push(`${stock.ticker}: income selection lacks confirmed income evidence.`);
+        }
         if (stock.signal !== 'TOP_PICK') continue;
         if (stock.eligibility !== 'ELIGIBLE') errors.push(`${stock.ticker}: TOP_PICK is not eligible.`);
         if (stock.p_vp <= 0 || stock.roe <= 0) errors.push(`${stock.ticker}: TOP_PICK has non-positive equity metrics.`);
@@ -29,6 +32,10 @@ function audit(data) {
     }
 
     for (const fund of data.fiis || []) {
+        if (Object.hasOwn(fund, 'income_evidence') && fund.yield_spread_cdi !== null
+            && !Number.isFinite(fund.income_evidence?.reference_yield)) {
+            errors.push(`${fund.ticker}: CDI spread lacks historical income evidence.`);
+        }
         if (!fund.regulatory_class || !fund.exposure || !fund.classification_confidence) {
             errors.push(`${fund.ticker}: incomplete fund classification.`);
         }
@@ -37,6 +44,10 @@ function audit(data) {
         if (fund.market_cap < 1000000000) errors.push(`${fund.ticker}: fund TOP_PICK has insufficient or missing market cap.`);
         if (fund.dy > 25) errors.push(`${fund.ticker}: fund TOP_PICK has extreme trailing yield.`);
         if (fund.exposure === 'UNKNOWN') errors.push(`${fund.ticker}: fund TOP_PICK has unknown exposure.`);
+        if (Object.hasOwn(fund, 'income_evidence') && fund.exposure?.endsWith('_CREDIT')
+            && !(Number.isFinite(fund.yield_spread_cdi) && fund.yield_spread_cdi >= 0)) {
+            errors.push(`${fund.ticker}: credit fund TOP_PICK has no verified income at or above CDI.`);
+        }
     }
 
     return {

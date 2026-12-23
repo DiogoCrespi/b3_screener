@@ -4,6 +4,7 @@ const FundamentusStockAdapter = require('./adapters/fundamentus-stock-adapter');
 const BrapiStockAdapter = require('./adapters/brapi-stock-adapter');
 const { analyzeStock } = require('./logic/stock-rules');
 const { getSelicRate } = require('./economy');
+const { getIncomeEvidence, loadIncomeHistory } = require('./income-evidence');
 
 function demoteDuplicateIssuerRecommendations(stocks) {
     const selectedIssuers = new Set();
@@ -32,7 +33,8 @@ async function getBestStocks(selicParam = null, dependencies = {}) {
         BrapiAdapter = BrapiStockAdapter,
         stockAnalyzer = analyzeStock,
         selicFetcher = getSelicRate,
-        metadataMap = null
+        metadataMap = null,
+        incomeHistory = loadIncomeHistory()
     } = dependencies;
 
     let rawStocks = [];
@@ -74,7 +76,10 @@ async function getBestStocks(selicParam = null, dependencies = {}) {
         // 3. Apply Business Logic (Strategy Pattern) - Pass 1
         let enrichedStocks = rawStocks
             .filter(s => s.liq_2meses > 200000) // Basic liquidity filter
-            .map(s => stockAnalyzer(s, selic));  // Apply rules/scoring
+            .map(stock => stockAnalyzer({
+                ...stock,
+                income_evidence: getIncomeEvidence(incomeHistory?.[stock.ticker], stock.cotacao)
+            }, selic));
 
         // 4. Fetch/Determine Metadata Map
         let finalMetadataMap = metadataMap;

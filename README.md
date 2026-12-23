@@ -32,6 +32,13 @@ npm run generate
 
 Depois abra `index.html` no navegador. O comando `npm start` executa o dashboard de terminal e também atualiza `data.js`.
 
+### Triagem de renda na B3
+
+O painel mostra o DY publicado de 12 meses e o DY histórico de referência. A referência usa os proventos registrados por ação ou cota em três janelas consecutivas de 12 meses, divididos pela cotação da coleta. O ranking usa o menor valor entre a janela mais recente e a mediana das três, o que reduz o efeito de uma distribuição atípica. A série vem do cache do Yahoo Finance e precisa cobrir as três janelas, com fechamento recente. O provento entra na data ex informada pela fonte. Os valores podem incluir dividendos, JCP e outras distribuições, sem ajuste de imposto por investidor.
+
+- **Ações.** A seleção de renda também considera lucro, payout e alavancagem. Bancos e seguradoras têm tratamento específico para indicadores industriais e o capital regulatório fica fora da nota.
+- **Fundos.** O painel compara a referência de renda com o CDI bruto anualizado, sem projetar variação das cotas. Para crédito, um destaque de renda exige série verificada e renda de referência ao menos igual ao CDI. O painel sinaliza os limites de cobertura da carteira, como inadimplência, garantias e concentração. Para tijolo, compara vacância, desconto patrimonial e FFO quando disponíveis, preservando teses de valorização abaixo do CDI.
+
 ## Mercado americano
 
 ```bash

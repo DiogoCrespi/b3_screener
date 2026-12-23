@@ -21,8 +21,30 @@ describe('FII processing pipeline', () => {
         assert.strictEqual(result.exposure, 'REAL_ESTATE_CREDIT');
         assert.strictEqual(result.type, 'PAPEL');
         assert.strictEqual(result.signal, 'OPPORTUNITY');
+        assert.strictEqual(result.magicNumber, null);
+        assert.strictEqual(result.magicCost, null);
         assert.ok(result.pillars);
         assert.deepStrictEqual(result.data_sources, ['fundamentus', 'investidor10']);
+    });
+
+    test('passes evidence and CDI into the fund decision without replacing provider DY', async () => {
+        const result = await getBestFIIs({ PSEC11: { price: 110 } }, [{
+            ticker: 'PSEC11', segment: 'Títulos e Valores Mobiliários', price: 100, dy: 16,
+            p_vp: 0.96, liquidity: 5000000, market_cap: 2500000000
+        }], 13.75, {
+            incomeEvidence: (ticker, price) => {
+                assert.strictEqual(ticker, 'PSEC11');
+                assert.strictEqual(price, 110);
+                return { reference_yield: 14, as_of: '2026-12-22' };
+            },
+            cdi: 13.65
+        });
+        assert.strictEqual(result[0].dy, 16);
+        assert.strictEqual(result[0].income_yield_used, 14);
+        assert.strictEqual(result[0].income_benchmark_cdi, 13.65);
+        assert.strictEqual(result[0].yield_spread_cdi, 0.35);
+        assert.strictEqual(result[0].magicNumber, 86);
+        assert.strictEqual(result[0].magicCost, 9460);
     });
 });
 

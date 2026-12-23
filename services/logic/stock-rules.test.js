@@ -2,6 +2,17 @@ const { test, describe } = require('node:test');
 const assert = require('node:assert');
 const { analyzeStock } = require('./stock-rules');
 
+function observedIncome(referenceYield, positiveYears = 3) {
+    return {
+        reference_yield: referenceYield,
+        yield_12m: referenceYield,
+        annual_yields: [referenceYield, referenceYield, referenceYield],
+        positive_years: positiveYears,
+        source: 'yahoo',
+        as_of: '2026-12-22'
+    };
+}
+
 describe('stock-rules logic', () => {
     describe('analyzeStock', () => {
         const defaultSelic = 10;
@@ -20,7 +31,8 @@ describe('stock-rules logic', () => {
             liq_2meses: 2000000,
             div_br_patrim: 0.5,
             cresc_5a: 10,
-            payout: 50
+            payout: 50,
+            income_evidence: observedIncome(5)
         };
 
         test('should calculate Graham Fair Value correctly', () => {
@@ -82,6 +94,7 @@ describe('stock-rules logic', () => {
                 const dividendStock = {
                     ...defaultStock,
                     dividend_yield: 8, // > threshold 6
+                    income_evidence: observedIncome(8),
                     mrg_liq: 11,
                     cresc_5a: 1,
                     payout: 80
@@ -124,6 +137,7 @@ describe('stock-rules logic', () => {
                 const bazinSafeStock = {
                     ...defaultStock,
                     dividend_yield: 7,
+                    income_evidence: observedIncome(7),
                     div_br_patrim: 0.5,
                     liq_2meses: 200000,
                     cresc_5a: 1
@@ -157,6 +171,7 @@ describe('stock-rules logic', () => {
                     roic: 10,
                     mrg_liq: 15,
                     dividend_yield: 7,
+                    income_evidence: observedIncome(7),
                     cresc_5a: 10,
                     div_br_patrim: 0.5,
                     liq_2meses: 2000000,
@@ -203,6 +218,7 @@ describe('stock-rules logic', () => {
                     roe: 12,
                     pl: 8,
                     dividend_yield: 8, // > threshold 6
+                    income_evidence: observedIncome(8),
                     payout: 50,
                     div_br_patrim: 0.5
                 };
@@ -252,6 +268,7 @@ describe('stock-rules logic', () => {
                     cresc_5a: 5,
                     payout: 25,
                     dividend_yield: 5,
+                    income_evidence: observedIncome(5),
                     cotacao: 20
                 };
                 const result = analyzeStock(oppStock, defaultSelic);
@@ -266,11 +283,12 @@ describe('stock-rules logic', () => {
                         pl: 10,
                         p_vp: 1.0,
                         dividend_yield: 8.0,
+                        income_evidence: observedIncome(8),
                         cresc_5a: 10.0,
                         roe: 15.0
                     };
                     const result = analyzeStock(testStock, defaultSelic);
-                    assert.ok(Math.abs(result.score_income - 8.7) < 0.1);
+                    assert.strictEqual(result.score_income, 9.67);
                     assert.strictEqual(result.score_growth, 7.5);
                     assert.strictEqual(result.score_value, 7.5);
                 });
@@ -363,23 +381,26 @@ describe('stock-rules logic', () => {
                     assert.ok(result.strategies.includes('HIGH_VOLATILITY'));
                 });
 
-                test('should allow Perenne stocks (High Margin + Stable ROE) to have payout up to 100%', () => {
+                test('does not waive the B3 payout ceiling for a company with high margins and ROE', () => {
                     const perenneStock = {
                         ...defaultStock,
                         dividend_yield: 8, // > 6
+                        income_evidence: observedIncome(8),
                         mrg_liq: 16, // > 15 (Perenne condition)
                         roe: 13,     // > 12 (Perenne condition)
                         cresc_5a: 1,
                         payout: 95   // > 90 but <= 100
                     };
                     const result = analyzeStock(perenneStock, defaultSelic);
-                    assert.ok(result.strategies.includes('DIVIDEND'), 'Should include DIVIDEND tag for perenne with 95% payout');
+                    assert.strictEqual(result.income_status, 'PAYOUT_RISK');
+                    assert.ok(!result.strategies.includes('DIVIDEND'));
                 });
 
                 test('should disqualifiy Perenne stocks if payout > 100%', () => {
                     const perenneStock = {
                         ...defaultStock,
                         dividend_yield: 8,
+                        income_evidence: observedIncome(8),
                         mrg_liq: 16,
                         roe: 13,
                         cresc_5a: 1,
@@ -393,6 +414,7 @@ describe('stock-rules logic', () => {
                     const standardStock = {
                         ...defaultStock,
                         dividend_yield: 8,
+                        income_evidence: observedIncome(8),
                         mrg_liq: 12, // Not perenne (< 15)
                         roe: 10,
                         cresc_5a: 1,
@@ -410,8 +432,9 @@ describe('stock-rules logic', () => {
                    pl: 12, p_vp: 1.2, ev_ebit: 10, psr: 3, // No valuation points
                    roe: 9, roic: 9, mrg_liq: 9, // No efficiency points
                    dividend_yield: 2, // No yield point
+                   income_evidence: observedIncome(2),
                    cresc_5a: 0, // No growth point
-                   div_br_patrim: 2, liq_2meses: 50000, // No health points
+                   div_br_patrim: 1.2, liq_2meses: 50000, // No health points
                    payout: 0 // Reset payout
                 };
 
@@ -469,7 +492,7 @@ describe('stock-rules logic', () => {
         test('should handle empty stock object gracefully', () => {
             const result = analyzeStock({}, 10);
             assert.strictEqual(result.graham_price, 0);
-            assert.strictEqual(result.bazin_price, 0);
+            assert.strictEqual(result.bazin_price, null);
             assert.strictEqual(result.score, 0);
             assert.deepStrictEqual(result.strategies, []);
         });
@@ -477,7 +500,8 @@ describe('stock-rules logic', () => {
         test('should use default Selic (11.75) if undefined or null', () => {
             // With default selic 11.75 -> threshold = max(6, 5.875) = 6
             // Stock with yield 7 should pass threshold
-            const stock = { dividend_yield: 7, cotacao: 100 };
+            const stock = { dividend_yield: 7, cotacao: 100, pl: 8, payout: 56, p_vp: 1, div_br_patrim: 0.5,
+                income_evidence: observedIncome(7) };
             const result = analyzeStock(stock, undefined);
 
             // bazin_price = dps / 0.06 = 7 / 0.06 = 116.66...
@@ -492,9 +516,9 @@ describe('stock-rules logic', () => {
             // Missing cotacao, pl, p_vp, dividend_yield
             const result = analyzeStock({ ticker: 'TEST' }, 10);
             assert.strictEqual(result.graham_price, 0);
-            assert.strictEqual(result.bazin_price, 0);
+            assert.strictEqual(result.bazin_price, null);
             assert.strictEqual(result.upside, 0);
-            assert.strictEqual(result.bazin_upside, 0);
+            assert.strictEqual(result.bazin_upside, null);
         });
 
         test('should handle zero values preventing division by zero', () => {
@@ -510,30 +534,29 @@ describe('stock-rules logic', () => {
             // But code checks if (pl > 0 && p_vp > 0)
             assert.strictEqual(result.graham_price, 0);
 
-            // Bazin: dps = 0. price = 0 / threshold = 0
-            assert.strictEqual(result.bazin_price, 0);
+            assert.strictEqual(result.bazin_price, null);
         });
 
-        test('should cap effective dividend yield at 16% for scoring', () => {
-            // If yield is 20%, score should use 16% but strategies might tag HIGH_VOLATILITY
+        test('flags exceptionally high reference yields without treating them as dependable income', () => {
             const stock = {
                 ticker: 'RISK11',
                 cotacao: 10,
+                pl: 2.5,
+                p_vp: 1,
                 dividend_yield: 20,
                 mrg_liq: 15,
                 cresc_5a: 5,
+                div_br_patrim: 0.5,
+                income_evidence: observedIncome(20),
                 payout: 50
             };
             const result = analyzeStock(stock, 10); // threshold 6%
 
-            // Should have HIGH_VOLATILITY strategy
             assert.ok(result.strategies.includes('HIGH_VOLATILITY'));
-
-            // Score check: yield > threshold (20 > 6) -> +1
-            // But effectiveDy is capped at 16 internally for logic if any specific score depended on magnitude (none does directly, just threshold)
-            // Strategy check:
-            // dividend_yield > YIELD_THRESHOLD (20 > 6) -> valid for DIVIDEND strategy logic
-            assert.ok(result.strategies.includes('DIVIDEND'));
+            assert.strictEqual(result.income_status, 'YIELD_RISK');
+            assert.notStrictEqual(result.risk_level, 'LOW');
+            assert.strictEqual(result.bazin_price, null);
+            assert.ok(!result.strategies.includes('DIVIDEND'));
         });
 
         test('should handle extreme payout ratios correctly in scoring', () => {
@@ -557,7 +580,7 @@ describe('stock decision regressions', () => {
 
             assert.strictEqual(result.pillars.valuation, 0);
             assert.strictEqual(result.pillars.safety, 0);
-            assert.strictEqual(result.score_income, 0);
+            assert.strictEqual(result.score_income, null);
             assert.strictEqual(result.score_value, 0);
             assert.strictEqual(result.yield_threshold, 7);
         }
@@ -588,11 +611,12 @@ describe('stock decision regressions', () => {
 
     test('does not treat an unknown payout as proof of dividend sustainability', () => {
         const stock = { cotacao: 20, pl: 8, p_vp: 1, div_br_patrim: 0.4, mrg_liq: 18, roe: 20,
-            dividend_yield: 8, liq_2meses: 2000000, cresc_5a: 8 };
+            dividend_yield: 8, liq_2meses: 2000000, cresc_5a: 8, income_evidence: observedIncome(8) };
         const known = analyzeStock({ ...stock, payout: 64 }, 12);
         const unknown = analyzeStock({ ...stock, payout: null }, 12);
         assert.ok(known.strategies.includes('DIVIDEND'));
         assert.ok(!unknown.strategies.includes('DIVIDEND'));
+        assert.strictEqual(unknown.income_status, 'PAYOUT_UNAVAILABLE');
         assert.strictEqual(unknown.pillars.safety, known.pillars.safety - 2);
         assert.strictEqual(unknown.data_quality, 'PARTIAL');
     });
@@ -634,5 +658,78 @@ describe('stock decision regressions', () => {
         assert.deepStrictEqual(Object.keys(result.pillars), ['quality', 'valuation', 'income', 'safety']);
         assert.ok(result.overall_score >= 7);
         assert.strictEqual(result.signal, 'TOP_PICK');
+    });
+});
+
+describe('dividend recurrence in B3 stocks', () => {
+    const stock = {
+        ticker: 'REND3', cotacao: 20, pl: 6, p_vp: 1.2, roe: 19, roic: 12, mrg_liq: 18,
+        dividend_yield: 12, payout: 72, div_br_patrim: 0.5, cresc_5a: 5, liq_2meses: 20e6
+    };
+
+    test('preserves displayed trailing DY and uses the recurrent reference for Bazin and ranking', () => {
+        const evidence = { ...observedIncome(5), yield_12m: 12, annual_yields: [12, 5, 4] };
+        const result = analyzeStock({ ...stock, income_evidence: evidence }, 14);
+        const recurring = analyzeStock({ ...stock, income_evidence: observedIncome(9) }, 14);
+
+        assert.strictEqual(result.dividend_yield, 12);
+        assert.strictEqual(result.income_reference_yield, 5);
+        assert.ok(Math.abs(result.bazin_price - (20 * 5 / 7)) < 1e-10);
+        assert.ok(!result.strategies.includes('BAZIN'));
+        assert.ok(!result.is_star_income);
+        assert.ok(recurring.pillars.income > result.pillars.income);
+        assert.ok(recurring.score_income > result.score_income);
+    });
+
+    test('distinguishes missing history from verified zero and insufficient recurrence', () => {
+        const missing = analyzeStock(stock, 14);
+        const zero = analyzeStock({ ...stock, income_evidence: observedIncome(0, 0) }, 14);
+        const irregular = analyzeStock({ ...stock, income_evidence: observedIncome(8, 1) }, 14);
+        assert.strictEqual(missing.income_reference_yield, null);
+        assert.strictEqual(missing.income_status, 'UNCONFIRMED');
+        assert.strictEqual(missing.data_quality, 'PARTIAL');
+        assert.strictEqual(missing.score_income, null);
+        assert.strictEqual(zero.income_reference_yield, 0);
+        assert.strictEqual(zero.income_status, 'NOT_RECURRENT');
+        assert.strictEqual(irregular.income_status, 'NOT_RECURRENT');
+        for (const result of [missing, zero, irregular]) {
+            assert.strictEqual(result.bazin_price, null);
+            assert.ok(!result.is_star_income);
+        }
+    });
+
+    test('blocks the income signal when EBITDA coverage or trailing profit cannot support it', () => {
+        const result = analyzeStock({ ...stock, income_evidence: observedIncome(9), divida_ebitda: 4.1 }, 14);
+        const impaired = analyzeStock({ ...stock, income_evidence: observedIncome(9), pl: -8 }, 14);
+        const unknown = analyzeStock({ ...stock, income_evidence: observedIncome(9), div_br_patrim: null }, 14);
+        assert.strictEqual(result.income_status, 'LEVERAGE_RISK');
+        assert.ok(result.warnings.includes('HIGH_NET_DEBT_EBITDA'));
+        assert.notStrictEqual(result.risk_level, 'LOW');
+        assert.strictEqual(impaired.income_status, 'PAYOUT_RISK');
+        assert.strictEqual(unknown.income_status, 'LEVERAGE_UNAVAILABLE');
+        for (const item of [result, impaired, unknown]) {
+            assert.strictEqual(item.bazin_price, null);
+            assert.ok(!item.strategies.includes('DIVIDEND'));
+            assert.ok(!item.is_star_income);
+        }
+    });
+
+    test('uses financial criteria for explicit bank and insurer tickers only', () => {
+        const financial = {
+            ...stock, mrg_liq: 0, roic: 0, roe: 22, p_vp: 0.9, div_br_patrim: null, divida_ebitda: null,
+            income_evidence: observedIncome(8)
+        };
+        const bank = analyzeStock({ ...financial, ticker: 'ITUB4' }, 14);
+        const insurer = analyzeStock({ ...financial, ticker: 'BBSE3' }, 14);
+        const industrial = analyzeStock(financial, 14);
+        for (const item of [bank, insurer]) {
+            assert.strictEqual(item.eligibility, 'ELIGIBLE');
+            assert.ok(item.strategies.includes('DIVIDEND'));
+            assert.ok(item.financial_capital_not_assessed);
+            assert.ok(item.warnings.includes('FINANCIAL_CAPITAL_NOT_ASSESSED'));
+            assert.notStrictEqual(item.risk_level, 'LOW');
+        }
+        assert.ok(industrial.blockers.includes('NON_POSITIVE_MARGIN'));
+        assert.strictEqual(industrial.signal, 'DISTRESSED');
     });
 });
