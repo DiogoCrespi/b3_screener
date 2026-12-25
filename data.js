@@ -1,7 +1,7 @@
 window.INVEST_DATA = {
-  "updatedAt": "24/12/2026, 15:22:04",
+  "updatedAt": "25/12/2026, 15:23:10",
   "economy": {
-    "dollar": 5.652547,
+    "dollar": 5.648479,
     "selic": 13.75,
     "cdi": 13.65
   },
@@ -26,7 +26,7 @@ window.INVEST_DATA = {
       "cresc_5a": 38.9,
       "payout": 59.7075,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 25.55,
         "reference_yield": 7.31,
@@ -36,7 +36,7 @@ window.INVEST_DATA = {
           3.99
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 54.76349190625623,
@@ -103,7 +103,7 @@ window.INVEST_DATA = {
       "cresc_5a": 17.64,
       "payout": 25.2234,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 7.29,
         "reference_yield": 7.29,
@@ -113,7 +113,7 @@ window.INVEST_DATA = {
           17
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 8.06520850320186,
@@ -180,7 +180,7 @@ window.INVEST_DATA = {
       "cresc_5a": 26.98,
       "payout": 35.6194,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 11.38,
         "reference_yield": 11.38,
@@ -190,7 +190,7 @@ window.INVEST_DATA = {
           11.65
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 13.405294362038727,
@@ -255,7 +255,7 @@ window.INVEST_DATA = {
       "cresc_5a": 41.26,
       "payout": 57.504,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 11.98,
         "reference_yield": 11.98,
@@ -265,7 +265,7 @@ window.INVEST_DATA = {
           8.02
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 17.791666666666668,
@@ -329,7 +329,7 @@ window.INVEST_DATA = {
       "cresc_5a": 32.98,
       "payout": 59.59439999999999,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 8.37,
         "reference_yield": 8.37,
@@ -339,7 +339,7 @@ window.INVEST_DATA = {
           6.21
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 22.099607124333005,
@@ -405,7 +405,7 @@ window.INVEST_DATA = {
       "cresc_5a": 20.19,
       "payout": 50.1228,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 7.14,
         "reference_yield": 7.14,
@@ -415,7 +415,7 @@ window.INVEST_DATA = {
           8.75
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 39.50306517235332,
@@ -481,7 +481,7 @@ window.INVEST_DATA = {
       "cresc_5a": 18.12,
       "payout": 47.0298,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 7.9,
         "reference_yield": 7.9,
@@ -491,7 +491,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 56.687850474466146,
@@ -556,17 +556,17 @@ window.INVEST_DATA = {
       "cresc_5a": 8.87,
       "payout": 50.962500000000006,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
-        "yield_12m": 11.25,
+        "yield_12m": 30.12,
         "reference_yield": 4.48,
         "annual_yields": [
-          11.25,
+          30.12,
           4.48,
           4.41
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 11.77185637070416,
@@ -629,7 +629,7 @@ window.INVEST_DATA = {
       "cresc_5a": 5.54,
       "payout": 47.7576,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 8.04,
         "reference_yield": 8.04,
@@ -639,7 +639,7 @@ window.INVEST_DATA = {
           5.01
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 18.196834262684284,
@@ -703,7 +703,7 @@ window.INVEST_DATA = {
       "cresc_5a": 17.58,
       "payout": 30.1356,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 8.38,
         "reference_yield": 4.16,
@@ -713,7 +713,7 @@ window.INVEST_DATA = {
           2.84
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 20.595559670860073,
@@ -758,81 +758,6 @@ window.INVEST_DATA = {
       "dividends_last_3_years": 11
     },
     {
-      "ticker": "VULC3",
-      "issuer_key": "VULC",
-      "share_class": "3",
-      "cotacao": 8.89,
-      "pl": 5.36,
-      "p_vp": 1.01,
-      "psr": 0.752,
-      "dividend_yield": 1.12,
-      "ev_ebit": 5.12,
-      "mrg_ebit": 16.99,
-      "mrg_liq": 14.03,
-      "roic": 17.29,
-      "roe": 18.82,
-      "liq_2meses": 26393100,
-      "patrimonio_liquido": 2799580000,
-      "div_br_patrim": 0.16,
-      "cresc_5a": 11.68,
-      "payout": 6.0032000000000005,
-      "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
-      "income_evidence": {
-        "yield_12m": 8.44,
-        "reference_yield": 8.44,
-        "annual_yields": [
-          8.44,
-          52.57,
-          33.46
-        ],
-        "positive_years": 3,
-        "as_of": "2026-12-22",
-        "source": "yahoo_finance"
-      },
-      "graham_price": 18.123828264281112,
-      "upside": 103.86758452509687,
-      "bazin_price": 10.913687272727273,
-      "bazin_upside": 22.763636363636365,
-      "yield_threshold": 6.875,
-      "selic": 13.75,
-      "score": 10,
-      "strategies": [
-        "QUALITY",
-        "DIVIDEND",
-        "MAGIC",
-        "BAZIN"
-      ],
-      "peg_ratio": 0.45890410958904115,
-      "eligibility": "ELIGIBLE",
-      "signal": "TOP_PICK",
-      "risk_level": "LOW",
-      "data_quality": "COMPLETE",
-      "pillars": {
-        "quality": 8,
-        "valuation": 9,
-        "income": 7,
-        "safety": 10
-      },
-      "overall_score": 8.4,
-      "blockers": [],
-      "warnings": [],
-      "payout_is_estimated": true,
-      "category": "STAR_INCOME",
-      "is_star_income": true,
-      "is_star_growth": true,
-      "is_star_value": true,
-      "score_income": 9.3,
-      "score_growth": 8.52,
-      "score_value": 8.47,
-      "income_reference_yield": 8.44,
-      "income_status": "CONFIRMED",
-      "data_com": "16/12/2026",
-      "data_pagamento": "29/12/2026",
-      "divida_ebitda": 0.56,
-      "dividends_last_3_years": 25
-    },
-    {
       "ticker": "JHSF3",
       "issuer_key": "JHSF",
       "share_class": "3",
@@ -852,7 +777,7 @@ window.INVEST_DATA = {
       "cresc_5a": 20.42,
       "payout": 26.627200000000002,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 8.5,
         "reference_yield": 3.84,
@@ -862,7 +787,7 @@ window.INVEST_DATA = {
           3.81
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 28.27977364835331,
@@ -926,23 +851,23 @@ window.INVEST_DATA = {
       "cresc_5a": -1.75,
       "payout": 35.9281,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
-        "yield_12m": 14.77,
-        "reference_yield": 14.77,
+        "yield_12m": 12.45,
+        "reference_yield": 12.45,
         "annual_yields": [
-          14.77,
-          8.98,
+          12.45,
+          11.3,
           16.02
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 97.8437944334348,
       "upside": 138.41080514969494,
-      "bazin_price": 88.16884363636363,
-      "bazin_upside": 114.83636363636363,
+      "bazin_price": 74.31970909090909,
+      "bazin_upside": 81.09090909090908,
       "yield_threshold": 6.875,
       "selic": 13.75,
       "score": 10,
@@ -974,7 +899,7 @@ window.INVEST_DATA = {
       "score_income": 9.6,
       "score_growth": 5,
       "score_value": 8.35,
-      "income_reference_yield": 14.77,
+      "income_reference_yield": 12.45,
       "income_status": "CONFIRMED",
       "data_com": "21/12/2026",
       "data_pagamento": "22/03/2027",
@@ -1001,7 +926,7 @@ window.INVEST_DATA = {
       "cresc_5a": 7.72,
       "payout": 61.845,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 9.5,
         "reference_yield": 8.49,
@@ -1011,7 +936,7 @@ window.INVEST_DATA = {
           7.37
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 30.180885607937427,
@@ -1076,7 +1001,7 @@ window.INVEST_DATA = {
       "cresc_5a": 10.33,
       "payout": 19.8288,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 4.67,
         "reference_yield": 2.72,
@@ -1086,7 +1011,7 @@ window.INVEST_DATA = {
           1.69
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 20.539476281192012,
@@ -1149,23 +1074,23 @@ window.INVEST_DATA = {
       "cresc_5a": 6.57,
       "payout": 39.2544,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
-        "yield_12m": 10.48,
-        "reference_yield": 10.48,
+        "yield_12m": 10.18,
+        "reference_yield": 10.18,
         "annual_yields": [
-          10.48,
-          13.47,
+          10.18,
+          14.81,
           10.42
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 21.60332326154244,
       "upside": 98.74262430121841,
-      "bazin_price": 16.569832727272725,
-      "bazin_upside": 52.43636363636364,
+      "bazin_price": 16.095505454545453,
+      "bazin_upside": 48.07272727272726,
       "yield_threshold": 6.875,
       "selic": 13.75,
       "score": 10,
@@ -1196,7 +1121,7 @@ window.INVEST_DATA = {
       "score_income": 10,
       "score_growth": 7.06,
       "score_value": 8.44,
-      "income_reference_yield": 10.48,
+      "income_reference_yield": 10.18,
       "income_status": "CONFIRMED",
       "data_com": "22/12/2026",
       "data_pagamento": "30/12/2027",
@@ -1223,7 +1148,7 @@ window.INVEST_DATA = {
       "cresc_5a": 5.9,
       "payout": 26.5122,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 9.26,
         "reference_yield": 4.04,
@@ -1233,7 +1158,7 @@ window.INVEST_DATA = {
           1.52
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 56.720117393846394,
@@ -1276,6 +1201,78 @@ window.INVEST_DATA = {
       "dividends_last_3_years": 8
     },
     {
+      "ticker": "RIAA3",
+      "issuer_key": "RIAA",
+      "share_class": "3",
+      "cotacao": 5.26,
+      "pl": 1.71,
+      "p_vp": 0.49,
+      "psr": 0.247,
+      "dividend_yield": 6.43,
+      "ev_ebit": 3.79,
+      "mrg_ebit": 9.83,
+      "mrg_liq": 14.39,
+      "roic": 8.75,
+      "roe": 28.33,
+      "liq_2meses": 21543100,
+      "patrimonio_liquido": 5445340000,
+      "div_br_patrim": 0.25,
+      "cresc_5a": 6.98,
+      "payout": 10.995299999999999,
+      "data_source": "fundamentus",
+      "collected_at": "2026-12-25T18:22:06.711Z",
+      "income_evidence": {
+        "yield_12m": 6.44,
+        "reference_yield": 6.44,
+        "annual_yields": [
+          6.44,
+          58.81,
+          2.29
+        ],
+        "positive_years": 3,
+        "as_of": "2026-12-23",
+        "source": "yahoo_finance"
+      },
+      "graham_price": 27.25717911127615,
+      "upside": 418.1973215071512,
+      "bazin_price": 4.927185454545454,
+      "bazin_upside": -6.327272727272726,
+      "yield_threshold": 6.875,
+      "selic": 13.75,
+      "score": 10,
+      "strategies": [
+        "VALUE"
+      ],
+      "peg_ratio": 0.2449856733524355,
+      "eligibility": "ELIGIBLE",
+      "signal": "TOP_PICK",
+      "risk_level": "LOW",
+      "data_quality": "COMPLETE",
+      "pillars": {
+        "quality": 7,
+        "valuation": 10,
+        "income": 5,
+        "safety": 10
+      },
+      "overall_score": 7.95,
+      "blockers": [],
+      "warnings": [],
+      "payout_is_estimated": true,
+      "category": "STAR_VALUE",
+      "is_star_income": false,
+      "is_star_growth": false,
+      "is_star_value": true,
+      "score_income": 8.28,
+      "score_growth": 7.59,
+      "score_value": 10,
+      "income_reference_yield": 6.44,
+      "income_status": "CONFIRMED",
+      "data_com": "30/09/2026",
+      "data_pagamento": null,
+      "divida_ebitda": 0.46,
+      "dividends_last_3_years": 6
+    },
+    {
       "ticker": "MULT3",
       "issuer_key": "MULT",
       "share_class": "3",
@@ -1295,23 +1292,23 @@ window.INVEST_DATA = {
       "cresc_5a": 18.61,
       "payout": 38.4396,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 4.12,
-        "reference_yield": 4.12,
+        "reference_yield": 4,
         "annual_yields": [
           4.12,
-          4.83,
-          2.05
+          4,
+          2.89
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 30.394703760408277,
       "upside": 7.935737785540753,
-      "bazin_price": 16.87552,
-      "bazin_upside": -40.07272727272727,
+      "bazin_price": 16.384,
+      "bazin_upside": -41.81818181818182,
       "yield_threshold": 6.875,
       "selic": 13.75,
       "score": 10,
@@ -1339,10 +1336,10 @@ window.INVEST_DATA = {
       "is_star_income": false,
       "is_star_growth": true,
       "is_star_value": false,
-      "score_income": 7.1,
+      "score_income": 7.04,
       "score_growth": 9.79,
       "score_value": 2.74,
-      "income_reference_yield": 4.12,
+      "income_reference_yield": 4,
       "income_status": "CONFIRMED",
       "data_com": "28/12/2026",
       "data_pagamento": "30/12/2027",
@@ -1369,7 +1366,7 @@ window.INVEST_DATA = {
       "cresc_5a": 15.84,
       "payout": 25.9341,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 11.49,
         "reference_yield": 7.9,
@@ -1379,7 +1376,7 @@ window.INVEST_DATA = {
           7.23
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 18.26953749814692,
@@ -1443,7 +1440,7 @@ window.INVEST_DATA = {
       "cresc_5a": 19.43,
       "payout": 56.82000000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 9.11,
         "reference_yield": 9.11,
@@ -1453,7 +1450,7 @@ window.INVEST_DATA = {
           3.24
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 10.878386172327481,
@@ -1518,7 +1515,7 @@ window.INVEST_DATA = {
       "cresc_5a": 21.28,
       "payout": 26.815499999999997,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.82,
         "reference_yield": 2.99,
@@ -1528,7 +1525,7 @@ window.INVEST_DATA = {
           2.35
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 9.625882771141605,
@@ -1592,7 +1589,7 @@ window.INVEST_DATA = {
       "cresc_5a": 7.77,
       "payout": 7.6923,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": null,
       "graham_price": 66.9955400079168,
       "upside": 387.95003647426654,
@@ -1655,7 +1652,7 @@ window.INVEST_DATA = {
       "cresc_5a": 9.35,
       "payout": 38.7846,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 7.43,
         "reference_yield": 1.3,
@@ -1665,7 +1662,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 24.562760592425118,
@@ -1728,7 +1725,7 @@ window.INVEST_DATA = {
       "cresc_5a": 20.22,
       "payout": 14.8896,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 9.09,
         "reference_yield": 2.54,
@@ -1738,7 +1735,7 @@ window.INVEST_DATA = {
           1.06
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 34.611335584817716,
@@ -1782,76 +1779,77 @@ window.INVEST_DATA = {
       "dividends_last_3_years": 3
     },
     {
-      "ticker": "RIAA3",
-      "issuer_key": "RIAA",
+      "ticker": "VULC3",
+      "issuer_key": "VULC",
       "share_class": "3",
-      "cotacao": 5.26,
-      "pl": 1.71,
-      "p_vp": 0.49,
-      "psr": 0.247,
-      "dividend_yield": 6.43,
-      "ev_ebit": 3.79,
-      "mrg_ebit": 9.83,
-      "mrg_liq": 14.39,
-      "roic": 8.75,
-      "roe": 28.33,
-      "liq_2meses": 21543100,
-      "patrimonio_liquido": 5445340000,
-      "div_br_patrim": 0.25,
-      "cresc_5a": 6.98,
-      "payout": 10.995299999999999,
+      "cotacao": 8.89,
+      "pl": 5.36,
+      "p_vp": 1.01,
+      "psr": 0.752,
+      "dividend_yield": 1.12,
+      "ev_ebit": 5.12,
+      "mrg_ebit": 16.99,
+      "mrg_liq": 14.03,
+      "roic": 17.29,
+      "roe": 18.82,
+      "liq_2meses": 26393100,
+      "patrimonio_liquido": 2799580000,
+      "div_br_patrim": 0.16,
+      "cresc_5a": 11.68,
+      "payout": 6.0032000000000005,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
-        "yield_12m": 63.01,
-        "reference_yield": 2.29,
+        "yield_12m": 1.12,
+        "reference_yield": 1.12,
         "annual_yields": [
-          63.01,
-          2.24,
-          2.29
+          1.12,
+          59.88,
+          33.46
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
-      "graham_price": 27.25717911127615,
-      "upside": 418.1973215071512,
-      "bazin_price": 1.7520581818181817,
-      "bazin_upside": -66.69090909090909,
+      "graham_price": 18.123828264281112,
+      "upside": 103.86758452509687,
+      "bazin_price": 1.4482618181818183,
+      "bazin_upside": -83.70909090909092,
       "yield_threshold": 6.875,
       "selic": 13.75,
       "score": 10,
       "strategies": [
-        "VALUE"
+        "QUALITY",
+        "MAGIC"
       ],
-      "peg_ratio": 0.2449856733524355,
+      "peg_ratio": 0.45890410958904115,
       "eligibility": "ELIGIBLE",
       "signal": "TOP_PICK",
       "risk_level": "LOW",
       "data_quality": "COMPLETE",
       "pillars": {
-        "quality": 7,
-        "valuation": 10,
+        "quality": 8,
+        "valuation": 9,
         "income": 3,
         "safety": 10
       },
-      "overall_score": 7.55,
+      "overall_score": 7.6,
       "blockers": [],
       "warnings": [],
       "payout_is_estimated": true,
-      "category": "STAR_VALUE",
+      "category": "STAR_GROWTH",
       "is_star_income": false,
-      "is_star_growth": false,
+      "is_star_growth": true,
       "is_star_value": true,
-      "score_income": 6.17,
-      "score_growth": 7.59,
-      "score_value": 10,
-      "income_reference_yield": 2.29,
+      "score_income": 5.57,
+      "score_growth": 8.52,
+      "score_value": 8.47,
+      "income_reference_yield": 1.12,
       "income_status": "CONFIRMED",
-      "data_com": "30/09/2026",
-      "data_pagamento": null,
-      "divida_ebitda": 0.46,
-      "dividends_last_3_years": 6
+      "data_com": "16/12/2026",
+      "data_pagamento": "29/12/2026",
+      "divida_ebitda": 0.56,
+      "dividends_last_3_years": 25
     },
     {
       "ticker": "CSUD3",
@@ -1873,17 +1871,17 @@ window.INVEST_DATA = {
       "cresc_5a": 6.63,
       "payout": 33.11,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 5.5,
         "reference_yield": 5.5,
         "annual_yields": [
           5.5,
-          21.57,
-          6.59
+          20.27,
+          7.9
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 24.681225329756437,
@@ -1945,7 +1943,7 @@ window.INVEST_DATA = {
       "cresc_5a": 32.29,
       "payout": 42.2617,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 5.51,
         "reference_yield": 5.51,
@@ -1955,7 +1953,7 @@ window.INVEST_DATA = {
           6.72
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 45.95606328451449,
@@ -2017,7 +2015,7 @@ window.INVEST_DATA = {
       "cresc_5a": 4.72,
       "payout": 41.582899999999995,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 6.31,
         "reference_yield": 5.52,
@@ -2027,7 +2025,7 @@ window.INVEST_DATA = {
           2.05
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 43.32675721472299,
@@ -2085,7 +2083,7 @@ window.INVEST_DATA = {
       "cresc_5a": 8.24,
       "payout": 39.675200000000004,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 14.51,
         "reference_yield": 14.51,
@@ -2095,7 +2093,7 @@ window.INVEST_DATA = {
           4.64
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 20.625557575593835,
@@ -2158,7 +2156,7 @@ window.INVEST_DATA = {
       "cresc_5a": -2.06,
       "payout": 39.0852,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 7.53,
         "reference_yield": 7.53,
@@ -2168,7 +2166,7 @@ window.INVEST_DATA = {
           7.09
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 16.373969174812736,
@@ -2233,7 +2231,7 @@ window.INVEST_DATA = {
       "cresc_5a": 15.12,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -2243,7 +2241,7 @@ window.INVEST_DATA = {
           2.62
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 26.210918476535998,
@@ -2307,7 +2305,7 @@ window.INVEST_DATA = {
       "cresc_5a": 5.11,
       "payout": 46.6767,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 7.8,
         "reference_yield": 7.43,
@@ -2317,7 +2315,7 @@ window.INVEST_DATA = {
           3.78
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 255.4067818265942,
@@ -2360,83 +2358,6 @@ window.INVEST_DATA = {
       "dividends_last_3_years": 31
     },
     {
-      "ticker": "BMGB4",
-      "issuer_key": "BMGB",
-      "share_class": "4",
-      "cotacao": 4.93,
-      "pl": 5.17,
-      "p_vp": 0.73,
-      "psr": 0,
-      "dividend_yield": 6.09,
-      "ev_ebit": 0,
-      "mrg_ebit": 0,
-      "mrg_liq": 0,
-      "roic": 0,
-      "roe": 14.1,
-      "liq_2meses": 13077700,
-      "patrimonio_liquido": 4384430000,
-      "div_br_patrim": 0,
-      "cresc_5a": 8.74,
-      "payout": 31.4853,
-      "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
-      "income_evidence": {
-        "yield_12m": 9.04,
-        "reference_yield": 8.02,
-        "annual_yields": [
-          9.04,
-          8.02,
-          7.4
-        ],
-        "positive_years": 3,
-        "as_of": "2026-12-22",
-        "source": "yahoo_finance"
-      },
-      "graham_price": 12.03736630859866,
-      "upside": 144.16564520484098,
-      "bazin_price": 5.75106909090909,
-      "bazin_upside": 16.654545454545456,
-      "yield_threshold": 6.875,
-      "selic": 13.75,
-      "score": 9,
-      "strategies": [
-        "DIVIDEND",
-        "VALUE",
-        "BAZIN"
-      ],
-      "peg_ratio": 0.591533180778032,
-      "eligibility": "ELIGIBLE",
-      "signal": "TOP_PICK",
-      "risk_level": "MEDIUM",
-      "data_quality": "PARTIAL",
-      "pillars": {
-        "quality": 5,
-        "valuation": 10,
-        "income": 8,
-        "safety": 6
-      },
-      "overall_score": 7.25,
-      "blockers": [],
-      "warnings": [
-        "FINANCIAL_CAPITAL_NOT_ASSESSED"
-      ],
-      "payout_is_estimated": true,
-      "category": "STAR_INCOME",
-      "is_star_income": true,
-      "is_star_growth": false,
-      "is_star_value": true,
-      "score_income": 8.28,
-      "score_growth": 6.85,
-      "score_value": 9.31,
-      "income_reference_yield": 8.02,
-      "income_status": "CONFIRMED",
-      "financial_capital_not_assessed": true,
-      "data_com": "30/12/2026",
-      "data_pagamento": "18/01/2027",
-      "divida_ebitda": null,
-      "dividends_last_3_years": 13
-    },
-    {
       "ticker": "BBDC3",
       "issuer_key": "BBDC",
       "share_class": "3",
@@ -2456,7 +2377,7 @@ window.INVEST_DATA = {
       "cresc_5a": 13.06,
       "payout": 60.534,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 11.22,
         "reference_yield": 9.33,
@@ -2466,7 +2387,7 @@ window.INVEST_DATA = {
           5.7
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 29.402355038013134,
@@ -2533,7 +2454,7 @@ window.INVEST_DATA = {
       "cresc_5a": 4.52,
       "payout": 65.4684,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 11.39,
         "reference_yield": 8.07,
@@ -2543,7 +2464,7 @@ window.INVEST_DATA = {
           6.33
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 49.06225959114058,
@@ -2610,7 +2531,7 @@ window.INVEST_DATA = {
       "cresc_5a": 10,
       "payout": 60.989,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 8.59,
         "reference_yield": 7.42,
@@ -2620,7 +2541,7 @@ window.INVEST_DATA = {
           6.37
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 23.587285456602835,
@@ -2686,7 +2607,7 @@ window.INVEST_DATA = {
       "cresc_5a": 13.02,
       "payout": 61.7044,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 8.76,
         "reference_yield": 6.14,
@@ -2696,7 +2617,7 @@ window.INVEST_DATA = {
           3.31
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 57.62980270613202,
@@ -2761,7 +2682,7 @@ window.INVEST_DATA = {
       "cresc_5a": 1.93,
       "payout": 60.858000000000004,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 8.05,
         "reference_yield": 8.05,
@@ -2771,7 +2692,7 @@ window.INVEST_DATA = {
           4.28
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 2.190079868391099,
@@ -2835,7 +2756,7 @@ window.INVEST_DATA = {
       "cresc_5a": 3.39,
       "payout": 40.882799999999996,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 4.83,
         "reference_yield": 4.83,
@@ -2845,7 +2766,7 @@ window.INVEST_DATA = {
           5.25
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 34.935071192142566,
@@ -2905,7 +2826,7 @@ window.INVEST_DATA = {
       "cresc_5a": 25.03,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -2915,7 +2836,7 @@ window.INVEST_DATA = {
           7.32
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 13.1512558455939,
@@ -2978,7 +2899,7 @@ window.INVEST_DATA = {
       "cresc_5a": 4.99,
       "payout": 20.4498,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.78,
         "reference_yield": 3.78,
@@ -2988,7 +2909,7 @@ window.INVEST_DATA = {
           4.98
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 53.09771901291021,
@@ -3046,7 +2967,7 @@ window.INVEST_DATA = {
       "cresc_5a": 18.03,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": null,
       "graham_price": 52.93738305516976,
       "upside": 171.47375925728082,
@@ -3108,7 +3029,7 @@ window.INVEST_DATA = {
       "cresc_5a": 24.86,
       "payout": 25.915,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 1.94,
         "reference_yield": 1.94,
@@ -3118,7 +3039,7 @@ window.INVEST_DATA = {
           1.77
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 21.024088721432676,
@@ -3181,7 +3102,7 @@ window.INVEST_DATA = {
       "cresc_5a": 16.32,
       "payout": 28.0228,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.16,
         "reference_yield": 1.96,
@@ -3191,7 +3112,7 @@ window.INVEST_DATA = {
           1.45
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 22.493265279079644,
@@ -3236,6 +3157,81 @@ window.INVEST_DATA = {
       "dividends_last_3_years": 9
     },
     {
+      "ticker": "BMGB4",
+      "issuer_key": "BMGB",
+      "share_class": "4",
+      "cotacao": 4.93,
+      "pl": 5.17,
+      "p_vp": 0.73,
+      "psr": 0,
+      "dividend_yield": 6.09,
+      "ev_ebit": 0,
+      "mrg_ebit": 0,
+      "mrg_liq": 0,
+      "roic": 0,
+      "roe": 14.1,
+      "liq_2meses": 13077700,
+      "patrimonio_liquido": 4384430000,
+      "div_br_patrim": 0,
+      "cresc_5a": 8.74,
+      "payout": 31.4853,
+      "data_source": "fundamentus",
+      "collected_at": "2026-12-25T18:22:06.711Z",
+      "income_evidence": {
+        "yield_12m": 6.09,
+        "reference_yield": 6.09,
+        "annual_yields": [
+          6.09,
+          10.97,
+          7.4
+        ],
+        "positive_years": 3,
+        "as_of": "2026-12-23",
+        "source": "yahoo_finance"
+      },
+      "graham_price": 12.03736630859866,
+      "upside": 144.16564520484098,
+      "bazin_price": 4.3670836363636365,
+      "bazin_upside": -11.418181818181806,
+      "yield_threshold": 6.875,
+      "selic": 13.75,
+      "score": 8,
+      "strategies": [
+        "VALUE"
+      ],
+      "peg_ratio": 0.591533180778032,
+      "eligibility": "ELIGIBLE",
+      "signal": "TOP_PICK",
+      "risk_level": "MEDIUM",
+      "data_quality": "PARTIAL",
+      "pillars": {
+        "quality": 5,
+        "valuation": 10,
+        "income": 6,
+        "safety": 6
+      },
+      "overall_score": 6.85,
+      "blockers": [],
+      "warnings": [
+        "FINANCIAL_CAPITAL_NOT_ASSESSED"
+      ],
+      "payout_is_estimated": true,
+      "category": "STAR_VALUE",
+      "is_star_income": false,
+      "is_star_growth": false,
+      "is_star_value": true,
+      "score_income": 7.3,
+      "score_growth": 6.85,
+      "score_value": 9.31,
+      "income_reference_yield": 6.09,
+      "income_status": "CONFIRMED",
+      "financial_capital_not_assessed": true,
+      "data_com": "30/12/2026",
+      "data_pagamento": "18/01/2027",
+      "divida_ebitda": null,
+      "dividends_last_3_years": 13
+    },
+    {
       "ticker": "PRIO3",
       "issuer_key": "PRIO",
       "share_class": "3",
@@ -3255,7 +3251,7 @@ window.INVEST_DATA = {
       "cresc_5a": 34.1,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -3265,7 +3261,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 74.90210019594942,
@@ -3329,17 +3325,17 @@ window.INVEST_DATA = {
       "cresc_5a": -0.24,
       "payout": 19.4895,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.52,
         "reference_yield": 3.52,
         "annual_yields": [
           3.52,
-          21.13,
-          10.54
+          20.09,
+          11.59
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 37.11773154862995,
@@ -3404,7 +3400,7 @@ window.INVEST_DATA = {
       "cresc_5a": 10.97,
       "payout": 12.2265,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.94,
         "reference_yield": 2.94,
@@ -3414,7 +3410,7 @@ window.INVEST_DATA = {
           2.93
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 36.11019147121294,
@@ -3476,7 +3472,7 @@ window.INVEST_DATA = {
       "cresc_5a": 5.05,
       "payout": 81.5864,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 17.14,
         "reference_yield": 17.14,
@@ -3486,7 +3482,7 @@ window.INVEST_DATA = {
           27.65
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 26.62802129964986,
@@ -3549,7 +3545,7 @@ window.INVEST_DATA = {
       "cresc_5a": -0.03,
       "payout": 74.4444,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 13.62,
         "reference_yield": 13.62,
@@ -3559,7 +3555,7 @@ window.INVEST_DATA = {
           30.82
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 22.92384118454654,
@@ -3624,7 +3620,7 @@ window.INVEST_DATA = {
       "cresc_5a": 11.91,
       "payout": 6.2664,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 7.55,
         "reference_yield": 3.55,
@@ -3634,7 +3630,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 5.824132969849215,
@@ -3696,7 +3692,7 @@ window.INVEST_DATA = {
       "cresc_5a": 8.25,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 7.45,
         "reference_yield": 5.46,
@@ -3706,7 +3702,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 24.83512063154147,
@@ -3768,7 +3764,7 @@ window.INVEST_DATA = {
       "cresc_5a": 0.72,
       "payout": 66.6245,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 5.87,
         "reference_yield": 5.87,
@@ -3778,7 +3774,7 @@ window.INVEST_DATA = {
           7.39
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 9.528430459538683,
@@ -3834,7 +3830,7 @@ window.INVEST_DATA = {
       "cresc_5a": 32.13,
       "payout": 18.9052,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.95,
         "reference_yield": 2.12,
@@ -3844,7 +3840,7 @@ window.INVEST_DATA = {
           0.89
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 53.30804839683146,
@@ -3904,7 +3900,7 @@ window.INVEST_DATA = {
       "cresc_5a": 18.61,
       "payout": 44.387100000000004,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 5.24,
         "reference_yield": 2.62,
@@ -3914,7 +3910,7 @@ window.INVEST_DATA = {
           1.01
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 24.702476407116897,
@@ -3954,6 +3950,77 @@ window.INVEST_DATA = {
       "income_status": "CONFIRMED"
     },
     {
+      "ticker": "BMEB3",
+      "issuer_key": "BMEB",
+      "share_class": "3",
+      "cotacao": 42.63,
+      "pl": 6.25,
+      "p_vp": 1.58,
+      "psr": 0,
+      "dividend_yield": 6.87,
+      "ev_ebit": 0,
+      "mrg_ebit": 0,
+      "mrg_liq": 0,
+      "roic": 0,
+      "roe": 25.34,
+      "liq_2meses": 201203,
+      "patrimonio_liquido": 3329090000,
+      "div_br_patrim": 0,
+      "cresc_5a": 22.75,
+      "payout": 42.9375,
+      "data_source": "fundamentus",
+      "collected_at": "2026-12-25T18:22:06.711Z",
+      "income_evidence": {
+        "yield_12m": 7.5,
+        "reference_yield": 5.84,
+        "annual_yields": [
+          7.5,
+          0.05,
+          5.84
+        ],
+        "positive_years": 3,
+        "as_of": "2026-12-23",
+        "source": "yahoo_finance"
+      },
+      "graham_price": 64.3484424880114,
+      "upside": 50.94638162798826,
+      "bazin_price": 36.212247272727275,
+      "bazin_upside": -15.054545454545455,
+      "yield_threshold": 6.875,
+      "selic": 13.75,
+      "score": 8,
+      "strategies": [
+        "GROWTH"
+      ],
+      "peg_ratio": 0.27472527472527475,
+      "eligibility": "ELIGIBLE",
+      "signal": "OPPORTUNITY",
+      "risk_level": "MEDIUM",
+      "data_quality": "PARTIAL",
+      "pillars": {
+        "quality": 7.5,
+        "valuation": 8.333333333333334,
+        "income": 6,
+        "safety": 5
+      },
+      "overall_score": 7.08,
+      "blockers": [],
+      "warnings": [
+        "FINANCIAL_CAPITAL_NOT_ASSESSED"
+      ],
+      "payout_is_estimated": true,
+      "category": "OPPORTUNITY",
+      "is_star_income": false,
+      "is_star_growth": false,
+      "is_star_value": false,
+      "score_income": 6.97,
+      "score_growth": 10,
+      "score_value": 4.02,
+      "income_reference_yield": 5.84,
+      "income_status": "CONFIRMED",
+      "financial_capital_not_assessed": true
+    },
+    {
       "ticker": "INTB3",
       "issuer_key": "INTB",
       "share_class": "3",
@@ -3973,7 +4040,7 @@ window.INVEST_DATA = {
       "cresc_5a": 4.26,
       "payout": 18.1332,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.19,
         "reference_yield": 2.19,
@@ -3983,7 +4050,7 @@ window.INVEST_DATA = {
           4.1
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 20.988085135943933,
@@ -4041,7 +4108,7 @@ window.INVEST_DATA = {
       "cresc_5a": 5.27,
       "payout": 33.7594,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 4.2,
         "reference_yield": 4.2,
@@ -4051,7 +4118,7 @@ window.INVEST_DATA = {
           7.22
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 30.668764945892356,
@@ -4088,60 +4155,60 @@ window.INVEST_DATA = {
       "income_status": "CONFIRMED"
     },
     {
-      "ticker": "BMEB3",
+      "ticker": "BMEB4",
       "issuer_key": "BMEB",
-      "share_class": "3",
-      "cotacao": 42.63,
-      "pl": 6.25,
-      "p_vp": 1.58,
+      "share_class": "4",
+      "cotacao": 52.18,
+      "pl": 7.65,
+      "p_vp": 1.94,
       "psr": 0,
-      "dividend_yield": 6.87,
+      "dividend_yield": 6.18,
       "ev_ebit": 0,
       "mrg_ebit": 0,
       "mrg_liq": 0,
       "roic": 0,
       "roe": 25.34,
-      "liq_2meses": 201203,
+      "liq_2meses": 1375190,
       "patrimonio_liquido": 3329090000,
       "div_br_patrim": 0,
       "cresc_5a": 22.75,
-      "payout": 42.9375,
+      "payout": 47.277,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
-        "yield_12m": 7.5,
-        "reference_yield": 3.59,
+        "yield_12m": 6.74,
+        "reference_yield": 5.8,
         "annual_yields": [
-          7.5,
-          2.3,
-          3.59
+          6.74,
+          0.05,
+          5.8
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
-      "graham_price": 64.3484424880114,
-      "upside": 50.94638162798826,
-      "bazin_price": 22.26061090909091,
-      "bazin_upside": -47.78181818181818,
+      "graham_price": 64.24861222023081,
+      "upside": 23.12880839446303,
+      "bazin_price": 44.020945454545455,
+      "bazin_upside": -15.636363636363637,
       "yield_threshold": 6.875,
       "selic": 13.75,
       "score": 8,
       "strategies": [
         "GROWTH"
       ],
-      "peg_ratio": 0.27472527472527475,
+      "peg_ratio": 0.3362637362637363,
       "eligibility": "ELIGIBLE",
       "signal": "OPPORTUNITY",
       "risk_level": "MEDIUM",
       "data_quality": "PARTIAL",
       "pillars": {
         "quality": 7.5,
-        "valuation": 8.333333333333334,
-        "income": 4,
-        "safety": 5
+        "valuation": 6.666666666666667,
+        "income": 6,
+        "safety": 6
       },
-      "overall_score": 6.67,
+      "overall_score": 6.72,
       "blockers": [],
       "warnings": [
         "FINANCIAL_CAPITAL_NOT_ASSESSED"
@@ -4151,10 +4218,10 @@ window.INVEST_DATA = {
       "is_star_income": false,
       "is_star_growth": false,
       "is_star_value": false,
-      "score_income": 5.83,
+      "score_income": 7.15,
       "score_growth": 10,
-      "score_value": 4.02,
-      "income_reference_yield": 3.59,
+      "score_value": 3.19,
+      "income_reference_yield": 5.8,
       "income_status": "CONFIRMED",
       "financial_capital_not_assessed": true
     },
@@ -4178,7 +4245,7 @@ window.INVEST_DATA = {
       "cresc_5a": 7.7,
       "payout": 31.633199999999995,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.03,
         "reference_yield": 3.03,
@@ -4188,7 +4255,7 @@ window.INVEST_DATA = {
           4.15
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 45.48096495618535,
@@ -4244,7 +4311,7 @@ window.INVEST_DATA = {
       "cresc_5a": 10,
       "payout": 55.3974,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 7.62,
         "reference_yield": 6.58,
@@ -4254,7 +4321,7 @@ window.INVEST_DATA = {
           5.65
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 23.65504277376242,
@@ -4313,7 +4380,7 @@ window.INVEST_DATA = {
       "cresc_5a": 32.29,
       "payout": 42.26200000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": null,
       "graham_price": 45.97455963813399,
       "upside": 61.031732532868624,
@@ -4370,7 +4437,7 @@ window.INVEST_DATA = {
       "cresc_5a": 6.07,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -4380,7 +4447,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 11.401205085254,
@@ -4439,7 +4506,7 @@ window.INVEST_DATA = {
       "cresc_5a": 8.38,
       "payout": 26.417199999999998,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.13,
         "reference_yield": 2.13,
@@ -4449,7 +4516,7 @@ window.INVEST_DATA = {
           2.62
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 14.039242564214401,
@@ -4486,77 +4553,6 @@ window.INVEST_DATA = {
       "income_status": "CONFIRMED"
     },
     {
-      "ticker": "BMEB4",
-      "issuer_key": "BMEB",
-      "share_class": "4",
-      "cotacao": 52.18,
-      "pl": 7.65,
-      "p_vp": 1.94,
-      "psr": 0,
-      "dividend_yield": 6.18,
-      "ev_ebit": 0,
-      "mrg_ebit": 0,
-      "mrg_liq": 0,
-      "roic": 0,
-      "roe": 25.34,
-      "liq_2meses": 1375190,
-      "patrimonio_liquido": 3329090000,
-      "div_br_patrim": 0,
-      "cresc_5a": 22.75,
-      "payout": 47.277,
-      "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
-      "income_evidence": {
-        "yield_12m": 6.74,
-        "reference_yield": 3.57,
-        "annual_yields": [
-          6.74,
-          2.28,
-          3.57
-        ],
-        "positive_years": 3,
-        "as_of": "2026-12-22",
-        "source": "yahoo_finance"
-      },
-      "graham_price": 64.24861222023081,
-      "upside": 23.12880839446303,
-      "bazin_price": 27.095650909090907,
-      "bazin_upside": -48.07272727272728,
-      "yield_threshold": 6.875,
-      "selic": 13.75,
-      "score": 8,
-      "strategies": [
-        "GROWTH"
-      ],
-      "peg_ratio": 0.3362637362637363,
-      "eligibility": "ELIGIBLE",
-      "signal": "OPPORTUNITY",
-      "risk_level": "MEDIUM",
-      "data_quality": "PARTIAL",
-      "pillars": {
-        "quality": 7.5,
-        "valuation": 6.666666666666667,
-        "income": 4,
-        "safety": 6
-      },
-      "overall_score": 6.32,
-      "blockers": [],
-      "warnings": [
-        "FINANCIAL_CAPITAL_NOT_ASSESSED"
-      ],
-      "payout_is_estimated": true,
-      "category": "OPPORTUNITY",
-      "is_star_income": false,
-      "is_star_growth": false,
-      "is_star_value": false,
-      "score_income": 6.02,
-      "score_growth": 10,
-      "score_value": 3.19,
-      "income_reference_yield": 3.57,
-      "income_status": "CONFIRMED",
-      "financial_capital_not_assessed": true
-    },
-    {
       "ticker": "EZTC3",
       "issuer_key": "EZTC",
       "share_class": "3",
@@ -4576,7 +4572,7 @@ window.INVEST_DATA = {
       "cresc_5a": 10.78,
       "payout": 17.287000000000003,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.84,
         "reference_yield": 2.84,
@@ -4586,7 +4582,7 @@ window.INVEST_DATA = {
           8.92
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 26.95347301860198,
@@ -4644,7 +4640,7 @@ window.INVEST_DATA = {
       "cresc_5a": 41.45,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -4654,7 +4650,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 5.49287542711598,
@@ -4714,7 +4710,7 @@ window.INVEST_DATA = {
       "cresc_5a": 2.94,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -4724,7 +4720,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 15.048863775376512,
@@ -4782,7 +4778,7 @@ window.INVEST_DATA = {
       "cresc_5a": 2.65,
       "payout": 20.787200000000002,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 4.48,
         "reference_yield": 4.48,
@@ -4792,7 +4788,7 @@ window.INVEST_DATA = {
           17.86
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 7.611243951073874,
@@ -4850,17 +4846,17 @@ window.INVEST_DATA = {
       "cresc_5a": 16.32,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
-        "yield_12m": 10.69,
-        "reference_yield": 10.69,
+        "yield_12m": 18.84,
+        "reference_yield": 12.16,
         "annual_yields": [
-          10.69,
+          18.84,
           10.45,
           12.16
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 7.185643056502192,
@@ -4895,7 +4891,7 @@ window.INVEST_DATA = {
       "score_income": null,
       "score_growth": 6.92,
       "score_value": 10,
-      "income_reference_yield": 10.69,
+      "income_reference_yield": 12.16,
       "income_status": "PAYOUT_UNAVAILABLE"
     },
     {
@@ -4918,7 +4914,7 @@ window.INVEST_DATA = {
       "cresc_5a": 7.7,
       "payout": 31.651200000000003,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.14,
         "reference_yield": 3.14,
@@ -4928,7 +4924,7 @@ window.INVEST_DATA = {
           4.3
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 15.18000169967501,
@@ -4984,17 +4980,17 @@ window.INVEST_DATA = {
       "cresc_5a": 8.69,
       "payout": 40.293,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
-        "yield_12m": 11.1,
+        "yield_12m": 12.52,
         "reference_yield": 9.62,
         "annual_yields": [
-          11.1,
+          12.52,
           9.62,
           8.23
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 45.90183205126042,
@@ -5056,7 +5052,7 @@ window.INVEST_DATA = {
       "cresc_5a": 12.17,
       "payout": 43.507799999999996,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 4.19,
         "reference_yield": 3.99,
@@ -5066,7 +5062,7 @@ window.INVEST_DATA = {
           3.99
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 14.106270301472557,
@@ -5122,7 +5118,7 @@ window.INVEST_DATA = {
       "cresc_5a": 3.8,
       "payout": 72.8475,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 8.83,
         "reference_yield": 0,
@@ -5132,7 +5128,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 48.88596355964644,
@@ -5190,23 +5186,23 @@ window.INVEST_DATA = {
       "cresc_5a": 3.76,
       "payout": 13.671,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
-        "yield_12m": 1.86,
-        "reference_yield": 1.86,
+        "yield_12m": 3.71,
+        "reference_yield": 3.71,
         "annual_yields": [
-          1.86,
+          3.71,
           2.31,
           4.17
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 77.90811080249321,
       "upside": 61.06700600060619,
-      "bazin_price": 13.086283636363635,
-      "bazin_upside": -72.94545454545455,
+      "bazin_price": 26.102210909090903,
+      "bazin_upside": -46.03636363636364,
       "yield_threshold": 6.875,
       "selic": 13.75,
       "score": 7,
@@ -5230,10 +5226,10 @@ window.INVEST_DATA = {
       "is_star_income": false,
       "is_star_growth": false,
       "is_star_value": false,
-      "score_income": 5.55,
+      "score_income": 6.49,
       "score_growth": 5.73,
       "score_value": 7.18,
-      "income_reference_yield": 1.86,
+      "income_reference_yield": 3.71,
       "income_status": "CONFIRMED"
     },
     {
@@ -5256,7 +5252,7 @@ window.INVEST_DATA = {
       "cresc_5a": 22,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -5266,7 +5262,7 @@ window.INVEST_DATA = {
           2.65
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 13.033102247017114,
@@ -5324,7 +5320,7 @@ window.INVEST_DATA = {
       "cresc_5a": 4.31,
       "payout": 15.262699999999999,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.77,
         "reference_yield": 2.77,
@@ -5334,7 +5330,7 @@ window.INVEST_DATA = {
           16.77
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 8.372263023355732,
@@ -5393,7 +5389,7 @@ window.INVEST_DATA = {
       "cresc_5a": -32.45,
       "payout": 35.7833,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 5.27,
         "reference_yield": 5.27,
@@ -5403,7 +5399,7 @@ window.INVEST_DATA = {
           21.41
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 15.464141991071159,
@@ -5461,7 +5457,7 @@ window.INVEST_DATA = {
       "cresc_5a": 19.33,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -5471,7 +5467,7 @@ window.INVEST_DATA = {
           4.53
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 7.2561426099019615,
@@ -5529,7 +5525,7 @@ window.INVEST_DATA = {
       "cresc_5a": 2.48,
       "payout": 18.997999999999998,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 4.6,
         "reference_yield": 4.19,
@@ -5539,7 +5535,7 @@ window.INVEST_DATA = {
           3.06
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 108.68258952722752,
@@ -5597,7 +5593,7 @@ window.INVEST_DATA = {
       "cresc_5a": 15.21,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -5607,7 +5603,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 16.341094480520354,
@@ -5666,7 +5662,7 @@ window.INVEST_DATA = {
       "cresc_5a": 8.26,
       "payout": 33.3508,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 1.72,
         "reference_yield": 1.72,
@@ -5676,7 +5672,7 @@ window.INVEST_DATA = {
           4.24
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 7.9006204833982565,
@@ -5732,7 +5728,7 @@ window.INVEST_DATA = {
       "cresc_5a": 8.26,
       "payout": 32.5944,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 1.62,
         "reference_yield": 1.62,
@@ -5742,7 +5738,7 @@ window.INVEST_DATA = {
           4.01
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 39.52349493978415,
@@ -5798,7 +5794,7 @@ window.INVEST_DATA = {
       "cresc_5a": -4.24,
       "payout": 53.575500000000005,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 9.35,
         "reference_yield": 9.35,
@@ -5808,7 +5804,7 @@ window.INVEST_DATA = {
           14.47
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 17.206669273887893,
@@ -5869,7 +5865,7 @@ window.INVEST_DATA = {
       "cresc_5a": 2.78,
       "payout": 2.6448,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0.38,
         "reference_yield": 0,
@@ -5879,7 +5875,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 17.96559320437132,
@@ -5935,7 +5931,7 @@ window.INVEST_DATA = {
       "cresc_5a": -34.11,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -5945,7 +5941,7 @@ window.INVEST_DATA = {
           110.44
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 5.871208476187233,
@@ -6005,7 +6001,7 @@ window.INVEST_DATA = {
       "cresc_5a": 34.82,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -6015,7 +6011,7 @@ window.INVEST_DATA = {
           8.03
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 38.17637628026301,
@@ -6073,7 +6069,7 @@ window.INVEST_DATA = {
       "cresc_5a": 8.26,
       "payout": 30.337600000000002,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 1.34,
         "reference_yield": 1.34,
@@ -6083,7 +6079,7 @@ window.INVEST_DATA = {
           3.3
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 7.918452997174388,
@@ -6139,7 +6135,7 @@ window.INVEST_DATA = {
       "cresc_5a": 17.64,
       "payout": 25.2215,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 6.91,
         "reference_yield": 6.91,
@@ -6149,7 +6145,7 @@ window.INVEST_DATA = {
           16.13
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 8.094397346487881,
@@ -6214,23 +6210,23 @@ window.INVEST_DATA = {
       "cresc_5a": -1.75,
       "payout": 35.87,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
-        "yield_12m": 13.08,
-        "reference_yield": 13.08,
+        "yield_12m": 11.02,
+        "reference_yield": 11.02,
         "annual_yields": [
-          13.08,
-          7.95,
+          11.02,
+          10.01,
           14.18
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 98.1760441404663,
       "upside": 111.81455046486795,
-      "bazin_price": 88.18298181818182,
-      "bazin_upside": 90.25454545454544,
+      "bazin_price": 74.29483636363636,
+      "bazin_upside": 60.29090909090908,
       "yield_threshold": 6.875,
       "selic": 13.75,
       "score": 10,
@@ -6263,7 +6259,7 @@ window.INVEST_DATA = {
       "score_income": 9.6,
       "score_growth": 5,
       "score_value": 7.96,
-      "income_reference_yield": 13.08,
+      "income_reference_yield": 11.02,
       "income_status": "CONFIRMED"
     },
     {
@@ -6286,23 +6282,23 @@ window.INVEST_DATA = {
       "cresc_5a": 6.57,
       "payout": 39.24979999999999,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
-        "yield_12m": 7.34,
-        "reference_yield": 7.34,
+        "yield_12m": 7.82,
+        "reference_yield": 7.82,
         "annual_yields": [
-          7.34,
-          8.57,
+          7.82,
+          9.42,
           6.63
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 21.585578993738164,
       "upside": 26.37926811322111,
-      "bazin_price": 18.23522909090909,
-      "bazin_upside": 6.763636363636372,
+      "bazin_price": 19.427723636363634,
+      "bazin_upside": 13.74545454545455,
       "yield_threshold": 6.875,
       "selic": 13.75,
       "score": 10,
@@ -6332,10 +6328,10 @@ window.INVEST_DATA = {
       "is_star_income": false,
       "is_star_growth": false,
       "is_star_value": false,
-      "score_income": 8.74,
+      "score_income": 8.98,
       "score_growth": 7.06,
       "score_value": 3.29,
-      "income_reference_yield": 7.34,
+      "income_reference_yield": 7.82,
       "income_status": "CONFIRMED"
     },
     {
@@ -6358,7 +6354,7 @@ window.INVEST_DATA = {
       "cresc_5a": 13.06,
       "payout": 66.58800000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 11.34,
         "reference_yield": 9.43,
@@ -6368,7 +6364,7 @@ window.INVEST_DATA = {
           5.76
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 29.556660808634696,
@@ -6432,7 +6428,7 @@ window.INVEST_DATA = {
       "cresc_5a": 10,
       "payout": 58.20150000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 8.05,
         "reference_yield": 6.95,
@@ -6442,7 +6438,7 @@ window.INVEST_DATA = {
           5.96
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 47.16130225681799,
@@ -6505,7 +6501,7 @@ window.INVEST_DATA = {
       "cresc_5a": 18.03,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -6515,7 +6511,7 @@ window.INVEST_DATA = {
           2.94
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 52.96314558880728,
@@ -6576,7 +6572,7 @@ window.INVEST_DATA = {
       "cresc_5a": 10.97,
       "payout": 12.215,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.01,
         "reference_yield": 3.01,
@@ -6586,7 +6582,7 @@ window.INVEST_DATA = {
           3
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 5.15944139172333,
@@ -6646,7 +6642,7 @@ window.INVEST_DATA = {
       "cresc_5a": 3.37,
       "payout": 52.4744,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.54,
         "reference_yield": 3.54,
@@ -6656,7 +6652,7 @@ window.INVEST_DATA = {
           4.45
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 11.597758466042778,
@@ -6712,7 +6708,7 @@ window.INVEST_DATA = {
       "cresc_5a": 19.51,
       "payout": 50.391,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.3,
         "reference_yield": 3.3,
@@ -6722,7 +6718,7 @@ window.INVEST_DATA = {
           3.2
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 17.939009759669588,
@@ -6780,7 +6776,7 @@ window.INVEST_DATA = {
       "cresc_5a": 42.48,
       "payout": 88.61580000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 5.45,
         "reference_yield": 5.16,
@@ -6790,7 +6786,7 @@ window.INVEST_DATA = {
           2.59
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 16.50181969498473,
@@ -6848,7 +6844,7 @@ window.INVEST_DATA = {
       "cresc_5a": 9.18,
       "payout": 44.7111,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.35,
         "reference_yield": 3.35,
@@ -6858,7 +6854,7 @@ window.INVEST_DATA = {
           2.51
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 21.93693342819408,
@@ -6914,7 +6910,7 @@ window.INVEST_DATA = {
       "cresc_5a": 13.05,
       "payout": 52.4172,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.42,
         "reference_yield": 2.42,
@@ -6924,7 +6920,7 @@ window.INVEST_DATA = {
           2.07
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 8.470793317307274,
@@ -6980,17 +6976,17 @@ window.INVEST_DATA = {
       "cresc_5a": 10.25,
       "payout": 20.809800000000003,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0.85,
         "reference_yield": 0.85,
         "annual_yields": [
           0.85,
-          5.37,
-          1.44
+          5.2,
+          1.61
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 12.642715550645605,
@@ -7029,9 +7025,9 @@ window.INVEST_DATA = {
       "income_status": "CONFIRMED"
     },
     {
-      "ticker": "TAEE3",
+      "ticker": "TAEE4",
       "issuer_key": "TAEE",
-      "share_class": "3",
+      "share_class": "4",
       "cotacao": 12.97,
       "pl": 8.15,
       "p_vp": 1.63,
@@ -7042,13 +7038,13 @@ window.INVEST_DATA = {
       "mrg_liq": 40.85,
       "roic": 10.02,
       "roe": 20.01,
-      "liq_2meses": 2175180,
+      "liq_2meses": 4759540,
       "patrimonio_liquido": 8224860000,
       "div_br_patrim": 1.62,
       "cresc_5a": 13.58,
       "payout": 65.44449999999999,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 8.03,
         "reference_yield": 8.03,
@@ -7058,7 +7054,7 @@ window.INVEST_DATA = {
           9.08
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 16.879463101821205,
@@ -7095,9 +7091,9 @@ window.INVEST_DATA = {
       "income_status": "LEVERAGE_RISK"
     },
     {
-      "ticker": "TAEE4",
+      "ticker": "TAEE3",
       "issuer_key": "TAEE",
-      "share_class": "4",
+      "share_class": "3",
       "cotacao": 12.97,
       "pl": 8.15,
       "p_vp": 1.63,
@@ -7108,13 +7104,13 @@ window.INVEST_DATA = {
       "mrg_liq": 40.85,
       "roic": 10.02,
       "roe": 20.01,
-      "liq_2meses": 4759540,
+      "liq_2meses": 2175180,
       "patrimonio_liquido": 8224860000,
       "div_br_patrim": 1.62,
       "cresc_5a": 13.58,
       "payout": 65.44449999999999,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 8.03,
         "reference_yield": 8.03,
@@ -7124,7 +7120,7 @@ window.INVEST_DATA = {
           9.08
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 16.879463101821205,
@@ -7180,7 +7176,7 @@ window.INVEST_DATA = {
       "cresc_5a": 13.58,
       "payout": 65.4432,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 8.02,
         "reference_yield": 8.02,
@@ -7190,7 +7186,7 @@ window.INVEST_DATA = {
           9.07
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 50.6723826604725,
@@ -7246,23 +7242,23 @@ window.INVEST_DATA = {
       "cresc_5a": 9.54,
       "payout": 33.0239,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
-        "yield_12m": 2.54,
-        "reference_yield": 2.54,
+        "yield_12m": 1.91,
+        "reference_yield": 1.91,
         "annual_yields": [
-          2.54,
-          3.97,
+          1.91,
+          4.6,
           4.17
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 42.3701380661788,
       "upside": -26.51727702709192,
-      "bazin_price": 21.302749090909092,
-      "bazin_upside": -63.054545454545455,
+      "bazin_price": 16.01899636363636,
+      "bazin_upside": -72.21818181818182,
       "yield_threshold": 6.875,
       "selic": 13.75,
       "score": 6,
@@ -7286,10 +7282,10 @@ window.INVEST_DATA = {
       "is_star_income": false,
       "is_star_growth": false,
       "is_star_value": false,
-      "score_income": 6.29,
+      "score_income": 5.97,
       "score_growth": 7.05,
       "score_value": 0,
-      "income_reference_yield": 2.54,
+      "income_reference_yield": 1.91,
       "income_status": "CONFIRMED"
     },
     {
@@ -7312,7 +7308,7 @@ window.INVEST_DATA = {
       "cresc_5a": -15.63,
       "payout": 23.5578,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 5.53,
         "reference_yield": 5.53,
@@ -7322,7 +7318,7 @@ window.INVEST_DATA = {
           33.07
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 11.8568708909199,
@@ -7382,7 +7378,7 @@ window.INVEST_DATA = {
       "cresc_5a": 19.29,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -7392,7 +7388,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 13.575538745313915,
@@ -7448,7 +7444,7 @@ window.INVEST_DATA = {
       "cresc_5a": 3.59,
       "payout": 21.9225,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.37,
         "reference_yield": 2.37,
@@ -7458,7 +7454,7 @@ window.INVEST_DATA = {
           5.43
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 43.48165898749343,
@@ -7517,7 +7513,7 @@ window.INVEST_DATA = {
       "cresc_5a": 3.59,
       "payout": 21.882,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.1,
         "reference_yield": 2.1,
@@ -7527,7 +7523,7 @@ window.INVEST_DATA = {
           4.82
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 43.48394818916916,
@@ -7586,7 +7582,7 @@ window.INVEST_DATA = {
       "cresc_5a": 4.4,
       "payout": 18.9336,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 1.69,
         "reference_yield": 1.69,
@@ -7596,7 +7592,7 @@ window.INVEST_DATA = {
           1.56
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 48.00674694930167,
@@ -7655,7 +7651,7 @@ window.INVEST_DATA = {
       "cresc_5a": 2.3,
       "payout": 26.136000000000003,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 5.83,
         "reference_yield": 2.63,
@@ -7665,7 +7661,7 @@ window.INVEST_DATA = {
           2.63
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 25.110364681511548,
@@ -7721,7 +7717,7 @@ window.INVEST_DATA = {
       "cresc_5a": 5.49,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -7731,7 +7727,7 @@ window.INVEST_DATA = {
           0.81
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 83.7939397163222,
@@ -7787,7 +7783,7 @@ window.INVEST_DATA = {
       "cresc_5a": 4.27,
       "payout": 10.517,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 1.3,
         "reference_yield": 1.3,
@@ -7797,7 +7793,7 @@ window.INVEST_DATA = {
           8.07
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 32.159022363975474,
@@ -7855,7 +7851,7 @@ window.INVEST_DATA = {
       "cresc_5a": 33.28,
       "payout": 15.4707,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 1.59,
         "reference_yield": 1.59,
@@ -7865,7 +7861,7 @@ window.INVEST_DATA = {
           1.03
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 16.6158710822209,
@@ -7923,7 +7919,7 @@ window.INVEST_DATA = {
       "cresc_5a": 11.12,
       "payout": 11.829600000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 4.64,
         "reference_yield": 1.09,
@@ -7933,7 +7929,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 9.899678228723298,
@@ -7991,7 +7987,7 @@ window.INVEST_DATA = {
       "cresc_5a": 0.86,
       "payout": 20.824,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.74,
         "reference_yield": 2.74,
@@ -8001,7 +7997,7 @@ window.INVEST_DATA = {
           4.85
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 18.19339801882914,
@@ -8057,7 +8053,7 @@ window.INVEST_DATA = {
       "cresc_5a": 0.86,
       "payout": 20.826,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.67,
         "reference_yield": 2.67,
@@ -8067,7 +8063,7 @@ window.INVEST_DATA = {
           4.73
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 18.17528530517761,
@@ -8123,17 +8119,17 @@ window.INVEST_DATA = {
       "cresc_5a": 14.29,
       "payout": 51.6198,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
-        "yield_12m": 12.74,
-        "reference_yield": 12.74,
+        "yield_12m": 12.59,
+        "reference_yield": 12.59,
         "annual_yields": [
-          12.74,
-          14.85,
+          12.59,
+          16.21,
           9.6
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 12.27843279471257,
@@ -8170,7 +8166,7 @@ window.INVEST_DATA = {
       "score_income": null,
       "score_growth": 5.9,
       "score_value": 7,
-      "income_reference_yield": 12.74,
+      "income_reference_yield": 12.59,
       "income_status": "LEVERAGE_RISK",
       "data_com": "11/12/2026",
       "data_pagamento": "23/12/2026",
@@ -8197,7 +8193,7 @@ window.INVEST_DATA = {
       "cresc_5a": -1.82,
       "payout": 29.3578,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 6,
         "reference_yield": 6,
@@ -8207,7 +8203,7 @@ window.INVEST_DATA = {
           5.97
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 6.065575618669956,
@@ -8267,7 +8263,7 @@ window.INVEST_DATA = {
       "cresc_5a": 1.11,
       "payout": 18.963,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.34,
         "reference_yield": 2.34,
@@ -8277,7 +8273,7 @@ window.INVEST_DATA = {
           4.3
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 31.692405848016243,
@@ -8335,7 +8331,7 @@ window.INVEST_DATA = {
       "cresc_5a": 9.09,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -8345,7 +8341,7 @@ window.INVEST_DATA = {
           1.57
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 7.310771723632163,
@@ -8401,17 +8397,17 @@ window.INVEST_DATA = {
       "cresc_5a": 64.88,
       "payout": 70.6923,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.89,
         "reference_yield": 3.89,
         "annual_yields": [
           3.89,
-          5.78,
-          9.54
+          5.52,
+          9.81
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 10.414111568746792,
@@ -8469,7 +8465,7 @@ window.INVEST_DATA = {
       "cresc_5a": 4.4,
       "payout": 18.9468,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 1.71,
         "reference_yield": 1.71,
@@ -8479,7 +8475,7 @@ window.INVEST_DATA = {
           1.59
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 15.991381365546234,
@@ -8538,7 +8534,7 @@ window.INVEST_DATA = {
       "cresc_5a": 4.4,
       "payout": 18.928,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 1.6,
         "reference_yield": 1.6,
@@ -8548,7 +8544,7 @@ window.INVEST_DATA = {
           1.49
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 15.984016645854132,
@@ -8607,7 +8603,7 @@ window.INVEST_DATA = {
       "cresc_5a": -1.03,
       "payout": 12.2055,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.37,
         "reference_yield": 0,
@@ -8617,7 +8613,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 6.173985087412887,
@@ -8677,7 +8673,7 @@ window.INVEST_DATA = {
       "cresc_5a": -4.3,
       "payout": 54.747499999999995,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.58,
         "reference_yield": 3.02,
@@ -8687,7 +8683,7 @@ window.INVEST_DATA = {
           3.02
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 15.652723012463936,
@@ -8745,7 +8741,7 @@ window.INVEST_DATA = {
       "cresc_5a": -16.25,
       "payout": 25.858800000000002,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.72,
         "reference_yield": 3.72,
@@ -8755,7 +8751,7 @@ window.INVEST_DATA = {
           15.15
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 39.52054689322332,
@@ -8817,7 +8813,7 @@ window.INVEST_DATA = {
       "cresc_5a": 17.45,
       "payout": 24.5364,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.66,
         "reference_yield": 2.66,
@@ -8827,7 +8823,7 @@ window.INVEST_DATA = {
           3.28
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 14.366049396283485,
@@ -8886,7 +8882,7 @@ window.INVEST_DATA = {
       "cresc_5a": 5.49,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": null,
       "graham_price": 83.9055007199558,
       "upside": 66.41313113834946,
@@ -8941,7 +8937,7 @@ window.INVEST_DATA = {
       "cresc_5a": -4.3,
       "payout": 54.642399999999995,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 4.09,
         "reference_yield": 3.45,
@@ -8951,7 +8947,7 @@ window.INVEST_DATA = {
           3.45
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 15.62265769052077,
@@ -9009,7 +9005,7 @@ window.INVEST_DATA = {
       "cresc_5a": -4.3,
       "payout": 62.239799999999995,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 4.04,
         "reference_yield": 3.73,
@@ -9019,7 +9015,7 @@ window.INVEST_DATA = {
           3.73
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 29.210977969021933,
@@ -9077,7 +9073,7 @@ window.INVEST_DATA = {
       "cresc_5a": 27.1,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -9087,7 +9083,7 @@ window.INVEST_DATA = {
           0.68
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 12.747991084595697,
@@ -9145,7 +9141,7 @@ window.INVEST_DATA = {
       "cresc_5a": -4.3,
       "payout": 62.238,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.44,
         "reference_yield": 3.17,
@@ -9155,7 +9151,7 @@ window.INVEST_DATA = {
           3.17
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 29.124027538174488,
@@ -9213,7 +9209,7 @@ window.INVEST_DATA = {
       "cresc_5a": -6.46,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -9223,7 +9219,7 @@ window.INVEST_DATA = {
           5.9
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 20.889132240133055,
@@ -9283,7 +9279,7 @@ window.INVEST_DATA = {
       "cresc_5a": -6.46,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -9293,7 +9289,7 @@ window.INVEST_DATA = {
           6.19
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 20.99070519638038,
@@ -9353,7 +9349,7 @@ window.INVEST_DATA = {
       "cresc_5a": 1.64,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -9363,7 +9359,7 @@ window.INVEST_DATA = {
           9.09
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 4.6549660935803345,
@@ -9421,7 +9417,7 @@ window.INVEST_DATA = {
       "cresc_5a": -0.24,
       "payout": 40.0452,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 4.42,
         "reference_yield": 4.42,
@@ -9431,7 +9427,7 @@ window.INVEST_DATA = {
           11.23
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 11.495700730645021,
@@ -9491,7 +9487,7 @@ window.INVEST_DATA = {
       "cresc_5a": 21.81,
       "payout": 40.26330000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 4.41,
         "reference_yield": 4.41,
@@ -9501,7 +9497,7 @@ window.INVEST_DATA = {
           2.83
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 10.459888458719256,
@@ -9559,7 +9555,7 @@ window.INVEST_DATA = {
       "cresc_5a": 18.19,
       "payout": 12.4927,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0.41,
         "reference_yield": 0.41,
@@ -9569,7 +9565,7 @@ window.INVEST_DATA = {
           0.21
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 13.444997898608992,
@@ -9625,7 +9621,7 @@ window.INVEST_DATA = {
       "cresc_5a": 0,
       "payout": 98.3544,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 12.66,
         "reference_yield": 11.75,
@@ -9635,7 +9631,7 @@ window.INVEST_DATA = {
           7.31
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 27.200032471553925,
@@ -9694,7 +9690,7 @@ window.INVEST_DATA = {
       "cresc_5a": -1.18,
       "payout": 92.0448,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 15.98,
         "reference_yield": 11.07,
@@ -9704,7 +9700,7 @@ window.INVEST_DATA = {
           11.07
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 8.322154552280645,
@@ -9764,7 +9760,7 @@ window.INVEST_DATA = {
       "cresc_5a": 15.24,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": null,
       "graham_price": 3.5045098389123286,
       "upside": 45.41534601295969,
@@ -9819,7 +9815,7 @@ window.INVEST_DATA = {
       "cresc_5a": 12.85,
       "payout": 16.0412,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0.68,
         "reference_yield": 0.68,
@@ -9829,7 +9825,7 @@ window.INVEST_DATA = {
           0.58
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 10.986911046491638,
@@ -9885,7 +9881,7 @@ window.INVEST_DATA = {
       "cresc_5a": 13.34,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -9895,7 +9891,7 @@ window.INVEST_DATA = {
           3.38
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 4.947625346074813,
@@ -9951,7 +9947,7 @@ window.INVEST_DATA = {
       "cresc_5a": 9.24,
       "payout": 13.89,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 1,
         "reference_yield": 1,
@@ -9961,7 +9957,7 @@ window.INVEST_DATA = {
           3.64
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 56.62437241664344,
@@ -10017,7 +10013,7 @@ window.INVEST_DATA = {
       "cresc_5a": 1.77,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -10027,7 +10023,7 @@ window.INVEST_DATA = {
           4.6
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 17.347046380067514,
@@ -10083,7 +10079,7 @@ window.INVEST_DATA = {
       "cresc_5a": -0.95,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.44,
         "reference_yield": 2.44,
@@ -10093,7 +10089,7 @@ window.INVEST_DATA = {
           5.86
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 12.495863845060411,
@@ -10151,7 +10147,7 @@ window.INVEST_DATA = {
       "cresc_5a": -7.35,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -10161,7 +10157,7 @@ window.INVEST_DATA = {
           11.29
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 10.087094694885648,
@@ -10221,7 +10217,7 @@ window.INVEST_DATA = {
       "cresc_5a": -4.54,
       "payout": 67.626,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": null,
       "graham_price": 19.657675516932297,
       "upside": -8.992242977165299,
@@ -10278,7 +10274,7 @@ window.INVEST_DATA = {
       "cresc_5a": -4.45,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -10288,7 +10284,7 @@ window.INVEST_DATA = {
           11.27
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 7.575496355550707,
@@ -10346,7 +10342,7 @@ window.INVEST_DATA = {
       "cresc_5a": 0,
       "payout": 11.8544,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": null,
       "graham_price": 4.670477874785986,
       "upside": -4.489205014601505,
@@ -10401,7 +10397,7 @@ window.INVEST_DATA = {
       "cresc_5a": 18.04,
       "payout": 36.7432,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 1.04,
         "reference_yield": 1.04,
@@ -10411,7 +10407,7 @@ window.INVEST_DATA = {
           1.28
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 21.798033789649693,
@@ -10467,7 +10463,7 @@ window.INVEST_DATA = {
       "cresc_5a": 22.63,
       "payout": 18.1456,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0.57,
         "reference_yield": 0.57,
@@ -10477,7 +10473,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 39.25817415202212,
@@ -10535,7 +10531,7 @@ window.INVEST_DATA = {
       "cresc_5a": 18.04,
       "payout": 13.905,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 1.18,
         "reference_yield": 0,
@@ -10545,7 +10541,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 7.438686812110935,
@@ -10601,7 +10597,7 @@ window.INVEST_DATA = {
       "cresc_5a": 17.78,
       "payout": 6.702,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0.2,
         "reference_yield": 0,
@@ -10611,7 +10607,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 2.1221136447873254,
@@ -10667,7 +10663,7 @@ window.INVEST_DATA = {
       "cresc_5a": 0,
       "payout": 90.8692,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 7.34,
         "reference_yield": 6.7,
@@ -10677,7 +10673,7 @@ window.INVEST_DATA = {
           5.74
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 12.638572752018478,
@@ -10736,7 +10732,7 @@ window.INVEST_DATA = {
       "cresc_5a": -12.25,
       "payout": 55.68,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 1.92,
         "reference_yield": 1.92,
@@ -10746,7 +10742,7 @@ window.INVEST_DATA = {
           9.92
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 15.451484486767852,
@@ -10804,7 +10800,7 @@ window.INVEST_DATA = {
       "cresc_5a": 34.08,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -10814,7 +10810,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 10.446307186003837,
@@ -10870,7 +10866,7 @@ window.INVEST_DATA = {
       "cresc_5a": 13.43,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -10880,7 +10876,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 7.474528095027995,
@@ -10936,7 +10932,7 @@ window.INVEST_DATA = {
       "cresc_5a": 34.74,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -10946,7 +10942,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 4.484000017485837,
@@ -11002,7 +10998,7 @@ window.INVEST_DATA = {
       "cresc_5a": -5.86,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11012,7 +11008,7 @@ window.INVEST_DATA = {
           1.02
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 4.918162990983763,
@@ -11070,7 +11066,7 @@ window.INVEST_DATA = {
       "cresc_5a": -7.97,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11080,7 +11076,7 @@ window.INVEST_DATA = {
           9.56
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 22.455082537618534,
@@ -11138,7 +11134,7 @@ window.INVEST_DATA = {
       "cresc_5a": -7.97,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11148,7 +11144,7 @@ window.INVEST_DATA = {
           9.09
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 22.42878331006494,
@@ -11206,7 +11202,7 @@ window.INVEST_DATA = {
       "cresc_5a": 9.04,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11216,7 +11212,7 @@ window.INVEST_DATA = {
           15.33
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 8.044139940597342,
@@ -11272,7 +11268,7 @@ window.INVEST_DATA = {
       "cresc_5a": 2.43,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11282,7 +11278,7 @@ window.INVEST_DATA = {
           9.36
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 1.6517566039934284,
@@ -11338,7 +11334,7 @@ window.INVEST_DATA = {
       "cresc_5a": 2.43,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11348,7 +11344,7 @@ window.INVEST_DATA = {
           9.36
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 1.6517566039934284,
@@ -11404,7 +11400,7 @@ window.INVEST_DATA = {
       "cresc_5a": 2.43,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -11414,7 +11410,7 @@ window.INVEST_DATA = {
           9.36
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 8.23805498816916,
@@ -11470,7 +11466,7 @@ window.INVEST_DATA = {
       "cresc_5a": 38.39,
       "payout": 319.9518,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 34.2,
         "reference_yield": 0,
@@ -11480,7 +11476,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 6.1162469091182174,
@@ -11542,7 +11538,7 @@ window.INVEST_DATA = {
       "cresc_5a": 1.14,
       "payout": 218.87220000000002,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 38.67,
         "reference_yield": 17.48,
@@ -11552,7 +11548,7 @@ window.INVEST_DATA = {
           11.6
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 7.146145948421533,
@@ -11614,7 +11610,7 @@ window.INVEST_DATA = {
       "cresc_5a": 20.01,
       "payout": 104.1243,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 9.05,
         "reference_yield": 3.98,
@@ -11624,7 +11620,7 @@ window.INVEST_DATA = {
           2.71
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 6.337691638801455,
@@ -11685,7 +11681,7 @@ window.INVEST_DATA = {
       "cresc_5a": 10.37,
       "payout": 121.79359999999998,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 6.52,
         "reference_yield": 6.52,
@@ -11695,7 +11691,7 @@ window.INVEST_DATA = {
           5.08
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 4.052308221793342,
@@ -11753,7 +11749,7 @@ window.INVEST_DATA = {
       "cresc_5a": 8.52,
       "payout": 138.2656,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 9.5,
         "reference_yield": 2.29,
@@ -11763,7 +11759,7 @@ window.INVEST_DATA = {
           2.29
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 4.663027975529225,
@@ -11821,17 +11817,17 @@ window.INVEST_DATA = {
       "cresc_5a": 25.04,
       "payout": 147.25709999999998,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 12.86,
-        "reference_yield": 6.25,
+        "reference_yield": 6.66,
         "annual_yields": [
           12.86,
-          6.25,
-          6.22
+          5.81,
+          6.66
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 35.193679016278296,
@@ -11866,7 +11862,7 @@ window.INVEST_DATA = {
       "score_income": null,
       "score_growth": 7.16,
       "score_value": 6.63,
-      "income_reference_yield": 6.25,
+      "income_reference_yield": 6.66,
       "income_status": "PAYOUT_RISK"
     },
     {
@@ -11889,7 +11885,7 @@ window.INVEST_DATA = {
       "cresc_5a": 5.91,
       "payout": 100.1572,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 22.66,
         "reference_yield": 20.52,
@@ -11899,7 +11895,7 @@ window.INVEST_DATA = {
           12.5
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 63.58260505319768,
@@ -11960,7 +11956,7 @@ window.INVEST_DATA = {
       "cresc_5a": 5.49,
       "payout": 117.6548,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 8.92,
         "reference_yield": 2.54,
@@ -11970,7 +11966,7 @@ window.INVEST_DATA = {
           2.54
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 14.675297171054167,
@@ -12028,7 +12024,7 @@ window.INVEST_DATA = {
       "cresc_5a": 5.26,
       "payout": 117.22630000000001,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 13.21,
         "reference_yield": 5.73,
@@ -12038,7 +12034,7 @@ window.INVEST_DATA = {
           2.75
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 10.990940785360308,
@@ -12096,7 +12092,7 @@ window.INVEST_DATA = {
       "cresc_5a": 20.34,
       "payout": 100.9253,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.01,
         "reference_yield": 2.42,
@@ -12106,7 +12102,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 6.2286328975945,
@@ -12164,7 +12160,7 @@ window.INVEST_DATA = {
       "cresc_5a": 6.7,
       "payout": 117.6539,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 6.37,
         "reference_yield": 0.28,
@@ -12174,7 +12170,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 13.244606424892277,
@@ -12232,7 +12228,7 @@ window.INVEST_DATA = {
       "cresc_5a": -30.09,
       "payout": 109.7592,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 19.99,
         "reference_yield": 13.36,
@@ -12242,7 +12238,7 @@ window.INVEST_DATA = {
           11.05
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 178.6182093416997,
@@ -12306,7 +12302,7 @@ window.INVEST_DATA = {
       "cresc_5a": 7.47,
       "payout": 110.825,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 6.82,
         "reference_yield": 5.22,
@@ -12316,7 +12312,7 @@ window.INVEST_DATA = {
           3.57
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 32.203060961320354,
@@ -12374,7 +12370,7 @@ window.INVEST_DATA = {
       "cresc_5a": 25.16,
       "payout": 218.25119999999998,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 6.92,
         "reference_yield": 6.92,
@@ -12384,7 +12380,7 @@ window.INVEST_DATA = {
           7.73
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 4.224902524473016,
@@ -12442,7 +12438,7 @@ window.INVEST_DATA = {
       "cresc_5a": -1.26,
       "payout": 394.6187,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.69,
         "reference_yield": 3.69,
@@ -12452,7 +12448,7 @@ window.INVEST_DATA = {
           9.71
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 22.021966987942257,
@@ -12513,7 +12509,7 @@ window.INVEST_DATA = {
       "cresc_5a": 5.78,
       "payout": 391.0816,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 4.54,
         "reference_yield": 4.54,
@@ -12523,7 +12519,7 @@ window.INVEST_DATA = {
           16.91
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 2.548812294047572,
@@ -12583,7 +12579,7 @@ window.INVEST_DATA = {
       "cresc_5a": -5.64,
       "payout": 132.7022,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 5.39,
         "reference_yield": 5.39,
@@ -12593,7 +12589,7 @@ window.INVEST_DATA = {
           12.56
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 5.855034614586403,
@@ -12652,7 +12648,7 @@ window.INVEST_DATA = {
       "cresc_5a": 3.47,
       "payout": 197.721,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 7.89,
         "reference_yield": 5.64,
@@ -12662,7 +12658,7 @@ window.INVEST_DATA = {
           5.64
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 6.555362557212894,
@@ -12720,7 +12716,7 @@ window.INVEST_DATA = {
       "cresc_5a": 5.24,
       "payout": 351.22409999999996,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 1.78,
         "reference_yield": 1.78,
@@ -12730,7 +12726,7 @@ window.INVEST_DATA = {
           8.05
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 3.1055208611006164,
@@ -12788,7 +12784,7 @@ window.INVEST_DATA = {
       "cresc_5a": 60.07,
       "payout": 29.932699999999997,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 6.97,
         "reference_yield": 5.22,
@@ -12798,7 +12794,7 @@ window.INVEST_DATA = {
           5.22
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 21.068098283563195,
@@ -12858,7 +12854,7 @@ window.INVEST_DATA = {
       "cresc_5a": 68.08,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 1.15,
         "reference_yield": 1.15,
@@ -12868,7 +12864,7 @@ window.INVEST_DATA = {
           3.58
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -12930,7 +12926,7 @@ window.INVEST_DATA = {
       "cresc_5a": 17.5,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -12940,7 +12936,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -13002,7 +12998,7 @@ window.INVEST_DATA = {
       "cresc_5a": -10.22,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0.53,
         "reference_yield": 0.33,
@@ -13012,7 +13008,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -13076,7 +13072,7 @@ window.INVEST_DATA = {
       "cresc_5a": 18.61,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 30.51,
         "reference_yield": 0,
@@ -13086,7 +13082,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -13150,7 +13146,7 @@ window.INVEST_DATA = {
       "cresc_5a": 2.08,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13160,7 +13156,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -13222,7 +13218,7 @@ window.INVEST_DATA = {
       "cresc_5a": 7.63,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13232,7 +13228,7 @@ window.INVEST_DATA = {
           15.67
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -13292,7 +13288,7 @@ window.INVEST_DATA = {
       "cresc_5a": 15.85,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13302,7 +13298,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -13367,7 +13363,7 @@ window.INVEST_DATA = {
       "cresc_5a": 9.58,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13377,7 +13373,7 @@ window.INVEST_DATA = {
           27.3
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -13437,7 +13433,7 @@ window.INVEST_DATA = {
       "cresc_5a": 9.22,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": null,
       "graham_price": 0,
       "upside": 0,
@@ -13497,7 +13493,7 @@ window.INVEST_DATA = {
       "cresc_5a": 16.68,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13507,7 +13503,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -13569,7 +13565,7 @@ window.INVEST_DATA = {
       "cresc_5a": 5.67,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13579,7 +13575,7 @@ window.INVEST_DATA = {
           9.78
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -13641,7 +13637,7 @@ window.INVEST_DATA = {
       "cresc_5a": 5.66,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13651,7 +13647,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -13711,7 +13707,7 @@ window.INVEST_DATA = {
       "cresc_5a": 1.71,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0.91,
         "reference_yield": 0.91,
@@ -13721,7 +13717,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -13783,7 +13779,7 @@ window.INVEST_DATA = {
       "cresc_5a": 5.67,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13793,7 +13789,7 @@ window.INVEST_DATA = {
           8.32
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -13855,7 +13851,7 @@ window.INVEST_DATA = {
       "cresc_5a": 15.4,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 31.08,
         "reference_yield": 6.84,
@@ -13865,7 +13861,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -13930,7 +13926,7 @@ window.INVEST_DATA = {
       "cresc_5a": 7.43,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -13940,7 +13936,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -14000,7 +13996,7 @@ window.INVEST_DATA = {
       "cresc_5a": 7.91,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14010,7 +14006,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -14070,7 +14066,7 @@ window.INVEST_DATA = {
       "cresc_5a": 0.86,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14080,7 +14076,7 @@ window.INVEST_DATA = {
           2.53
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -14142,7 +14138,7 @@ window.INVEST_DATA = {
       "cresc_5a": 19.39,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0.82,
         "reference_yield": 0.82,
@@ -14152,7 +14148,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -14215,7 +14211,7 @@ window.INVEST_DATA = {
       "cresc_5a": 0,
       "payout": 97.4475,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 5.49,
         "reference_yield": 5.49,
@@ -14225,7 +14221,7 @@ window.INVEST_DATA = {
           14.9
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 19.229228068450166,
@@ -14283,7 +14279,7 @@ window.INVEST_DATA = {
       "cresc_5a": 0,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": null,
       "graham_price": 0,
       "upside": 0,
@@ -14343,7 +14339,7 @@ window.INVEST_DATA = {
       "cresc_5a": -7.28,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14353,7 +14349,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -14417,7 +14413,7 @@ window.INVEST_DATA = {
       "cresc_5a": 14.64,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": null,
       "graham_price": 0,
       "upside": 0,
@@ -14476,7 +14472,7 @@ window.INVEST_DATA = {
       "cresc_5a": 3.12,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14486,7 +14482,7 @@ window.INVEST_DATA = {
           14.52
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -14548,7 +14544,7 @@ window.INVEST_DATA = {
       "cresc_5a": -6.64,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14558,7 +14554,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -14622,7 +14618,7 @@ window.INVEST_DATA = {
       "cresc_5a": 31.37,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14632,7 +14628,7 @@ window.INVEST_DATA = {
           3.34
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -14694,7 +14690,7 @@ window.INVEST_DATA = {
       "cresc_5a": -32.2,
       "payout": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14704,7 +14700,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -14766,7 +14762,7 @@ window.INVEST_DATA = {
       "cresc_5a": 0,
       "payout": 107.16,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 5.64,
         "reference_yield": 5.64,
@@ -14776,7 +14772,7 @@ window.INVEST_DATA = {
           15.32
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 19.320433995005764,
@@ -14836,7 +14832,7 @@ window.INVEST_DATA = {
       "cresc_5a": -13.55,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0.07,
         "reference_yield": 0.07,
@@ -14846,7 +14842,7 @@ window.INVEST_DATA = {
           6.26
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -14908,7 +14904,7 @@ window.INVEST_DATA = {
       "cresc_5a": 4.34,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0.38,
         "reference_yield": 0.38,
@@ -14918,7 +14914,7 @@ window.INVEST_DATA = {
           3.18
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -14978,7 +14974,7 @@ window.INVEST_DATA = {
       "cresc_5a": -17.27,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -14988,7 +14984,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -15050,7 +15046,7 @@ window.INVEST_DATA = {
       "cresc_5a": -13.55,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0.07,
         "reference_yield": 0.07,
@@ -15060,7 +15056,7 @@ window.INVEST_DATA = {
           5.82
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -15122,7 +15118,7 @@ window.INVEST_DATA = {
       "cresc_5a": -9.3,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15132,7 +15128,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -15194,7 +15190,7 @@ window.INVEST_DATA = {
       "cresc_5a": -12.18,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15204,7 +15200,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -15266,7 +15262,7 @@ window.INVEST_DATA = {
       "cresc_5a": 7.28,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15276,7 +15272,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -15338,7 +15334,7 @@ window.INVEST_DATA = {
       "cresc_5a": 0.29,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15348,7 +15344,7 @@ window.INVEST_DATA = {
           42.66
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -15410,7 +15406,7 @@ window.INVEST_DATA = {
       "cresc_5a": -1.42,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15420,7 +15416,7 @@ window.INVEST_DATA = {
           1.98
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -15484,7 +15480,7 @@ window.INVEST_DATA = {
       "cresc_5a": 4.36,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15494,7 +15490,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -15556,7 +15552,7 @@ window.INVEST_DATA = {
       "cresc_5a": -10.15,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15566,7 +15562,7 @@ window.INVEST_DATA = {
           17.12
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -15630,7 +15626,7 @@ window.INVEST_DATA = {
       "cresc_5a": -31.46,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": null,
       "graham_price": 0,
       "upside": 0,
@@ -15693,7 +15689,7 @@ window.INVEST_DATA = {
       "cresc_5a": 7.91,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15703,7 +15699,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -15763,7 +15759,7 @@ window.INVEST_DATA = {
       "cresc_5a": -79.35,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15773,7 +15769,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -15835,7 +15831,7 @@ window.INVEST_DATA = {
       "cresc_5a": 11.84,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -15845,7 +15841,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -15905,7 +15901,7 @@ window.INVEST_DATA = {
       "cresc_5a": -80.92,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 2.71,
         "reference_yield": 0,
@@ -15915,7 +15911,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -15980,7 +15976,7 @@ window.INVEST_DATA = {
       "cresc_5a": -1.33,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": null,
       "graham_price": 0,
       "upside": 0,
@@ -16042,7 +16038,7 @@ window.INVEST_DATA = {
       "cresc_5a": -12.32,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 3.37,
         "reference_yield": 1.41,
@@ -16052,7 +16048,7 @@ window.INVEST_DATA = {
           1.41
         ],
         "positive_years": 2,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -16115,7 +16111,7 @@ window.INVEST_DATA = {
       "cresc_5a": -7.06,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -16125,7 +16121,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -16188,7 +16184,7 @@ window.INVEST_DATA = {
       "cresc_5a": -2.62,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -16198,7 +16194,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -16261,7 +16257,7 @@ window.INVEST_DATA = {
       "cresc_5a": -25.18,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -16271,7 +16267,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -16334,7 +16330,7 @@ window.INVEST_DATA = {
       "cresc_5a": -33.35,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
         "yield_12m": 0,
         "reference_yield": 0,
@@ -16344,7 +16340,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 0,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -16407,17 +16403,17 @@ window.INVEST_DATA = {
       "cresc_5a": -46.88,
       "payout": null,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.256Z",
+      "collected_at": "2026-12-25T18:22:06.711Z",
       "income_evidence": {
-        "yield_12m": 4.15,
-        "reference_yield": 4.15,
+        "yield_12m": 3.35,
+        "reference_yield": 3.35,
         "annual_yields": [
-          4.15,
-          11.94,
+          3.35,
+          12.74,
           3.99
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "graham_price": 0,
@@ -16458,7 +16454,7 @@ window.INVEST_DATA = {
       "score_income": null,
       "score_growth": 0,
       "score_value": 0,
-      "income_reference_yield": 4.15,
+      "income_reference_yield": 3.35,
       "income_status": "PAYOUT_RISK"
     }
   ],
@@ -16476,7 +16472,7 @@ window.INVEST_DATA = {
       "cap_rate": 12.52,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -16528,15 +16524,15 @@ window.INVEST_DATA = {
       "segment": "Logística",
       "price": 85.29,
       "ffo_yield": 9.51,
-      "dy": 11.42,
-      "p_vp": 0.83,
+      "dy": 11.54,
+      "p_vp": 0.82,
       "market_cap": 4427260000,
       "liquidity": 5470000,
       "num_properties": 30,
       "cap_rate": 9.67,
       "vacancy": 3.8,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -16569,7 +16565,7 @@ window.INVEST_DATA = {
           10.06
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 11.49,
@@ -16599,15 +16595,15 @@ window.INVEST_DATA = {
       "segment": "Shoppings",
       "price": 17.75,
       "ffo_yield": 8.38,
-      "dy": 11.25,
-      "p_vp": 0.87,
+      "dy": 11.32,
+      "p_vp": 0.86,
       "market_cap": 2768530000,
       "liquidity": 5610000,
       "num_properties": 15,
       "cap_rate": 10.76,
       "vacancy": 4.7,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -16640,7 +16636,7 @@ window.INVEST_DATA = {
           11.55
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 11.32,
@@ -16678,7 +16674,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -16711,7 +16707,7 @@ window.INVEST_DATA = {
           12.93
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 14.61,
@@ -16749,7 +16745,7 @@ window.INVEST_DATA = {
       "cap_rate": 9.98,
       "vacancy": 5.1,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -16782,7 +16778,7 @@ window.INVEST_DATA = {
           12.06
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 11.89,
@@ -16812,7 +16808,7 @@ window.INVEST_DATA = {
       "segment": "Outros",
       "price": 118.65,
       "ffo_yield": 7.87,
-      "dy": 10.07,
+      "dy": 10.03,
       "p_vp": 0.93,
       "market_cap": 2935150000,
       "liquidity": 4910000,
@@ -16820,7 +16816,7 @@ window.INVEST_DATA = {
       "cap_rate": 9.69,
       "vacancy": 0.8,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -16853,7 +16849,7 @@ window.INVEST_DATA = {
           10.17
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 10.03,
@@ -16890,7 +16886,7 @@ window.INVEST_DATA = {
       "cap_rate": 8.72,
       "vacancy": 1.2,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -16923,7 +16919,7 @@ window.INVEST_DATA = {
           9.44
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 9.66,
@@ -16952,7 +16948,7 @@ window.INVEST_DATA = {
       "segment": "Multicategoria",
       "price": 148.36,
       "ffo_yield": 7.7,
-      "dy": 9.11,
+      "dy": 9.13,
       "p_vp": 0.89,
       "market_cap": 6900380000,
       "liquidity": 14580000,
@@ -16960,7 +16956,7 @@ window.INVEST_DATA = {
       "cap_rate": 9.98,
       "vacancy": 2.7,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -16993,7 +16989,7 @@ window.INVEST_DATA = {
           8.9
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 8.9,
@@ -17031,7 +17027,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -17065,7 +17061,7 @@ window.INVEST_DATA = {
           13.39
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 13.39,
@@ -17103,7 +17099,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -17137,7 +17133,7 @@ window.INVEST_DATA = {
           14.04
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 13.21,
@@ -17175,7 +17171,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -17209,7 +17205,7 @@ window.INVEST_DATA = {
           11.94
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 13.15,
@@ -17247,7 +17243,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -17281,7 +17277,7 @@ window.INVEST_DATA = {
           11.28
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 13.04,
@@ -17319,7 +17315,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -17353,7 +17349,7 @@ window.INVEST_DATA = {
           11.44
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 11.65,
@@ -17391,7 +17387,7 @@ window.INVEST_DATA = {
       "cap_rate": 9.16,
       "vacancy": 1.6,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -17424,7 +17420,7 @@ window.INVEST_DATA = {
           9.98
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 10.04,
@@ -17453,15 +17449,15 @@ window.INVEST_DATA = {
       "segment": "Shoppings",
       "price": 104.34,
       "ffo_yield": 7.08,
-      "dy": 9.61,
-      "p_vp": 0.9,
+      "dy": 9.63,
+      "p_vp": 0.89,
       "market_cap": 3015190000,
       "liquidity": 6480000,
       "num_properties": 31,
       "cap_rate": 8.69,
       "vacancy": 6.1,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -17494,7 +17490,7 @@ window.INVEST_DATA = {
           10.48
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 9.63,
@@ -17504,6 +17500,7 @@ window.INVEST_DATA = {
       "score": 8.7,
       "category": "STAR",
       "strategies": [
+        "PHYSICAL_VALUE",
         "YIELD_BELOW_CDI"
       ],
       "selic": 13.75,
@@ -17531,7 +17528,7 @@ window.INVEST_DATA = {
       "cap_rate": 11.4,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -17564,7 +17561,7 @@ window.INVEST_DATA = {
           10.47
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 9.17,
@@ -17602,7 +17599,7 @@ window.INVEST_DATA = {
       "cap_rate": 9.12,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -17636,7 +17633,7 @@ window.INVEST_DATA = {
           12.29
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 12.29,
@@ -17666,7 +17663,7 @@ window.INVEST_DATA = {
       "segment": "Multicategoria",
       "price": 8.32,
       "ffo_yield": 7.12,
-      "dy": 14.46,
+      "dy": 14.42,
       "p_vp": 0.76,
       "market_cap": 2866440000,
       "liquidity": 10260000,
@@ -17674,7 +17671,7 @@ window.INVEST_DATA = {
       "cap_rate": 9.45,
       "vacancy": 0.39,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -17708,7 +17705,7 @@ window.INVEST_DATA = {
           13.39
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 13.39,
@@ -17747,7 +17744,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -17780,7 +17777,7 @@ window.INVEST_DATA = {
           13.25
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 14.99,
@@ -17817,7 +17814,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -17851,7 +17848,7 @@ window.INVEST_DATA = {
           10.82
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 12.49,
@@ -17889,7 +17886,7 @@ window.INVEST_DATA = {
       "cap_rate": 108.94,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "MEDIUM",
@@ -17922,7 +17919,7 @@ window.INVEST_DATA = {
           16.22
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 16.57,
@@ -17959,7 +17956,7 @@ window.INVEST_DATA = {
       "cap_rate": 11.01,
       "vacancy": 0.5,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -17992,7 +17989,7 @@ window.INVEST_DATA = {
           7.99
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 9,
@@ -18030,7 +18027,7 @@ window.INVEST_DATA = {
       "cap_rate": 10.22,
       "vacancy": 3,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -18063,7 +18060,7 @@ window.INVEST_DATA = {
           9.22
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 10.08,
@@ -18100,7 +18097,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -18133,7 +18130,7 @@ window.INVEST_DATA = {
           14.2
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 17.21,
@@ -18170,7 +18167,7 @@ window.INVEST_DATA = {
       "cap_rate": 9.08,
       "vacancy": 3.9,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -18204,7 +18201,7 @@ window.INVEST_DATA = {
           10.19
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 10.19,
@@ -18243,7 +18240,7 @@ window.INVEST_DATA = {
       "cap_rate": 12.07,
       "vacancy": 3.7,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -18277,7 +18274,7 @@ window.INVEST_DATA = {
           11.54
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 10.62,
@@ -18308,7 +18305,7 @@ window.INVEST_DATA = {
       "segment": "Multicategoria",
       "price": 8,
       "ffo_yield": 16.12,
-      "dy": 18.39,
+      "dy": 18.36,
       "p_vp": 0.82,
       "market_cap": 1167350000,
       "liquidity": 5230000,
@@ -18316,7 +18313,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -18349,7 +18346,7 @@ window.INVEST_DATA = {
           15.82
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 18.36,
@@ -18378,7 +18375,7 @@ window.INVEST_DATA = {
       "segment": "Outros",
       "price": 7.85,
       "ffo_yield": 12.84,
-      "dy": 15.42,
+      "dy": 15.5,
       "p_vp": 0.84,
       "market_cap": 1624130000,
       "liquidity": 4680000,
@@ -18386,7 +18383,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -18412,7 +18409,7 @@ window.INVEST_DATA = {
       ],
       "yield_is_trailing": true,
       "income_evidence": null,
-      "income_yield_used": 15.42,
+      "income_yield_used": 15.5,
       "income_benchmark_cdi": 13.65,
       "yield_spread_cdi": null,
       "income_thesis": "UNAVAILABLE",
@@ -18447,7 +18444,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -18517,7 +18514,7 @@ window.INVEST_DATA = {
       "cap_rate": 14.75,
       "vacancy": 8.5,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -18548,7 +18545,7 @@ window.INVEST_DATA = {
           14.26
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 15.21,
@@ -18585,7 +18582,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -18619,7 +18616,7 @@ window.INVEST_DATA = {
           12.89
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 13.17,
@@ -18649,7 +18646,7 @@ window.INVEST_DATA = {
       "segment": "Shoppings",
       "price": 9.26,
       "ffo_yield": 5.58,
-      "dy": 14.24,
+      "dy": 14.25,
       "p_vp": 0.83,
       "market_cap": 1141730000,
       "liquidity": 1980000,
@@ -18657,7 +18654,7 @@ window.INVEST_DATA = {
       "cap_rate": 10.13,
       "vacancy": 4.1,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -18690,7 +18687,7 @@ window.INVEST_DATA = {
           11.93
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 13.71,
@@ -18728,7 +18725,7 @@ window.INVEST_DATA = {
       "cap_rate": 14.42,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -18761,7 +18758,7 @@ window.INVEST_DATA = {
           12.38
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 13.57,
@@ -18799,7 +18796,7 @@ window.INVEST_DATA = {
       "cap_rate": 7.77,
       "vacancy": 1.93,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -18832,7 +18829,7 @@ window.INVEST_DATA = {
           7.59
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 7.6,
@@ -18861,7 +18858,7 @@ window.INVEST_DATA = {
       "segment": "Logística",
       "price": 10.89,
       "ffo_yield": 2.05,
-      "dy": 14.98,
+      "dy": 14.97,
       "p_vp": 0.97,
       "market_cap": 613151000,
       "liquidity": 1950000,
@@ -18869,7 +18866,7 @@ window.INVEST_DATA = {
       "cap_rate": 1.8,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -18895,7 +18892,7 @@ window.INVEST_DATA = {
       ],
       "yield_is_trailing": true,
       "income_evidence": null,
-      "income_yield_used": 14.98,
+      "income_yield_used": 14.97,
       "income_benchmark_cdi": 13.65,
       "yield_spread_cdi": null,
       "income_thesis": "UNAVAILABLE",
@@ -18930,7 +18927,7 @@ window.INVEST_DATA = {
       "cap_rate": 13.25,
       "vacancy": 9.7,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -18961,7 +18958,7 @@ window.INVEST_DATA = {
           14.03
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 13.9,
@@ -18990,15 +18987,15 @@ window.INVEST_DATA = {
       "segment": "Multicategoria",
       "price": 5.59,
       "ffo_yield": 13.61,
-      "dy": 12.79,
-      "p_vp": 0.77,
+      "dy": 12.81,
+      "p_vp": 0.76,
       "market_cap": 1216880000,
       "liquidity": 2900000,
       "num_properties": 0,
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "FUND_OF_FUNDS",
       "classification_confidence": "HIGH",
@@ -19032,7 +19029,7 @@ window.INVEST_DATA = {
           13.26
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 12.81,
@@ -19070,7 +19067,7 @@ window.INVEST_DATA = {
       "cap_rate": 12.08,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -19130,7 +19127,7 @@ window.INVEST_DATA = {
       "cap_rate": 10.12,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FIAGRO",
       "exposure": "HYBRID",
       "classification_confidence": "MEDIUM",
@@ -19164,7 +19161,7 @@ window.INVEST_DATA = {
           12.98
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 14.62,
@@ -19201,7 +19198,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -19234,7 +19231,7 @@ window.INVEST_DATA = {
           14.69
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 14.69,
@@ -19272,7 +19269,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -19321,6 +19318,67 @@ window.INVEST_DATA = {
       ]
     },
     {
+      "ticker": "ITRI11",
+      "segment": "Outros",
+      "price": 70.74,
+      "ffo_yield": 14.45,
+      "dy": 14.56,
+      "p_vp": 0.84,
+      "market_cap": 450000000,
+      "liquidity": 1090000,
+      "num_properties": 0,
+      "cap_rate": 0,
+      "vacancy": 0,
+      "data_source": "fundamentus",
+      "collected_at": "2026-12-25T18:22:06.527Z",
+      "regulatory_class": "FII",
+      "exposure": "HYBRID",
+      "classification_confidence": "HIGH",
+      "classification_reasons": [
+        "Classified as hybrid based on external fund type: Fundo Misto"
+      ],
+      "type": "MULTI",
+      "eligibility": "ELIGIBLE",
+      "signal": "OPPORTUNITY",
+      "risk_level": "MEDIUM",
+      "data_quality": "PARTIAL",
+      "pillars": {
+        "valuation": 8,
+        "income": 9,
+        "liquidity": 6,
+        "safety": 6
+      },
+      "overall_score": 7.25,
+      "blockers": [],
+      "warnings": [
+        "MISSING_INCOME_EVIDENCE",
+        "PORTFOLIO_RISK_NOT_MEASURED"
+      ],
+      "yield_is_trailing": true,
+      "income_evidence": null,
+      "income_yield_used": 14.56,
+      "income_benchmark_cdi": 13.65,
+      "yield_spread_cdi": null,
+      "income_thesis": "UNAVAILABLE",
+      "score": 7.25,
+      "category": "OPPORTUNITY",
+      "strategies": [
+        "MISSING_INCOME_EVIDENCE",
+        "PORTFOLIO_RISK_NOT_MEASURED"
+      ],
+      "selic": 13.75,
+      "magicNumber": null,
+      "magicCost": null,
+      "last_dividend": 0.75,
+      "external_segment": "Títulos e Valores Mobiliários",
+      "data_com": "30/11/2026",
+      "data_pagamento": "10/12/2026",
+      "data_sources": [
+        "fundamentus",
+        "investidor10"
+      ]
+    },
+    {
       "ticker": "KNCA11",
       "segment": "Títulos e Val. Mob.",
       "price": 85.31,
@@ -19333,7 +19391,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FIAGRO",
       "exposure": "AGRO_CREDIT",
       "classification_confidence": "HIGH",
@@ -19368,7 +19426,7 @@ window.INVEST_DATA = {
           14.86
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 13.37,
@@ -19394,67 +19452,6 @@ window.INVEST_DATA = {
       ]
     },
     {
-      "ticker": "ITRI11",
-      "segment": "Outros",
-      "price": 70.74,
-      "ffo_yield": 14.45,
-      "dy": 14.31,
-      "p_vp": 0.86,
-      "market_cap": 450000000,
-      "liquidity": 1090000,
-      "num_properties": 0,
-      "cap_rate": 0,
-      "vacancy": 0,
-      "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
-      "regulatory_class": "FII",
-      "exposure": "HYBRID",
-      "classification_confidence": "HIGH",
-      "classification_reasons": [
-        "Classified as hybrid based on external fund type: Fundo Misto"
-      ],
-      "type": "MULTI",
-      "eligibility": "ELIGIBLE",
-      "signal": "OPPORTUNITY",
-      "risk_level": "MEDIUM",
-      "data_quality": "PARTIAL",
-      "pillars": {
-        "valuation": 8,
-        "income": 9,
-        "liquidity": 6,
-        "safety": 6
-      },
-      "overall_score": 7.25,
-      "blockers": [],
-      "warnings": [
-        "MISSING_INCOME_EVIDENCE",
-        "PORTFOLIO_RISK_NOT_MEASURED"
-      ],
-      "yield_is_trailing": true,
-      "income_evidence": null,
-      "income_yield_used": 14.31,
-      "income_benchmark_cdi": 13.65,
-      "yield_spread_cdi": null,
-      "income_thesis": "UNAVAILABLE",
-      "score": 7.25,
-      "category": "OPPORTUNITY",
-      "strategies": [
-        "MISSING_INCOME_EVIDENCE",
-        "PORTFOLIO_RISK_NOT_MEASURED"
-      ],
-      "selic": 13.75,
-      "magicNumber": null,
-      "magicCost": null,
-      "last_dividend": 0.75,
-      "external_segment": "Títulos e Valores Mobiliários",
-      "data_com": "30/11/2026",
-      "data_pagamento": "10/12/2026",
-      "data_sources": [
-        "fundamentus",
-        "investidor10"
-      ]
-    },
-    {
       "ticker": "KFOF11",
       "segment": "Multicategoria",
       "price": 76.86,
@@ -19467,7 +19464,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "FUND_OF_FUNDS",
       "classification_confidence": "HIGH",
@@ -19501,7 +19498,7 @@ window.INVEST_DATA = {
           12.4
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 12.4,
@@ -19531,15 +19528,15 @@ window.INVEST_DATA = {
       "segment": "Outros",
       "price": 68.01,
       "ffo_yield": 11.89,
-      "dy": 16.55,
-      "p_vp": 0.66,
+      "dy": 16.47,
+      "p_vp": 0.67,
       "market_cap": 1275700000,
       "liquidity": 3060000,
       "num_properties": 30,
       "cap_rate": 9.89,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "MEDIUM",
@@ -19565,7 +19562,7 @@ window.INVEST_DATA = {
       ],
       "yield_is_trailing": true,
       "income_evidence": null,
-      "income_yield_used": 16.55,
+      "income_yield_used": 16.47,
       "income_benchmark_cdi": 13.65,
       "yield_spread_cdi": null,
       "income_thesis": "UNAVAILABLE",
@@ -19600,7 +19597,7 @@ window.INVEST_DATA = {
       "cap_rate": 10.94,
       "vacancy": 2.33,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -19634,7 +19631,7 @@ window.INVEST_DATA = {
           12.86
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 12.11,
@@ -19673,7 +19670,7 @@ window.INVEST_DATA = {
       "cap_rate": 11.12,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -19706,7 +19703,7 @@ window.INVEST_DATA = {
           11.63
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 11.63,
@@ -19744,7 +19741,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -19814,7 +19811,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -19847,7 +19844,7 @@ window.INVEST_DATA = {
           13.78
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 14.12,
@@ -19877,7 +19874,7 @@ window.INVEST_DATA = {
       "segment": "Infraestrutura",
       "mandate": null,
       "price": 90.5,
-      "dy": 15.01,
+      "dy": 15.02,
       "p_vp": 0.93,
       "liquidity": 8710000,
       "market_cap": null,
@@ -19888,7 +19885,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 36,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:07.474Z",
+      "collected_at": "2026-12-25T18:22:10.941Z",
       "score": 7.1,
       "strategies": [
         "CREDIT_CARRY",
@@ -19932,7 +19929,7 @@ window.INVEST_DATA = {
           16.01
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 15.02,
@@ -19946,83 +19943,19 @@ window.INVEST_DATA = {
       ]
     },
     {
-      "ticker": "KDIF11",
-      "type": "INFRA",
-      "segment": "Infraestrutura",
-      "mandate": null,
-      "price": 113.75,
-      "dy": 13.65,
-      "p_vp": 0.99,
-      "liquidity": 4099999.9999999995,
-      "market_cap": null,
-      "last_dividend": 1.15,
-      "vacancy": 0,
-      "data_com": "30/11/2026",
-      "data_pagamento": "07/12/2026",
-      "divida_ebitda": null,
-      "dividends_last_3_years": 36,
-      "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:08.288Z",
-      "score": 7.1,
-      "strategies": [
-        "MISSING_MARKET_CAP",
-        "MISSING_INCOME_EVIDENCE",
-        "CREDIT_RISK_NOT_MEASURED"
-      ],
-      "magicNumber": null,
-      "magicCost": null,
-      "selic": 13.75,
-      "num_properties": 0,
-      "data_quality": "PARTIAL",
-      "regulatory_class": "FI_INFRA",
-      "exposure": "INFRA_CREDIT",
-      "classification_confidence": "LOW",
-      "classification_reasons": [
-        "Regulatory class identified as infrastructure.",
-        "Infrastructure credit assumed; detailed portfolio classification unavailable."
-      ],
-      "eligibility": "ELIGIBLE",
-      "signal": "WATCHLIST",
-      "risk_level": "HIGH",
-      "pillars": {
-        "valuation": 9,
-        "income": 9,
-        "liquidity": 10,
-        "safety": 2
-      },
-      "overall_score": 7.1,
-      "blockers": [],
-      "warnings": [
-        "MISSING_MARKET_CAP",
-        "MISSING_INCOME_EVIDENCE",
-        "CREDIT_RISK_NOT_MEASURED"
-      ],
-      "yield_is_trailing": true,
-      "income_evidence": null,
-      "income_yield_used": 13.65,
-      "income_benchmark_cdi": 13.65,
-      "yield_spread_cdi": null,
-      "income_thesis": "UNAVAILABLE",
-      "category": "STANDARD",
-      "external_segment": "Fundo de Infraestrutura (FI-Infra)",
-      "data_sources": [
-        "investidor10"
-      ]
-    },
-    {
       "ticker": "JSRE11",
       "segment": "Multicategoria",
       "price": 59.61,
       "ffo_yield": 10.41,
-      "dy": 9.89,
-      "p_vp": 0.58,
+      "dy": 9.83,
+      "p_vp": 0.59,
       "market_cap": 1230880000,
       "liquidity": 4350000,
       "num_properties": 6,
       "cap_rate": 13.68,
       "vacancy": 2.9,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "MEDIUM",
@@ -20056,7 +19989,7 @@ window.INVEST_DATA = {
           9.56
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 9.56,
@@ -20098,7 +20031,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 30,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:09.670Z",
+      "collected_at": "2026-12-25T18:22:13.192Z",
       "score": 7.05,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -20148,17 +20081,17 @@ window.INVEST_DATA = {
     {
       "ticker": "TRXB11",
       "segment": "Multicategoria",
-      "price": 200,
+      "price": 198,
       "ffo_yield": 4.88,
-      "dy": 14.28,
-      "p_vp": 1.87,
+      "dy": 14.42,
+      "p_vp": 1.85,
       "market_cap": 963472000,
       "liquidity": 28020000,
       "num_properties": 11,
       "cap_rate": 18.2,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "MEDIUM",
@@ -20184,7 +20117,7 @@ window.INVEST_DATA = {
       ],
       "yield_is_trailing": true,
       "income_evidence": null,
-      "income_yield_used": 14.28,
+      "income_yield_used": 14.42,
       "income_benchmark_cdi": 13.65,
       "yield_spread_cdi": null,
       "income_thesis": "UNAVAILABLE",
@@ -20219,7 +20152,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -20245,15 +20178,15 @@ window.INVEST_DATA = {
       ],
       "yield_is_trailing": true,
       "income_evidence": {
-        "yield_12m": 14.15,
+        "yield_12m": 15.29,
         "reference_yield": 13.62,
         "annual_yields": [
-          14.15,
+          15.29,
           13.52,
           13.62
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 13.62,
@@ -20291,7 +20224,7 @@ window.INVEST_DATA = {
       "cap_rate": 11.31,
       "vacancy": 5.9,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -20324,7 +20257,7 @@ window.INVEST_DATA = {
           9.47
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 10.37,
@@ -20354,7 +20287,7 @@ window.INVEST_DATA = {
       "segment": "Multicategoria",
       "price": 6.4,
       "ffo_yield": 11.4,
-      "dy": 16.64,
+      "dy": 16.56,
       "p_vp": 0.7,
       "market_cap": 932277000,
       "liquidity": 2400000,
@@ -20362,7 +20295,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "FUND_OF_FUNDS",
       "classification_confidence": "HIGH",
@@ -20395,7 +20328,7 @@ window.INVEST_DATA = {
           17.5
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 16.56,
@@ -20432,7 +20365,7 @@ window.INVEST_DATA = {
       "cap_rate": 10.12,
       "vacancy": 1.6,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -20465,7 +20398,7 @@ window.INVEST_DATA = {
           8.78
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 9.11,
@@ -20495,7 +20428,7 @@ window.INVEST_DATA = {
       "segment": "Outros",
       "price": 68.13,
       "ffo_yield": 16.33,
-      "dy": 15.26,
+      "dy": 15.25,
       "p_vp": 0.73,
       "market_cap": 1158500000,
       "liquidity": 6730000,
@@ -20503,7 +20436,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -20537,7 +20470,7 @@ window.INVEST_DATA = {
           16.41
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 15.25,
@@ -20575,7 +20508,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -20608,7 +20541,7 @@ window.INVEST_DATA = {
           12.65
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 11.89,
@@ -20635,7 +20568,7 @@ window.INVEST_DATA = {
     },
     {
       "ticker": "CPOF11",
-      "segment": "Outros",
+      "segment": "Multicategoria",
       "price": 122,
       "ffo_yield": 0.4,
       "dy": 6.97,
@@ -20646,7 +20579,7 @@ window.INVEST_DATA = {
       "cap_rate": 8.71,
       "vacancy": 10.1,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -20680,7 +20613,7 @@ window.INVEST_DATA = {
           7.68
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 6.97,
@@ -20718,7 +20651,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -20751,7 +20684,7 @@ window.INVEST_DATA = {
           15.49
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 15.65,
@@ -20788,7 +20721,7 @@ window.INVEST_DATA = {
       "cap_rate": 9.62,
       "vacancy": 4.2,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -20821,7 +20754,7 @@ window.INVEST_DATA = {
           10.16
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 8.04,
@@ -20863,7 +20796,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 36,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:12.548Z",
+      "collected_at": "2026-12-25T18:22:16.488Z",
       "score": 6.7,
       "strategies": [
         "CREDIT_CARRY",
@@ -20907,7 +20840,7 @@ window.INVEST_DATA = {
           16.53
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 14.88,
@@ -20937,7 +20870,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 21,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:13.110Z",
+      "collected_at": "2026-12-25T18:22:17.228Z",
       "score": 6.7,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -21001,7 +20934,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 26,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:11.766Z",
+      "collected_at": "2026-12-25T18:22:15.710Z",
       "score": 6.7,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -21065,7 +20998,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 32,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:13.863Z",
+      "collected_at": "2026-12-25T18:22:18.082Z",
       "score": 6.65,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -21108,7 +21041,7 @@ window.INVEST_DATA = {
           16.27
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 14.46,
@@ -21122,11 +21055,75 @@ window.INVEST_DATA = {
       ]
     },
     {
+      "ticker": "KDIF11",
+      "type": "INFRA",
+      "segment": "Infraestrutura",
+      "mandate": null,
+      "price": 113.75,
+      "dy": 13.58,
+      "p_vp": 0.99,
+      "liquidity": 4099999.9999999995,
+      "market_cap": null,
+      "last_dividend": 1.15,
+      "vacancy": 0,
+      "data_com": "30/11/2026",
+      "data_pagamento": "07/12/2026",
+      "divida_ebitda": null,
+      "dividends_last_3_years": 36,
+      "data_source": "investidor10",
+      "collected_at": "2026-12-25T18:22:11.944Z",
+      "score": 6.6,
+      "strategies": [
+        "MISSING_MARKET_CAP",
+        "MISSING_INCOME_EVIDENCE",
+        "CREDIT_RISK_NOT_MEASURED"
+      ],
+      "magicNumber": null,
+      "magicCost": null,
+      "selic": 13.75,
+      "num_properties": 0,
+      "data_quality": "PARTIAL",
+      "regulatory_class": "FI_INFRA",
+      "exposure": "INFRA_CREDIT",
+      "classification_confidence": "LOW",
+      "classification_reasons": [
+        "Regulatory class identified as infrastructure.",
+        "Infrastructure credit assumed; detailed portfolio classification unavailable."
+      ],
+      "eligibility": "ELIGIBLE",
+      "signal": "WATCHLIST",
+      "risk_level": "HIGH",
+      "pillars": {
+        "valuation": 9,
+        "income": 7,
+        "liquidity": 10,
+        "safety": 2
+      },
+      "overall_score": 6.6,
+      "blockers": [],
+      "warnings": [
+        "MISSING_MARKET_CAP",
+        "MISSING_INCOME_EVIDENCE",
+        "CREDIT_RISK_NOT_MEASURED"
+      ],
+      "yield_is_trailing": true,
+      "income_evidence": null,
+      "income_yield_used": 13.58,
+      "income_benchmark_cdi": 13.65,
+      "yield_spread_cdi": null,
+      "income_thesis": "UNAVAILABLE",
+      "category": "STANDARD",
+      "external_segment": "Fundo de Infraestrutura (FI-Infra)",
+      "data_sources": [
+        "investidor10"
+      ]
+    },
+    {
       "ticker": "AFHI11",
       "segment": "Multicategoria",
       "price": 93.7,
       "ffo_yield": 10.4,
-      "dy": 12.79,
+      "dy": 12.76,
       "p_vp": 0.97,
       "market_cap": 494451000,
       "liquidity": 717580,
@@ -21134,7 +21131,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -21160,7 +21157,7 @@ window.INVEST_DATA = {
       ],
       "yield_is_trailing": true,
       "income_evidence": null,
-      "income_yield_used": 12.79,
+      "income_yield_used": 12.76,
       "income_benchmark_cdi": 13.65,
       "yield_spread_cdi": null,
       "income_thesis": "UNAVAILABLE",
@@ -21195,7 +21192,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "FUND_OF_FUNDS",
       "classification_confidence": "HIGH",
@@ -21229,7 +21226,7 @@ window.INVEST_DATA = {
           19.61
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 11.55,
@@ -21259,7 +21256,7 @@ window.INVEST_DATA = {
       "segment": "Multicategoria",
       "price": 54,
       "ffo_yield": 19.63,
-      "dy": 19.87,
+      "dy": 20.01,
       "p_vp": 0.61,
       "market_cap": 1437630000,
       "liquidity": 2450000,
@@ -21267,7 +21264,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -21301,7 +21298,7 @@ window.INVEST_DATA = {
           12.93
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 16.22,
@@ -21339,7 +21336,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FIAGRO",
       "exposure": "AGRO_CREDIT",
       "classification_confidence": "MEDIUM",
@@ -21373,7 +21370,7 @@ window.INVEST_DATA = {
           16.48
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 18.75,
@@ -21410,7 +21407,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FIAGRO",
       "exposure": "AGRO_CREDIT",
       "classification_confidence": "HIGH",
@@ -21445,7 +21442,7 @@ window.INVEST_DATA = {
           15.82
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 15.82,
@@ -21483,7 +21480,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -21546,7 +21543,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 21,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -21580,7 +21577,7 @@ window.INVEST_DATA = {
           11.46
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 11.46,
@@ -21618,7 +21615,7 @@ window.INVEST_DATA = {
       "cap_rate": 9.54,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -21679,7 +21676,7 @@ window.INVEST_DATA = {
       "cap_rate": 11.89,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -21739,7 +21736,7 @@ window.INVEST_DATA = {
       "cap_rate": 12.2,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -21772,7 +21769,7 @@ window.INVEST_DATA = {
           8.69
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 8.69,
@@ -21810,7 +21807,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -21869,7 +21866,7 @@ window.INVEST_DATA = {
       "cap_rate": 12.25,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -21932,7 +21929,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "FUND_OF_FUNDS",
       "classification_confidence": "HIGH",
@@ -21965,7 +21962,7 @@ window.INVEST_DATA = {
           14.85
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 14.33,
@@ -22002,7 +21999,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -22063,7 +22060,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "FUND_OF_FUNDS",
       "classification_confidence": "HIGH",
@@ -22097,7 +22094,7 @@ window.INVEST_DATA = {
           12.84
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 12.84,
@@ -22135,7 +22132,7 @@ window.INVEST_DATA = {
       "cap_rate": 9.14,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -22196,7 +22193,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 8.4,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -22229,7 +22226,7 @@ window.INVEST_DATA = {
           0
         ],
         "positive_years": 1,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 0,
@@ -22258,15 +22255,15 @@ window.INVEST_DATA = {
       "segment": "Multicategoria",
       "price": 67.02,
       "ffo_yield": 17.32,
-      "dy": 18.82,
-      "p_vp": 0.77,
+      "dy": 19.1,
+      "p_vp": 0.76,
       "market_cap": 599200000,
       "liquidity": 1680000,
       "num_properties": 0,
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -22292,7 +22289,7 @@ window.INVEST_DATA = {
       ],
       "yield_is_trailing": true,
       "income_evidence": null,
-      "income_yield_used": 18.82,
+      "income_yield_used": 19.1,
       "income_benchmark_cdi": 13.65,
       "yield_spread_cdi": null,
       "income_thesis": "UNAVAILABLE",
@@ -22327,7 +22324,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -22360,7 +22357,7 @@ window.INVEST_DATA = {
           14.05
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 14.66,
@@ -22389,15 +22386,15 @@ window.INVEST_DATA = {
       "segment": "Outros",
       "price": 89.54,
       "ffo_yield": 13.33,
-      "dy": 13.99,
-      "p_vp": 0.88,
+      "dy": 13.9,
+      "p_vp": 0.89,
       "market_cap": 343266000,
       "liquidity": 844260,
       "num_properties": 0,
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -22423,7 +22420,7 @@ window.INVEST_DATA = {
       ],
       "yield_is_trailing": true,
       "income_evidence": null,
-      "income_yield_used": 13.99,
+      "income_yield_used": 13.9,
       "income_benchmark_cdi": 13.65,
       "yield_spread_cdi": null,
       "income_thesis": "UNAVAILABLE",
@@ -22458,7 +22455,7 @@ window.INVEST_DATA = {
       "cap_rate": 11.99,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -22492,7 +22489,7 @@ window.INVEST_DATA = {
           8.74
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 8.74,
@@ -22530,7 +22527,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "MEDIUM",
@@ -22564,7 +22561,7 @@ window.INVEST_DATA = {
           10.4
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 11.4,
@@ -22602,7 +22599,7 @@ window.INVEST_DATA = {
       "cap_rate": 16.25,
       "vacancy": 3.64,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -22662,7 +22659,7 @@ window.INVEST_DATA = {
       "cap_rate": 16.94,
       "vacancy": 6,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -22695,7 +22692,7 @@ window.INVEST_DATA = {
           15.1
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 13.54,
@@ -22725,15 +22722,15 @@ window.INVEST_DATA = {
       "segment": "Multicategoria",
       "price": 40.59,
       "ffo_yield": 13.15,
-      "dy": 12.3,
-      "p_vp": 0.51,
+      "dy": 12.12,
+      "p_vp": 0.52,
       "market_cap": 1065260000,
       "liquidity": 1270000,
       "num_properties": 6,
       "cap_rate": 17.6,
       "vacancy": 9.5,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -22767,7 +22764,7 @@ window.INVEST_DATA = {
           14.12
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 12.12,
@@ -22798,7 +22795,7 @@ window.INVEST_DATA = {
       "segment": "Logística",
       "price": 75.5,
       "ffo_yield": 15.07,
-      "dy": 15.84,
+      "dy": 15.83,
       "p_vp": 0.66,
       "market_cap": 451397000,
       "liquidity": 314060,
@@ -22806,7 +22803,7 @@ window.INVEST_DATA = {
       "cap_rate": 15.14,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -22831,7 +22828,7 @@ window.INVEST_DATA = {
       ],
       "yield_is_trailing": true,
       "income_evidence": null,
-      "income_yield_used": 15.84,
+      "income_yield_used": 15.83,
       "income_benchmark_cdi": 13.65,
       "yield_spread_cdi": null,
       "income_thesis": "UNAVAILABLE",
@@ -22866,7 +22863,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FIAGRO",
       "exposure": "HYBRID",
       "classification_confidence": "MEDIUM",
@@ -22900,7 +22897,7 @@ window.INVEST_DATA = {
           15.79
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 17.04,
@@ -22941,7 +22938,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 36,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:10.396Z",
+      "collected_at": "2026-12-25T18:22:14.022Z",
       "score": 5.95,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -22984,7 +22981,7 @@ window.INVEST_DATA = {
           15.73
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 15.79,
@@ -23010,7 +23007,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -23071,7 +23068,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -23134,7 +23131,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "FUND_OF_FUNDS",
       "classification_confidence": "HIGH",
@@ -23195,7 +23192,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -23229,7 +23226,7 @@ window.INVEST_DATA = {
           15.87
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 17.08,
@@ -23259,15 +23256,15 @@ window.INVEST_DATA = {
       "segment": "Multicategoria",
       "price": 63.72,
       "ffo_yield": 13.28,
-      "dy": 15.85,
-      "p_vp": 0.7,
+      "dy": 16.11,
+      "p_vp": 0.69,
       "market_cap": 763578000,
       "liquidity": 1860000,
       "num_properties": 0,
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -23301,7 +23298,7 @@ window.INVEST_DATA = {
           15.9
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 16.11,
@@ -23331,15 +23328,15 @@ window.INVEST_DATA = {
       "segment": "Multicategoria",
       "price": 7.93,
       "ffo_yield": 13.57,
-      "dy": 14.94,
-      "p_vp": 0.88,
+      "dy": 15.13,
+      "p_vp": 0.87,
       "market_cap": 248226000,
       "liquidity": 306620,
       "num_properties": 1,
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -23372,7 +23369,7 @@ window.INVEST_DATA = {
           15.07
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 15.07,
@@ -23409,7 +23406,7 @@ window.INVEST_DATA = {
       "cap_rate": 15.9,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -23440,7 +23437,7 @@ window.INVEST_DATA = {
           13.25
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 14.13,
@@ -23477,7 +23474,7 @@ window.INVEST_DATA = {
       "cap_rate": 7.43,
       "vacancy": 0.2,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "MEDIUM",
@@ -23542,7 +23539,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 34,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:09.026Z",
+      "collected_at": "2026-12-25T18:22:12.528Z",
       "score": 5.85,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -23587,7 +23584,7 @@ window.INVEST_DATA = {
           13.13
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 9.11,
@@ -23613,7 +23610,7 @@ window.INVEST_DATA = {
       "cap_rate": 3.11,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -23674,7 +23671,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FIAGRO",
       "exposure": "AGRO_CREDIT",
       "classification_confidence": "HIGH",
@@ -23708,7 +23705,7 @@ window.INVEST_DATA = {
           17.06
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 18.12,
@@ -23745,7 +23742,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FIAGRO",
       "exposure": "AGRO_CREDIT",
       "classification_confidence": "HIGH",
@@ -23779,7 +23776,7 @@ window.INVEST_DATA = {
           16.39
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 16.22,
@@ -23816,7 +23813,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -23849,7 +23846,7 @@ window.INVEST_DATA = {
           17.87
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 14.79,
@@ -23878,7 +23875,7 @@ window.INVEST_DATA = {
       "segment": "Outros",
       "price": 81.5,
       "ffo_yield": 13.63,
-      "dy": 14.73,
+      "dy": 14.72,
       "p_vp": 0.82,
       "market_cap": 354218000,
       "liquidity": 554480,
@@ -23886,7 +23883,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -23919,7 +23916,7 @@ window.INVEST_DATA = {
           14.5
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 14.72,
@@ -23956,7 +23953,7 @@ window.INVEST_DATA = {
       "cap_rate": 14.76,
       "vacancy": 5.7,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -23989,7 +23986,7 @@ window.INVEST_DATA = {
           22.08
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 12,
@@ -24031,7 +24028,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": null,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:05.679Z",
+      "collected_at": "2026-12-25T18:22:07.988Z",
       "score": 5.75,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -24091,7 +24088,7 @@ window.INVEST_DATA = {
       "cap_rate": 31.08,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FIAGRO",
       "exposure": "HYBRID",
       "classification_confidence": "MEDIUM",
@@ -24147,7 +24144,7 @@ window.INVEST_DATA = {
       "segment": "Multicategoria",
       "price": 47.68,
       "ffo_yield": 16.8,
-      "dy": 24.76,
+      "dy": 24.75,
       "p_vp": 0.5,
       "market_cap": 2974820000,
       "liquidity": 47800000,
@@ -24155,7 +24152,7 @@ window.INVEST_DATA = {
       "cap_rate": 10.79,
       "vacancy": 0.5,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -24189,7 +24186,7 @@ window.INVEST_DATA = {
           24.82
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 24.75,
@@ -24228,7 +24225,7 @@ window.INVEST_DATA = {
       "cap_rate": 19.4,
       "vacancy": 2.6,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -24293,7 +24290,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 8,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:15.217Z",
+      "collected_at": "2026-12-25T18:22:18.928Z",
       "score": 5.55,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -24357,7 +24354,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 36,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:16.643Z",
+      "collected_at": "2026-12-25T18:22:20.146Z",
       "score": 5.5,
       "strategies": [
         "CREDIT_CARRY",
@@ -24401,7 +24398,7 @@ window.INVEST_DATA = {
           17.77
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 14.29,
@@ -24427,7 +24424,7 @@ window.INVEST_DATA = {
       "cap_rate": 10.93,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -24461,7 +24458,7 @@ window.INVEST_DATA = {
           12.3
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 11.84,
@@ -24499,7 +24496,7 @@ window.INVEST_DATA = {
       "cap_rate": 1.15,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -24562,7 +24559,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 36,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:11.049Z",
+      "collected_at": "2026-12-25T18:22:14.694Z",
       "score": 5.45,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -24607,7 +24604,7 @@ window.INVEST_DATA = {
           15.31
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 10.87,
@@ -24637,7 +24634,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": null,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:05.239Z",
+      "collected_at": "2026-12-25T18:22:07.577Z",
       "score": 5.45,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -24701,7 +24698,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": null,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:06.287Z",
+      "collected_at": "2026-12-25T18:22:09.224Z",
       "score": 5.45,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -24761,7 +24758,7 @@ window.INVEST_DATA = {
       "cap_rate": 15.88,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -24821,7 +24818,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -24854,7 +24851,7 @@ window.INVEST_DATA = {
           19.77
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 19.77,
@@ -24895,7 +24892,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 14,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:17.513Z",
+      "collected_at": "2026-12-25T18:22:20.942Z",
       "score": 5.35,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -24955,7 +24952,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -25016,7 +25013,7 @@ window.INVEST_DATA = {
       "cap_rate": 13.58,
       "vacancy": 1.05,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -25082,7 +25079,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": null,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:06.912Z",
+      "collected_at": "2026-12-25T18:22:09.827Z",
       "score": 5.35,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -25142,7 +25139,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -25203,7 +25200,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -25237,7 +25234,7 @@ window.INVEST_DATA = {
           13.53
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 13.53,
@@ -25279,7 +25276,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 9,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:15.661Z",
+      "collected_at": "2026-12-25T18:22:19.312Z",
       "score": 5.25,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -25339,7 +25336,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "MEDIUM",
@@ -25372,7 +25369,7 @@ window.INVEST_DATA = {
           16.14
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 16.34,
@@ -25409,7 +25406,7 @@ window.INVEST_DATA = {
       "cap_rate": 10.74,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -25470,7 +25467,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "UNKNOWN",
       "classification_confidence": "LOW",
@@ -25529,7 +25526,7 @@ window.INVEST_DATA = {
       "cap_rate": -1.43,
       "vacancy": 8,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -25562,7 +25559,7 @@ window.INVEST_DATA = {
           11.59
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 5.36,
@@ -25603,7 +25600,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 26,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:17.987Z",
+      "collected_at": "2026-12-25T18:22:21.385Z",
       "score": 5.1,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -25663,7 +25660,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -25696,7 +25693,7 @@ window.INVEST_DATA = {
           13.72
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 13.79,
@@ -25733,7 +25730,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -25767,7 +25764,7 @@ window.INVEST_DATA = {
           19.69
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 18.36,
@@ -25805,7 +25802,7 @@ window.INVEST_DATA = {
       "cap_rate": 14.2,
       "vacancy": 10,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -25839,7 +25836,7 @@ window.INVEST_DATA = {
           9.94
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 10.9,
@@ -25878,7 +25875,7 @@ window.INVEST_DATA = {
       "cap_rate": 10.24,
       "vacancy": 19.6,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -25938,7 +25935,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "FUND_OF_FUNDS",
       "classification_confidence": "HIGH",
@@ -25988,7 +25985,7 @@ window.INVEST_DATA = {
     },
     {
       "ticker": "TEPP11",
-      "segment": "Multicategoria",
+      "segment": "Outros",
       "price": 6.4,
       "ffo_yield": 11.25,
       "dy": 17.98,
@@ -25999,7 +25996,7 @@ window.INVEST_DATA = {
       "cap_rate": 12.51,
       "vacancy": 9.96,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -26032,7 +26029,7 @@ window.INVEST_DATA = {
           16.39
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 16.39,
@@ -26070,7 +26067,7 @@ window.INVEST_DATA = {
       "cap_rate": 10.98,
       "vacancy": 45.5,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -26104,7 +26101,7 @@ window.INVEST_DATA = {
           8.88
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 10.65,
@@ -26147,7 +26144,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": null,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:04.786Z",
+      "collected_at": "2026-12-25T18:22:07.151Z",
       "score": 4.85,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -26199,7 +26196,7 @@ window.INVEST_DATA = {
       "segment": "Outros",
       "price": 69.69,
       "ffo_yield": 16.65,
-      "dy": 16.35,
+      "dy": 16.36,
       "p_vp": 0.78,
       "market_cap": 176113000,
       "liquidity": 513409.99999999994,
@@ -26207,7 +26204,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -26233,7 +26230,7 @@ window.INVEST_DATA = {
       ],
       "yield_is_trailing": true,
       "income_evidence": null,
-      "income_yield_used": 16.35,
+      "income_yield_used": 16.36,
       "income_benchmark_cdi": 13.65,
       "yield_spread_cdi": null,
       "income_thesis": "UNAVAILABLE",
@@ -26268,7 +26265,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -26301,7 +26298,7 @@ window.INVEST_DATA = {
           15.22
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 15.81,
@@ -26338,7 +26335,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -26371,7 +26368,7 @@ window.INVEST_DATA = {
           14.53
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 14.65,
@@ -26408,7 +26405,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -26469,7 +26466,7 @@ window.INVEST_DATA = {
       "cap_rate": 11.4,
       "vacancy": 4.1,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -26531,7 +26528,7 @@ window.INVEST_DATA = {
       "cap_rate": 8.27,
       "vacancy": 7.7,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -26590,7 +26587,7 @@ window.INVEST_DATA = {
       "cap_rate": 4.26,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "HIGH",
@@ -26651,7 +26648,7 @@ window.INVEST_DATA = {
       "cap_rate": 6.57,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "MEDIUM",
@@ -26685,7 +26682,7 @@ window.INVEST_DATA = {
           50.23
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 27.9,
@@ -26723,7 +26720,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 8.4,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "MEDIUM",
@@ -26784,7 +26781,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -26818,7 +26815,7 @@ window.INVEST_DATA = {
           18.42
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 17.74,
@@ -26848,7 +26845,7 @@ window.INVEST_DATA = {
       "segment": "Multicategoria",
       "price": 7.63,
       "ffo_yield": 16,
-      "dy": 18.3,
+      "dy": 18.32,
       "p_vp": 0.76,
       "market_cap": 225864000,
       "liquidity": 380720,
@@ -26856,7 +26853,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -26889,7 +26886,7 @@ window.INVEST_DATA = {
           13.39
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 17.16,
@@ -26930,7 +26927,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 25,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:14.696Z",
+      "collected_at": "2026-12-25T18:22:18.529Z",
       "score": 4.25,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -26992,7 +26989,7 @@ window.INVEST_DATA = {
       "cap_rate": 11.02,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "LOW",
@@ -27043,15 +27040,15 @@ window.INVEST_DATA = {
       "segment": "Multicategoria",
       "price": 6.52,
       "ffo_yield": 15.72,
-      "dy": 19.14,
-      "p_vp": 0.67,
+      "dy": 19.02,
+      "p_vp": 0.68,
       "market_cap": 294990000,
       "liquidity": 508260,
       "num_properties": 0,
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FIAGRO",
       "exposure": "AGRO_CREDIT",
       "classification_confidence": "MEDIUM",
@@ -27086,7 +27083,7 @@ window.INVEST_DATA = {
           16.79
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 18.25,
@@ -27124,7 +27121,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FIAGRO",
       "exposure": "AGRO_CREDIT",
       "classification_confidence": "MEDIUM",
@@ -27159,7 +27156,7 @@ window.INVEST_DATA = {
           13.67
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 16.95,
@@ -27197,7 +27194,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "MEDIUM",
@@ -27264,7 +27261,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 15,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:20.304Z",
+      "collected_at": "2026-12-25T18:22:23.390Z",
       "score": 4.15,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -27324,7 +27321,7 @@ window.INVEST_DATA = {
       "cap_rate": 14.58,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -27384,7 +27381,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -27418,7 +27415,7 @@ window.INVEST_DATA = {
           16.47
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 16.25,
@@ -27456,7 +27453,7 @@ window.INVEST_DATA = {
       "cap_rate": 7.28,
       "vacancy": 29,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -27491,7 +27488,7 @@ window.INVEST_DATA = {
           18.05
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 11.95,
@@ -27534,7 +27531,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 5,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:17.082Z",
+      "collected_at": "2026-12-25T18:22:20.533Z",
       "score": 3.9,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -27594,7 +27591,7 @@ window.INVEST_DATA = {
       "cap_rate": 11.86,
       "vacancy": 20.12,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -27628,7 +27625,7 @@ window.INVEST_DATA = {
           24
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 11,
@@ -27667,7 +27664,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "MEDIUM",
@@ -27700,7 +27697,7 @@ window.INVEST_DATA = {
           21.52
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 21.75,
@@ -27741,7 +27738,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 35,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:16.135Z",
+      "collected_at": "2026-12-25T18:22:19.740Z",
       "score": 3.45,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -27786,7 +27783,7 @@ window.INVEST_DATA = {
           17.91
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 16.72,
@@ -27816,7 +27813,7 @@ window.INVEST_DATA = {
       "divida_ebitda": null,
       "dividends_last_3_years": 27,
       "data_source": "investidor10",
-      "collected_at": "2026-12-24T18:21:18.855Z",
+      "collected_at": "2026-12-25T18:22:22.236Z",
       "score": 3.45,
       "strategies": [
         "MISSING_MARKET_CAP",
@@ -27861,7 +27858,7 @@ window.INVEST_DATA = {
           20.67
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 16.8,
@@ -27887,7 +27884,7 @@ window.INVEST_DATA = {
       "cap_rate": 10.24,
       "vacancy": 20.5,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -27922,7 +27919,7 @@ window.INVEST_DATA = {
           12.35
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 9.38,
@@ -27962,7 +27959,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -27993,7 +27990,7 @@ window.INVEST_DATA = {
           26.35
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 23.7,
@@ -28030,7 +28027,7 @@ window.INVEST_DATA = {
       "cap_rate": 11.17,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FIAGRO",
       "exposure": "AGRO_CREDIT",
       "classification_confidence": "LOW",
@@ -28094,7 +28091,7 @@ window.INVEST_DATA = {
       "cap_rate": 16.32,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -28128,7 +28125,7 @@ window.INVEST_DATA = {
           22.55
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 21.97,
@@ -28167,7 +28164,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FIAGRO",
       "exposure": "AGRO_CREDIT",
       "classification_confidence": "HIGH",
@@ -28203,7 +28200,7 @@ window.INVEST_DATA = {
           22.07
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 25.26,
@@ -28234,7 +28231,7 @@ window.INVEST_DATA = {
       "segment": "Multicategoria",
       "price": 28.54,
       "ffo_yield": 11.13,
-      "dy": 29.61,
+      "dy": 29.64,
       "p_vp": 0.29,
       "market_cap": 194276000,
       "liquidity": 211360,
@@ -28242,7 +28239,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "MEDIUM",
@@ -28276,7 +28273,7 @@ window.INVEST_DATA = {
           49.6
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 29.64,
@@ -28314,7 +28311,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FIAGRO",
       "exposure": "AGRO_CREDIT",
       "classification_confidence": "HIGH",
@@ -28349,7 +28346,7 @@ window.INVEST_DATA = {
           26.23
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 21.21,
@@ -28387,7 +28384,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -28422,7 +28419,7 @@ window.INVEST_DATA = {
           19.98
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 24.19,
@@ -28461,7 +28458,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -28524,7 +28521,7 @@ window.INVEST_DATA = {
       "cap_rate": 18.26,
       "vacancy": 75,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -28559,7 +28556,7 @@ window.INVEST_DATA = {
           5.79
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 2.96,
@@ -28599,7 +28596,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "HYBRID",
       "classification_confidence": "MEDIUM",
@@ -28659,7 +28656,7 @@ window.INVEST_DATA = {
       "cap_rate": 18.77,
       "vacancy": 18,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_PHYSICAL",
       "classification_confidence": "HIGH",
@@ -28694,7 +28691,7 @@ window.INVEST_DATA = {
           16.88
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 13.02,
@@ -28734,7 +28731,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -28769,7 +28766,7 @@ window.INVEST_DATA = {
           44.49
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 32.69,
@@ -28808,7 +28805,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -28873,7 +28870,7 @@ window.INVEST_DATA = {
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FII",
       "exposure": "REAL_ESTATE_CREDIT",
       "classification_confidence": "HIGH",
@@ -28930,15 +28927,15 @@ window.INVEST_DATA = {
       "segment": "Outros",
       "price": 5.37,
       "ffo_yield": 19.4,
-      "dy": 17.87,
-      "p_vp": 0.62,
+      "dy": 17.97,
+      "p_vp": 0.61,
       "market_cap": 129801000,
       "liquidity": 427610,
       "num_properties": 0,
       "cap_rate": 0,
       "vacancy": 0,
       "data_source": "fundamentus",
-      "collected_at": "2026-12-24T18:21:04.456Z",
+      "collected_at": "2026-12-25T18:22:06.527Z",
       "regulatory_class": "FIAGRO",
       "exposure": "AGRO_CREDIT",
       "classification_confidence": "LOW",
@@ -28973,7 +28970,7 @@ window.INVEST_DATA = {
           23.93
         ],
         "positive_years": 3,
-        "as_of": "2026-12-22",
+        "as_of": "2026-12-23",
         "source": "yahoo_finance"
       },
       "income_yield_used": 24.02,
@@ -29006,7 +29003,7 @@ window.INVEST_DATA = {
       "dy": 0,
       "market_cap": 8240000000,
       "variation_12m": 9.55,
-      "liquidity": 26163093.5,
+      "liquidity": 26172974,
       "high_52w": 495.75,
       "low_52w": 374.25
     },
@@ -29016,7 +29013,7 @@ window.INVEST_DATA = {
       "dy": 0,
       "market_cap": 1730000000,
       "variation_12m": -18.29,
-      "liquidity": 12203547.239177704,
+      "liquidity": 12205476.439247131,
       "high_52w": 30.14,
       "low_52w": 20.67
     },
@@ -29026,7 +29023,7 @@ window.INVEST_DATA = {
       "dy": 0,
       "market_cap": 16730000000,
       "variation_12m": 4.37,
-      "liquidity": 573899368.7576294,
+      "liquidity": 575757401.3651733,
       "high_52w": 207,
       "low_52w": 140
     },
@@ -29036,7 +29033,7 @@ window.INVEST_DATA = {
       "dy": 0,
       "market_cap": 1120000000,
       "variation_12m": 11.31,
-      "liquidity": 11890822.089443207,
+      "liquidity": 11890844.02944374,
       "high_52w": 22.88,
       "low_52w": 16.74
     },
@@ -29066,7 +29063,7 @@ window.INVEST_DATA = {
       "dy": 0,
       "market_cap": 2040000000,
       "variation_12m": -46.74,
-      "liquidity": 15415120,
+      "liquidity": 15415820,
       "high_52w": 72.15,
       "low_52w": 32.31
     },
@@ -29076,7 +29073,7 @@ window.INVEST_DATA = {
       "dy": 0,
       "market_cap": 6910000000,
       "variation_12m": 13.72,
-      "liquidity": 102255827.43122864,
+      "liquidity": 102704149.4916687,
       "high_52w": 131.18,
       "low_52w": 115.245
     },
@@ -29117,7 +29114,7 @@ window.INVEST_DATA = {
       "market_cap": 178150000,
       "variation_12m": 6.16,
       "liquidity": 1025399.4011230469,
-      "high_52w": 104.76,
+      "high_52w": 104.58,
       "low_52w": 86.39
     },
     {
@@ -29176,7 +29173,7 @@ window.INVEST_DATA = {
       "dy": 0,
       "market_cap": 259430000,
       "variation_12m": 5.63,
-      "liquidity": 2837167.4507141113,
+      "liquidity": 2837286.9607162476,
       "high_52w": 155,
       "low_52w": 112.28
     },
@@ -29196,7 +29193,7 @@ window.INVEST_DATA = {
       "dy": 0,
       "market_cap": 1330000000,
       "variation_12m": 13.67,
-      "liquidity": 21394206.1138916,
+      "liquidity": 21405045.613746643,
       "high_52w": 115,
       "low_52w": 105.64
     },
@@ -29206,7 +29203,7 @@ window.INVEST_DATA = {
       "dy": 0,
       "market_cap": 394920000,
       "variation_12m": -44.63,
-      "liquidity": 1633435.0308513641,
+      "liquidity": 1633921.6308307648,
       "high_52w": 31.86,
       "low_52w": 14.88
     },
@@ -29236,7 +29233,7 @@ window.INVEST_DATA = {
       "dy": 0,
       "market_cap": 142070000,
       "variation_12m": -20.42,
-      "liquidity": 569281.7028636932,
+      "liquidity": 570341.1428318024,
       "high_52w": 8.95,
       "low_52w": 6.34
     },
@@ -29246,7 +29243,7 @@ window.INVEST_DATA = {
       "dy": 0,
       "market_cap": 4400000000,
       "variation_12m": 14.61,
-      "liquidity": 8582289.609741211,
+      "liquidity": 8598707.130065918,
       "high_52w": 126.35,
       "low_52w": 79.5
     },
@@ -29266,7 +29263,7 @@ window.INVEST_DATA = {
       "dy": 0,
       "market_cap": 50510000,
       "variation_12m": -3.54,
-      "liquidity": 292849.41959285736,
+      "liquidity": 292862.229593277,
       "high_52w": 14.2,
       "low_52w": 12.07
     },
@@ -29306,7 +29303,7 @@ window.INVEST_DATA = {
       "dy": 0,
       "market_cap": 1280000000,
       "variation_12m": 14.07,
-      "liquidity": 39860107.07687378,
+      "liquidity": 40277936.561431885,
       "high_52w": 165.2,
       "low_52w": 145.183
     },
@@ -29346,7 +29343,7 @@ window.INVEST_DATA = {
       "dy": 0,
       "market_cap": 509600000,
       "variation_12m": null,
-      "liquidity": 7652625.267398834,
+      "liquidity": 7655612.957382202,
       "high_52w": 27.45,
       "low_52w": 25.34
     },
